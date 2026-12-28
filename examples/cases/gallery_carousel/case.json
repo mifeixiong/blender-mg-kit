@@ -1,0 +1,248 @@
+{
+  "case": "gallery_carousel",
+  "title": "旋转画廊 / Gallery Carousel",
+  "built_at": "2026-12-28T22:06:38+0800",
+  "blender": "5.3.1",
+  "units": {
+    "system": "METRIC",
+    "scale_length": 1.0
+  },
+  "modeled_objects": [
+    "GEO_GalleryCarousel_StepLower",
+    "GEO_GalleryCarousel_StepUpper",
+    "GEO_GalleryCarousel_GlowRing",
+    "GEO_GalleryCarousel_GoldRingTop",
+    "GEO_GalleryCarousel_GoldRingStep",
+    "GEO_GalleryCarousel_ColPlinth_00",
+    "GEO_GalleryCarousel_ColCollar_00",
+    "GEO_GalleryCarousel_ColShaft_00",
+    "GEO_GalleryCarousel_ColBand_00",
+    "GEO_GalleryCarousel_ColNeck_00",
+    "GEO_GalleryCarousel_ColCapital_00",
+    "GEO_GalleryCarousel_ColGlow_00",
+    "GEO_GalleryCarousel_ColBaseGlow_00",
+    "GEO_GalleryCarousel_ColPlinth_01",
+    "GEO_GalleryCarousel_ColCollar_01",
+    "GEO_GalleryCarousel_ColShaft_01",
+    "GEO_GalleryCarousel_ColBand_01",
+    "GEO_GalleryCarousel_ColNeck_01",
+    "GEO_GalleryCarousel_ColCapital_01",
+    "GEO_GalleryCarousel_ColGlow_01",
+    "GEO_GalleryCarousel_ColBaseGlow_01",
+    "GEO_GalleryCarousel_ColPlinth_02",
+    "GEO_GalleryCarousel_ColCollar_02",
+    "GEO_GalleryCarousel_ColShaft_02",
+    "GEO_GalleryCarousel_ColBand_02",
+    "GEO_GalleryCarousel_ColNeck_02",
+    "GEO_GalleryCarousel_ColCapital_02",
+    "GEO_GalleryCarousel_ColGlow_02",
+    "GEO_GalleryCarousel_ColBaseGlow_02",
+    "GEO_GalleryCarousel_ColPlinth_03",
+    "GEO_GalleryCarousel_ColCollar_03",
+    "GEO_GalleryCarousel_ColShaft_03",
+    "GEO_GalleryCarousel_ColBand_03",
+    "GEO_GalleryCarousel_ColNeck_03",
+    "GEO_GalleryCarousel_ColCapital_03",
+    "GEO_GalleryCarousel_ColGlow_03",
+    "GEO_GalleryCarousel_ColBaseGlow_03",
+    "GEO_GalleryCarousel_ColPlinth_04",
+    "GEO_GalleryCarousel_ColCollar_04",
+    "GEO_GalleryCarousel_ColShaft_04",
+    "GEO_GalleryCarousel_ColBand_04",
+    "GEO_GalleryCarousel_ColNeck_04",
+    "GEO_GalleryCarousel_ColCapital_04",
+    "GEO_GalleryCarousel_ColGlow_04",
+    "GEO_GalleryCarousel_ColBaseGlow_04",
+    "GEO_GalleryCarousel_ColPlinth_05",
+    "GEO_GalleryCarousel_ColCollar_05",
+    "GEO_GalleryCarousel_ColShaft_05",
+    "GEO_GalleryCarousel_ColBand_05",
+    "GEO_GalleryCarousel_ColNeck_05",
+    "GEO_GalleryCarousel_ColCapital_05",
+    "GEO_GalleryCarousel_ColGlow_05",
+    "GEO_GalleryCarousel_ColBaseGlow_05",
+    "GEO_GalleryCarousel_ColPlinth_06",
+    "GEO_GalleryCarousel_ColCollar_06",
+    "GEO_GalleryCarousel_ColShaft_06",
+    "GEO_GalleryCarousel_ColBand_06",
+    "GEO_GalleryCarousel_ColNeck_06",
+    "GEO_GalleryCarousel_ColCapital_06",
+    "GEO_GalleryCarousel_ColGlow_06",
+    "GEO_GalleryCarousel_ColBaseGlow_06",
+    "GEO_GalleryCarousel_ColPlinth_07",
+    "GEO_GalleryCarousel_ColCollar_07",
+    "GEO_GalleryCarousel_ColShaft_07",
+    "GEO_GalleryCarousel_ColBand_07",
+    "GEO_GalleryCarousel_ColNeck_07",
+    "GEO_GalleryCarousel_ColCapital_07",
+    "GEO_GalleryCarousel_ColGlow_07",
+    "GEO_GalleryCarousel_ColBaseGlow_07",
+    "GEO_GalleryCarousel_ColPlinth_08",
+    "GEO_GalleryCarousel_ColCollar_08",
+    "GEO_GalleryCarousel_ColShaft_08",
+    "GEO_GalleryCarousel_ColBand_08",
+    "GEO_GalleryCarousel_ColNeck_08",
+    "GEO_GalleryCarousel_ColCapital_08",
+    "GEO_GalleryCarousel_ColGlow_08",
+    "GEO_GalleryCarousel_ColBaseGlow_08",
+    "GEO_GalleryCarousel_ColPlinth_09",
+    "GEO_GalleryCarousel_ColCollar_09",
+    "GEO_GalleryCarousel_ColShaft_09",
+    "GEO_GalleryCarousel_ColBand_09",
+    "GEO_GalleryCarousel_ColNeck_09",
+    "GEO_GalleryCarousel_ColCapital_09",
+    "GEO_GalleryCarousel_ColGlow_09",
+    "GEO_GalleryCarousel_ColBaseGlow_09",
+    "GEO_GalleryCarousel_RingBeam"
+  ],
+  "mgkit_ops": [
+    {
+      "op": "carousel",
+      "params": {
+        "count": 8,
+        "radius": 2.35,
+        "card_width": 1.18,
+        "card_height": 1.65,
+        "corner_radius": 0.09,
+        "images": [
+          "examples/assets/spatial_sample_01.png",
+          "examples/assets/spatial_sample_02.png",
+          "examples/assets/spatial_sample_03.png",
+          "examples/assets/spatial_sample_04.png",
+          "examples/assets/spatial_sample_05.png",
+          "examples/assets/spatial_sample_06.png",
+          "examples/assets/spatial_sample_01.png",
+          "examples/assets/spatial_sample_04.png"
+        ],
+        "image_dir": "",
+        "colors": [
+          "#ffc56b",
+          "#ff8a3d",
+          "#ffd23d",
+          "#38e8b0",
+          "#2fb7ff",
+          "#7a5cff"
+        ],
+        "rotation_speed": 0.06,
+        "tilt": 7.0,
+        "camera_distance": 9.8,
+        "camera_height": 3.1,
+        "camera_lens": 50.0,
+        "labels": true,
+        "glow": 2.5,
+        "bg": "#05070d",
+        "seed": 3
+      },
+      "summary": {
+        "collection": "Carousel",
+        "cards": 8,
+        "image_cards": 8,
+        "placeholder_cards": 0,
+        "distinct_images": 8,
+        "radius": 2.35,
+        "loop_frames": [
+          1,
+          150
+        ],
+        "rotation_speed_turns_per_loop": 0.06
+      }
+    },
+    {
+      "op": "camera_shake",
+      "params": {
+        "mode": "handheld",
+        "strength": 0.035,
+        "rotation": 0.28,
+        "scale": -1.0,
+        "speed": -1.0,
+        "seed": 5,
+        "channels": "both",
+        "impact_time": 0.0,
+        "impact_length": 0.8
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "mode": "handheld",
+        "strength": 0.035,
+        "rotation": 0.28,
+        "scale": 22.0,
+        "depth": 1,
+        "seed": 5,
+        "channels": "both",
+        "modifiers": 6,
+        "added_base_keys": 6
+      }
+    },
+    {
+      "op": "dof",
+      "params": {
+        "focus_object": "",
+        "focus_distance": 7.45,
+        "fstop": 2.8,
+        "blades": 7,
+        "rotation": 0.0,
+        "ratio": 1.0
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "focus_mode": "distance",
+        "focus_object": null,
+        "focus_distance": 7.45,
+        "fstop": 2.8,
+        "blades": 7,
+        "use_dof": true
+      }
+    }
+  ],
+  "scene": {
+    "fps": 30,
+    "frame_start": 1,
+    "frame_end": 150,
+    "objects": 106,
+    "collections": [
+      "Carousel",
+      "GalleryCarousel",
+      "MG_Camera"
+    ]
+  },
+  "notes": "环形画廊：blender-modeling 建模阶梯圆台/10 柱柱廊/金色环梁/青色地面光环，mgkit carousel(8 张图卡) + camera_shake(handheld) + dof(f/2.8)。",
+  "audit_mesh": {
+    "ok": true,
+    "verdict": "pass",
+    "state": "pass"
+  },
+  "blend": {
+    "path": "examples/cases/gallery_carousel/case.blend",
+    "md5": "7e95751180e9c42c0cd753c21d77056f",
+    "bytes": 334621
+  },
+  "renders": [
+    {
+      "path": "examples/cases/gallery_carousel/render_0001.png",
+      "md5": "53731e6b8ab6d34bb6f507caeec97f75",
+      "bytes": 898208,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "examples/cases/gallery_carousel/render_0040.png",
+      "md5": "ba41a68c8838cf8bbab21632dc7567f0",
+      "bytes": 902915,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "examples/cases/gallery_carousel/render_0080.png",
+      "md5": "9ac282b73a3a55c11a694f36d04853ab",
+      "bytes": 900548,
+      "size": [
+        1280,
+        720
+      ]
+    }
+  ]
+}

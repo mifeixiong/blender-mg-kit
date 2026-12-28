@@ -1,0 +1,305 @@
+{
+  "case": "award_night",
+  "title": "荣耀之夜 / Award Night",
+  "built_at": "2026-12-28T22:09:31+0800",
+  "blender": "5.3.1",
+  "units": {
+    "system": "METRIC",
+    "scale_length": 1.0
+  },
+  "modeled_objects": [
+    "GEO_AwardNight_Podium_Base",
+    "GEO_AwardNight_Podium_Mid",
+    "GEO_AwardNight_Podium_Top",
+    "GEO_AwardNight_Trim_Front",
+    "GEO_AwardNight_Trim_Back",
+    "GEO_AwardNight_Trim_Left",
+    "GEO_AwardNight_Trim_Right",
+    "GEO_AwardNight_Glow_Front",
+    "GEO_AwardNight_Glow_Back",
+    "GEO_AwardNight_Glow_Left",
+    "GEO_AwardNight_Glow_Right",
+    "GEO_AwardNight_Plaque",
+    "GEO_AwardNight_PlaqueInlay",
+    "GEO_AwardNight_TrophyBase",
+    "GEO_AwardNight_TrophyBaseRing",
+    "GEO_AwardNight_TrophyPedestal",
+    "GEO_AwardNight_TrophyStem",
+    "GEO_AwardNight_TrophyKnop",
+    "GEO_AwardNight_TrophyCup",
+    "GEO_AwardNight_TrophyInner",
+    "GEO_AwardNight_TrophyRim",
+    "GEO_AwardNight_StarStem",
+    "GEO_AwardNight_Star",
+    "GEO_AwardNight_Handle_R",
+    "GEO_AwardNight_Handle_L",
+    "GEO_AwardNight_Strip_00",
+    "GEO_AwardNight_Strip_01",
+    "GEO_AwardNight_Strip_02",
+    "GEO_AwardNight_Strip_03",
+    "GEO_AwardNight_Strip_04",
+    "GEO_AwardNight_Strip_05"
+  ],
+  "mgkit_ops": [
+    {
+      "op": "line_growth",
+      "params": {
+        "shape": "spiral",
+        "count": 4,
+        "thickness": 0.019,
+        "color1": "#ffc45c",
+        "color2": "#ff6e1f",
+        "duration": 2.4,
+        "stagger": 0.22,
+        "loop": false,
+        "turbulence": 0.05,
+        "glow": 2.6,
+        "seed": 3
+      },
+      "summary": {
+        "objects": 4,
+        "collection": "LineGrowth",
+        "op": "line_growth",
+        "shape": "spiral",
+        "count": 4,
+        "finish_seconds": 3.3,
+        "loop": false,
+        "animated": "Scene Time -> Trim Curve End (no bake)"
+      }
+    },
+    {
+      "op": "light_trails",
+      "params": {
+        "count": 8,
+        "length": 3.0,
+        "thickness": 0.024,
+        "color": "#ffb040",
+        "head_color": "#ffe8bc",
+        "speed": 6.0,
+        "taper": 2.6,
+        "turbulence": 0.18,
+        "bend": 1.0,
+        "glow": 2.2,
+        "seed": 5
+      },
+      "summary": {
+        "objects": 8,
+        "collection": "LightTrails",
+        "op": "light_trails",
+        "count": 8,
+        "loop_seconds": 4.0,
+        "animated": "Scene Time -> Trim Curve Start/End window (no bake)"
+      }
+    },
+    {
+      "op": "particle_field",
+      "params": {
+        "count": 520,
+        "emitter": "sphere",
+        "spread": 2.6,
+        "size": 0.014,
+        "wind": [
+          0.4,
+          0.0,
+          0.18
+        ],
+        "turbulence": 0.45,
+        "speed": 0.9,
+        "gravity": 0.3,
+        "shape": "shard",
+        "colors": [
+          "#ffc96a",
+          "#ffe0a0",
+          "#ff8f3a"
+        ],
+        "emission": 2.0,
+        "swirl": 0.65,
+        "seed": 11
+      },
+      "summary": {
+        "objects": 1,
+        "object": "Particles_Field",
+        "collection": "Particles",
+        "count": 520,
+        "emitter": "sphere",
+        "shape": "shard",
+        "emission": 2.0,
+        "gn": "Particles_Field_GN"
+      }
+    },
+    {
+      "op": "camera_move",
+      "params": {
+        "move": "orbit_right",
+        "target": [
+          0.0,
+          0.0,
+          1.48
+        ],
+        "distance": 8.7,
+        "height": 2.0,
+        "azimuth": 25.0,
+        "amount": 0.35,
+        "angle": 8.0,
+        "lens": 52.0,
+        "duration": 3.0,
+        "ease": "in_out",
+        "origin": "default",
+        "start_frame": 0
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "move": "orbit_right",
+        "origin": "default",
+        "ease": "in_out",
+        "start_frame": 1,
+        "end_frame": 91,
+        "keys": 46,
+        "start_location": [
+          3.5783,
+          -7.6737,
+          3.48
+        ],
+        "end_location": [
+          4.6115,
+          -7.101,
+          3.48
+        ],
+        "start_rotation": [
+          1.3388,
+          -0.0,
+          0.4363
+        ],
+        "end_rotation": [
+          1.3388,
+          -0.0,
+          0.576
+        ],
+        "lens": 52.0
+      }
+    },
+    {
+      "op": "camera_shake",
+      "params": {
+        "mode": "handheld",
+        "strength": 0.026,
+        "rotation": 0.2,
+        "scale": -1.0,
+        "speed": -1.0,
+        "seed": 2,
+        "channels": "both",
+        "impact_time": 0.0,
+        "impact_length": 0.8
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "mode": "handheld",
+        "strength": 0.026,
+        "rotation": 0.2,
+        "scale": 22.0,
+        "depth": 1,
+        "seed": 2,
+        "channels": "both",
+        "modifiers": 6,
+        "added_base_keys": 0
+      }
+    },
+    {
+      "op": "dof",
+      "params": {
+        "focus_object": "",
+        "focus_distance": 8.65,
+        "fstop": 2.8,
+        "blades": 7,
+        "rotation": 0.0,
+        "ratio": 1.0
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "focus_mode": "distance",
+        "focus_object": null,
+        "focus_distance": 8.65,
+        "fstop": 2.8,
+        "blades": 7,
+        "use_dof": true
+      }
+    }
+  ],
+  "scene": {
+    "fps": 30,
+    "frame_start": 1,
+    "frame_end": 150,
+    "objects": 58,
+    "collections": [
+      "COL_geo",
+      "LightTrails",
+      "LineGrowth",
+      "MG_Camera",
+      "Particles"
+    ]
+  },
+  "notes": "Award Night: hollow golden goblet trophy with star finial on a 3-tier lacquer podium, spiral gold light ribbons, warm light trails, gold confetti; 3 frames of a gentle orbit.",
+  "audit_mesh": {
+    "ok": true,
+    "verdict": "pass",
+    "state": "pass"
+  },
+  "blend": {
+    "path": "examples/cases/award_night/case.blend",
+    "md5": "c24bd6e7eeeffb31421a7983c3ec3499",
+    "bytes": 250555
+  },
+  "renders": [
+    {
+      "path": "examples/cases/award_night/render_0025.png",
+      "md5": "6c8fd6f2306d938850a4f77b3b678bcf",
+      "bytes": 1029616,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "examples/cases/award_night/render_0055.png",
+      "md5": "34ec6db98ab4adf3442c60fd3d9a7d8c",
+      "bytes": 1050784,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "examples/cases/award_night/render_0085.png",
+      "md5": "ba2e24adefeb4d7330486945c1497b22",
+      "bytes": 1051714,
+      "size": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "audit_digest": {
+    "verdict": "pass",
+    "reason": "",
+    "totals": {
+      "objects": 31,
+      "tris": 12120,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_verts": 0,
+      "self_intersections": 0,
+      "normals_inverted": 0,
+      "out_of_bounds": 0,
+      "empty_objects": 0,
+      "loose_edges": 0,
+      "normals_unknown": 0,
+      "normals_checked": 31,
+      "normals_multi_shell": 0,
+      "analysis_incomplete": 0
+    },
+    "bad_objects": [],
+    "count": 31,
+    "missing": []
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "case": "data_core",
+  "title": "数据核心 / Data Core",
+  "built_at": "2026-12-28T22:07:55+0800",
+  "blender": "5.3.1",
+  "units": {
+    "system": "METRIC",
+    "scale_length": 1.0
+  },
+  "modeled_objects": [
+    "GEO_DataCore_Base",
+    "GEO_DataCore_BaseDeck",
+    "GEO_DataCore_BaseCollar",
+    "GEO_DataCore_BaseGlowOuter",
+    "GEO_DataCore_BaseGlowInner",
+    "GEO_DataCore_BaseBolt00",
+    "GEO_DataCore_BaseBolt01",
+    "GEO_DataCore_BaseBolt02",
+    "GEO_DataCore_BaseBolt03",
+    "GEO_DataCore_BaseBolt04",
+    "GEO_DataCore_BaseBolt05",
+    "GEO_DataCore_BaseBolt06",
+    "GEO_DataCore_BaseBolt07",
+    "GEO_DataCore_BaseBolt08",
+    "GEO_DataCore_BaseBolt09",
+    "GEO_DataCore_BaseBolt10",
+    "GEO_DataCore_BaseBolt11",
+    "GEO_DataCore_AxisSleeve",
+    "GEO_DataCore_Axis",
+    "GEO_DataCore_Disc1",
+    "GEO_DataCore_Plate1",
+    "GEO_DataCore_Hub1",
+    "GEO_DataCore_Rim1",
+    "GEO_DataCore_Disc2",
+    "GEO_DataCore_Plate2",
+    "GEO_DataCore_Hub2",
+    "GEO_DataCore_Rim2",
+    "GEO_DataCore_Under2",
+    "GEO_DataCore_Disc3",
+    "GEO_DataCore_Plate3",
+    "GEO_DataCore_Hub3",
+    "GEO_DataCore_Rim3",
+    "GEO_DataCore_Under3",
+    "GEO_DataCore_Disc4",
+    "GEO_DataCore_Plate4",
+    "GEO_DataCore_Hub4",
+    "GEO_DataCore_Rim4",
+    "GEO_DataCore_Under4",
+    "GEO_DataCore_Disc5",
+    "GEO_DataCore_Plate5",
+    "GEO_DataCore_Hub5",
+    "GEO_DataCore_Rim5",
+    "GEO_DataCore_Under5",
+    "GEO_DataCore_Disc6",
+    "GEO_DataCore_Plate6",
+    "GEO_DataCore_Hub6",
+    "GEO_DataCore_Rim6",
+    "GEO_DataCore_Under6",
+    "GEO_DataCore_Beacon",
+    "GEO_DataCore_CrownA",
+    "GEO_DataCore_CrownB",
+    "GEO_DataCore_OrbitA",
+    "GEO_DataCore_OrbitAPod0",
+    "GEO_DataCore_OrbitAPod1",
+    "GEO_DataCore_OrbitAPod2",
+    "GEO_DataCore_OrbitAPod3",
+    "GEO_DataCore_OrbitB",
+    "GEO_DataCore_OrbitBPod0",
+    "GEO_DataCore_OrbitBPod1",
+    "GEO_DataCore_OrbitBPod2",
+    "GEO_DataCore_OrbitC",
+    "GEO_DataCore_OrbitCPod0",
+    "GEO_DataCore_OrbitCPod1",
+    "GEO_DataCore_OrbitCPod2"
+  ],
+  "mgkit_ops": [
+    {
+      "op": "plexus",
+      "params": {
+        "count": 88,
+        "shape": "sphere",
+        "size": 2.35,
+        "max_distance": 0.95,
+        "max_links": 3,
+        "node_size": 0.03,
+        "line_width": 0.009,
+        "color_a": "#27e0ff",
+        "color_b": "#ff3bd4",
+        "glow": 3.0,
+        "pulse_speed": 0.4,
+        "pulse_length": 0.22,
+        "pulse_width": 2.2,
+        "pulse_strength": 1.2,
+        "seed": 4
+      },
+      "summary": {
+        "objects": 1,
+        "collection": "Plexus",
+        "shape": "sphere",
+        "nodes": 88,
+        "edges": 124,
+        "pulses": 124
+      }
+    },
+    {
+      "op": "camera_move",
+      "params": {
+        "move": "orbit_right",
+        "target": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "distance": 10.5,
+        "height": 1.2,
+        "azimuth": 28.0,
+        "amount": 0.35,
+        "angle": 34.0,
+        "lens": 50.0,
+        "duration": 3.2,
+        "ease": "in_out",
+        "origin": "default",
+        "start_frame": 0
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "move": "orbit_right",
+        "origin": "default",
+        "ease": "in_out",
+        "start_frame": 1,
+        "end_frame": 97,
+        "keys": 49,
+        "start_location": [
+          4.8972,
+          -9.2102,
+          3.6
+        ],
+        "end_location": [
+          9.2102,
+          -4.8972,
+          3.6
+        ],
+        "start_rotation": [
+          1.4563,
+          -0.0,
+          0.4887
+        ],
+        "end_rotation": [
+          1.4563,
+          0.0,
+          1.0821
+        ],
+        "lens": 50.0
+      }
+    },
+    {
+      "op": "camera_shake",
+      "params": {
+        "mode": "handheld",
+        "strength": 0.025,
+        "rotation": 0.18,
+        "scale": -1.0,
+        "speed": -1.0,
+        "seed": 3,
+        "channels": "both",
+        "impact_time": 0.0,
+        "impact_length": 0.8
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "mode": "handheld",
+        "strength": 0.025,
+        "rotation": 0.18,
+        "scale": 22.0,
+        "depth": 1,
+        "seed": 3,
+        "channels": "both",
+        "modifiers": 6,
+        "added_base_keys": 0
+      }
+    },
+    {
+      "op": "dof",
+      "params": {
+        "focus_object": "",
+        "focus_distance": 10.4,
+        "fstop": 2.8,
+        "blades": 7,
+        "rotation": 0.0,
+        "ratio": 1.0
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "focus_mode": "distance",
+        "focus_object": null,
+        "focus_distance": 10.4,
+        "fstop": 2.8,
+        "blades": 7,
+        "use_dof": true
+      }
+    }
+  ],
+  "scene": {
+    "fps": 30,
+    "frame_start": 1,
+    "frame_end": 150,
+    "objects": 71,
+    "collections": [
+      "COL_geo",
+      "MG_Camera",
+      "Plexus"
+    ]
+  },
+  "notes": "Data Core: 6 levitating discs (diam 1.0-2.6 m, z 1.20-3.39) + emissive rims + glowing axis + 3 tilted orbits + low plinth (r 1.44, dark painted metal) on a stage floor at z=0.62; plexus network shifted to z=2.45 and z-scaled 0.80 to stay in frame; orbit_right 34 deg, handheld shake, f/2.8 DOF.",
+  "audit_mesh": {
+    "ok": true,
+    "verdict": "pass",
+    "state": "pass"
+  },
+  "blend": {
+    "path": "examples/cases/data_core/case.blend",
+    "md5": "a2b5166433e5a9237225665cef544ba2",
+    "bytes": 514991
+  },
+  "renders": [
+    {
+      "path": "examples/cases/data_core/render_0012.png",
+      "md5": "84b2a584f625be88284d0fafb4f8a1d8",
+      "bytes": 1008972,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "examples/cases/data_core/render_0054.png",
+      "md5": "9718cf5ed914bde82c8223d7dbf25f0d",
+      "bytes": 1034071,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "examples/cases/data_core/render_0096.png",
+      "md5": "b4857af3d80907cb30689f9a03bb9abd",
+      "bytes": 1026616,
+      "size": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "description": "A levitating sci-fi data core: six gunmetal discs with cyan/purple emissive rims, a glowing central axis, three tilted orbital rings and a low dark-metal plinth, wrapped in a cyan-to-magenta plexus network.",
+  "render_frames": [
+    12,
+    54,
+    96
+  ],
+  "audit_totals": {
+    "objects": 64,
+    "tris": 108296,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "loose_verts": 0,
+    "self_intersections": 0,
+    "normals_inverted": 0,
+    "out_of_bounds": 0,
+    "empty_objects": 0,
+    "loose_edges": 0,
+    "normals_unknown": 0,
+    "normals_checked": 64,
+    "normals_multi_shell": 0,
+    "analysis_incomplete": 0
+  },
+  "plexus_z_offset": 2.45,
+  "plexus_z_scale": 0.8
+}

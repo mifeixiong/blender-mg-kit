@@ -84,6 +84,21 @@ python tools\run_mgkit.py recipe examples\recipes\networks_plexus_demo.json --sa
 
 更多预览（含多帧动画对照）在 [examples/renders/](examples/renders/)，全部由 `examples/recipes/` 里的 recipe 直接产出。
 
+## 案例展示（blender-modeling 建模 + mgkit 动效）
+
+[examples/cases/](examples/cases/) 里有 5 个完整案例：用 **blender-modeling** 运行时（`geo` / `sweep` / `material` / `audit_mesh`）建模英雄场景，再叠加 mgkit 动效算子，每个案例产出 3 张 1280×720 成图 + 可编辑 `case.blend` + `case.json` 清单（建模对象、op 参数、audit 回执、md5），**全部 audit_mesh verdict = pass**。
+
+![Showcase cases](examples/cases/contact_sheet.png)
+
+| 案例 | 建模对象 | mgkit 算子 | 成图 |
+|---|---|---|---|
+| [发布会舞台 / Launch Stage](examples/cases/launch_stage/) | 19 | particle_field · camera_move · camera_shake · dof | [0018](examples/cases/launch_stage/render_0018.png) · [0050](examples/cases/launch_stage/render_0050.png) · [0088](examples/cases/launch_stage/render_0088.png) |
+| [数据核心 / Data Core](examples/cases/data_core/) | 64 | plexus · camera_move · camera_shake · dof | [0012](examples/cases/data_core/render_0012.png) · [0054](examples/cases/data_core/render_0054.png) · [0096](examples/cases/data_core/render_0096.png) |
+| [旋转画廊 / Gallery Carousel](examples/cases/gallery_carousel/) | 86 | carousel · camera_shake · dof | [0001](examples/cases/gallery_carousel/render_0001.png) · [0040](examples/cases/gallery_carousel/render_0040.png) · [0080](examples/cases/gallery_carousel/render_0080.png) |
+| [荣耀之夜 / Award Night](examples/cases/award_night/) | 31 | line_growth · light_trails · particle_field · camera_move · camera_shake · dof | [0025](examples/cases/award_night/render_0025.png) · [0055](examples/cases/award_night/render_0055.png) · [0085](examples/cases/award_night/render_0085.png) |
+| [液态光廊 / Liquid Lounge](examples/cases/liquid_lounge/) | 10 | liquid_flow · particle_field · camera_move · camera_shake · dof | [0016](examples/cases/liquid_lounge/render_0016.png) · [0055](examples/cases/liquid_lounge/render_0055.png) · [0096](examples/cases/liquid_lounge/render_0096.png) |
+
+案例由 `build_case.py` 一键重跑（`blender_run(kind="headless")`，需 DSH blender 插件的 `dsh_blender_runtime`）；场景构成、复现命令和踩坑记录见 [examples/cases/README.md](examples/cases/README.md)。
 ## 给 agent 的用法
 
 完整开发/调用契约见 [AGENTS.md](AGENTS.md)，可复用技能见 [skills/blender-mg-kit/SKILL.md](skills/blender-mg-kit/SKILL.md)。要点：
@@ -121,10 +136,12 @@ mgkit/
   ops/              primitives / spatial / networks / lines / particles / camera
 tools/run_mgkit.py  Windows 隐藏窗口包装器（可选）
 tests/run_recipes.py  catalog + 全部 recipe 回归测试（纯标准库）
+tests/check_cases.py  案例清单校验（audit=pass + md5 + 1280×720）
 docs/               每个模块的中文参数手册
 examples/recipes/   15 个 recipe（含 1 个跨模块 showcase）
 examples/renders/   65 张 1280×720 预览与多帧对照
 examples/assets/    6 张程序生成的样例图片
+examples/cases/     5 个 blender-modeling 建模 + mgkit 动效案例（build_case.py / case.blend / case.json / 3 张成图）
 skills/blender-mg-kit/SKILL.md  DSH 技能说明
 ```
 
@@ -134,9 +151,10 @@ skills/blender-mg-kit/SKILL.md  DSH 技能说明
 python tests\run_recipes.py                 # catalog + 全部 recipe
 python tests\run_recipes.py --only plexus   # 只跑文件名含 plexus 的 recipe
 python tests\run_recipes.py --engine cycles # 换渲染器
+python tests\check_cases.py                 # 5 个建模案例：audit=pass + 文件/md5/1280×720
 ```
 
-当前状态：**18 个 op，15 个 recipe 全部通过**（约 30 秒，EEVEE，1280×720）。
+当前状态：**18 个 op、15 个 recipe 全部通过**（约 30 秒，EEVEE，1280×720）；**5 个建模案例全部通过** `check_cases`（audit_mesh verdict = pass）。
 
 ## 边界与已知限制
 

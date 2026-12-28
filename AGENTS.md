@@ -65,6 +65,8 @@ mgkit/
 docs/<module>.md   per-module docs (yours)
 examples/recipes/  recipe JSONs (yours, prefix with module name)
 examples/renders/  verification PNGs (yours, prefix with module name)
+examples/cases/    full showcase cases: blender-modeling geo/sweep/material + mgkit ops + audit + renders
+                   (shared helper _case_lib.py; one folder per case: build_case.py / case.blend / case.json / render_*.png)
 ```
 
 Only edit the files owned by your workstream. If core/CLI lacks something, message the lead

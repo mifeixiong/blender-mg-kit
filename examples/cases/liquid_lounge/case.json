@@ -1,0 +1,230 @@
+{
+  "case": "liquid_lounge",
+  "title": "液态光廊 / Liquid Lounge",
+  "built_at": "2026-12-28T22:03:40+0800",
+  "blender": "5.3.1",
+  "units": {
+    "system": "METRIC",
+    "scale_length": 1.0
+  },
+  "modeled_objects": [
+    "GEO_Liquid_Mono_L1",
+    "GEO_Liquid_Mono_L1_Slot",
+    "GEO_Liquid_Mono_L2",
+    "GEO_Liquid_Mono_L2_Slot",
+    "GEO_Liquid_Mono_R1",
+    "GEO_Liquid_Mono_R1_Slot",
+    "GEO_Liquid_Mono_R2",
+    "GEO_Liquid_Mono_R2_Slot",
+    "GEO_Liquid_Mono_B1",
+    "GEO_Liquid_Mono_B1_Slot"
+  ],
+  "mgkit_ops": [
+    {
+      "op": "liquid_flow",
+      "params": {
+        "count": 5,
+        "length": 7.4,
+        "thickness": 0.066,
+        "color": "#0d74c8",
+        "speed": 0.7,
+        "turbulence": 0.45,
+        "material": "emissive",
+        "seed": 3,
+        "spread": 2.9
+      },
+      "summary": {
+        "objects": 1,
+        "object": "Particles_LiquidFlow",
+        "collection": "Particles",
+        "count": 5,
+        "material": "emissive",
+        "gn": "Particles_LiquidFlow_GN"
+      }
+    },
+    {
+      "op": "particle_field",
+      "params": {
+        "count": 460,
+        "emitter": "sphere",
+        "spread": 4.8,
+        "size": 0.018,
+        "wind": [
+          0.6,
+          0.0,
+          0.25
+        ],
+        "turbulence": 0.55,
+        "speed": 1.0,
+        "gravity": 0.2,
+        "shape": "sphere",
+        "colors": [
+          "#38e0ff",
+          "#b58cff",
+          "#ffffff"
+        ],
+        "emission": 2.0,
+        "swirl": 0.8,
+        "seed": 4
+      },
+      "summary": {
+        "objects": 1,
+        "object": "Particles_Field",
+        "collection": "Particles",
+        "count": 460,
+        "emitter": "sphere",
+        "shape": "sphere",
+        "emission": 2.0,
+        "gn": "Particles_Field_GN"
+      }
+    },
+    {
+      "op": "camera_move",
+      "params": {
+        "move": "orbit_left",
+        "target": [
+          0.0,
+          0.0,
+          1.7
+        ],
+        "distance": 10.4,
+        "height": 1.9,
+        "azimuth": 22.0,
+        "amount": 0.35,
+        "angle": 24.0,
+        "lens": 50.0,
+        "duration": 3.2,
+        "ease": "in_out",
+        "origin": "default",
+        "start_frame": 0
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "move": "orbit_left",
+        "origin": "default",
+        "ease": "in_out",
+        "start_frame": 1,
+        "end_frame": 97,
+        "keys": 49,
+        "start_location": [
+          3.8303,
+          -9.4804,
+          3.6
+        ],
+        "end_location": [
+          -0.3568,
+          -10.2187,
+          3.6
+        ],
+        "start_rotation": [
+          1.3871,
+          -0.0,
+          0.384
+        ],
+        "end_rotation": [
+          1.3871,
+          0.0,
+          -0.0349
+        ],
+        "lens": 50.0
+      }
+    },
+    {
+      "op": "camera_shake",
+      "params": {
+        "mode": "handheld",
+        "strength": 0.035,
+        "rotation": 0.25,
+        "scale": -1.0,
+        "speed": -1.0,
+        "seed": 2,
+        "channels": "both",
+        "impact_time": 0.0,
+        "impact_length": 0.8
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "mode": "handheld",
+        "strength": 0.035,
+        "rotation": 0.25,
+        "scale": 22.0,
+        "depth": 1,
+        "seed": 2,
+        "channels": "both",
+        "modifiers": 6,
+        "added_base_keys": 0
+      }
+    },
+    {
+      "op": "dof",
+      "params": {
+        "focus_object": "",
+        "focus_distance": 10.4,
+        "fstop": 2.8,
+        "blades": 7,
+        "rotation": 0.0,
+        "ratio": 1.0
+      },
+      "summary": {
+        "camera": "MG_Camera",
+        "focus_mode": "distance",
+        "focus_object": null,
+        "focus_distance": 10.4,
+        "fstop": 2.8,
+        "blades": 7,
+        "use_dof": true
+      }
+    }
+  ],
+  "scene": {
+    "fps": 30,
+    "frame_start": 1,
+    "frame_end": 150,
+    "objects": 17,
+    "collections": [
+      "COL_Liquid",
+      "MG_Camera",
+      "Particles"
+    ]
+  },
+  "notes": "Dark monoliths with emissive light slots + reflective floor modeled via blender-modeling geo/material presets (open stage plane excluded from closed-mesh audit); mgkit liquid_flow ribbons, particle dust, orbit camera, handheld shake and DOF.",
+  "audit_mesh": {
+    "ok": true,
+    "verdict": "pass",
+    "state": "pass"
+  },
+  "blend": {
+    "path": "examples/cases/liquid_lounge/case.blend",
+    "md5": "ea86a7b00c5ffeabe8a97c071a53550a",
+    "bytes": 146029
+  },
+  "renders": [
+    {
+      "path": "examples/cases/liquid_lounge/render_0016.png",
+      "md5": "e62845060dc76441b5e08d3640c1359d",
+      "bytes": 904515,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "examples/cases/liquid_lounge/render_0055.png",
+      "md5": "7c198500aa8cded00acb56a6a364dd38",
+      "bytes": 891598,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "examples/cases/liquid_lounge/render_0096.png",
+      "md5": "635b1d3ccf14c5321bdf2024e7ef7412",
+      "bytes": 874169,
+      "size": [
+        1280,
+        720
+      ]
+    }
+  ]
+}

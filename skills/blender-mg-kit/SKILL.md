@@ -104,4 +104,6 @@ python tools\run_mgkit.py run plexus --set count=90 --set shape=sphere --set max
 2. 看渲染图：不空白、不过曝、主体居中/构图清楚；动画至少看两帧。
 3. 记住边界：文字/二维形状/角色绑定/2D 调色不在本库范围，交回 AE/Resolve。
 
+需要「blender-modeling 建模 + mgkit 动效」的完整成品示例时，看 `examples/cases/`（5 个案例：发布会舞台、数据核心、旋转画廊、荣耀之夜、液态光廊；各含 `build_case.py` / `case.blend` / `case.json` / 3 张成图），说明与复现命令见 `examples/cases/README.md`。
+
 详细参数表：`docs/primitives.md`、`docs/spatial.md`、`docs/networks.md`、`docs/lines.md`、`docs/particles.md`、`docs/camera.md`；开发契约：`AGENTS.md`；总览：`README.md`。

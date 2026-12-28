@@ -5,5 +5,7 @@ __pycache__/
 examples/_*.blend
 examples/renders/_*
 examples/recipes/_*
+examples/cases/_probe/
+examples/cases/*/_job/
 .DS_Store
 Thumbs.db
