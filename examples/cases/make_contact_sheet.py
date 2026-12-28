@@ -9,7 +9,7 @@ REPO = os.path.abspath(os.path.join(CASES_DIR, "..", ".."))
 HEROES = [
     ("launch_stage", "render_0088.png", "发布会舞台 / Launch Stage", "particle_field · camera_move · camera_shake · dof"),
     ("data_core", "render_0096.png", "数据核心 / Data Core", "plexus · camera_move · camera_shake · dof"),
-    ("gallery_carousel", "render_0040.png", "旋转画廊 / Gallery Carousel", "carousel · camera_shake · dof"),
+    ("gallery_carousel", "render_0001.png", "旋转画廊 / Gallery Carousel", "carousel · particle_field · camera_shake · dof"),
     ("award_night", "render_0055.png", "荣耀之夜 / Award Night", "line_growth · light_trails · particle_field · camera · dof"),
     ("liquid_lounge", "render_0055.png", "液态光廊 / Liquid Lounge", "liquid_flow · particle_field · camera_move · camera_shake · dof"),
 ]
@@ -60,7 +60,7 @@ def main():
         "每个案例 = blender-modeling 建模（geo / sweep / material / audit_mesh）",
         "+ mgkit 动效算子 + 3 张 1280×720 成图 + case.blend + case.json 清单。",
         "",
-        "建模对象数：86 / 64 / 31 / 19 / 10（柱廊 / 数据核心 / 奖杯 / 舞台 / 光廊）",
+        "建模对象数：112 / 43 / 42 / 18 / 18（数据核心 / 柱廊 / 光廊 / 舞台 / 奖杯）",
         "全部案例 audit_mesh verdict = pass，渲染与 blend 的 md5 写入清单。",
         "",
         "复现：blender_run(kind=headless) 跑 <slug>/build_case.py",

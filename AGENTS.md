@@ -9,6 +9,7 @@ use the same CLI or open the saved `.blend`.
 - Blender **5.3.1** (Steam install): `D:\program\steam\steamapps\common\Blender\blender.exe`
 - Repo root: `E:\code\blender-mg-kit` (run commands from here)
 - No external Python packages. Only Blender-bundled modules (`bpy`, `bmesh`, `mathutils`, ...).
+- `examples/cases/` additionally needs DSH + [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin) (provides `blender_run` and `dsh_blender_runtime`; tested v3.1.0-alpha.2.1); `make_contact_sheet.py` needs Pillow.
 - Everything must work **headless** (`blender -b --factory-startup`). No UI-only operators.
 
 ## CLI (the only public entry point)

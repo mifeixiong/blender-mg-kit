@@ -1,8 +1,10 @@
-"""Award Night / 荣耀之夜 — showcase case (blender-modeling runtime + mgkit ops).
+"""Award Night / 荣耀之夜 — showcase case V2 (blender-modeling runtime + mgkit ops).
 
-Re-runnable headless build: hero trophy + 3-tier podium via geo()/sweep(), materials via
-build_material(), then mgkit line_growth / light_trails / particle_field / camera_move /
-camera_shake / dof, three 1280x720 stills, case.blend + case.json.
+Re-runnable headless build: a clean modern gold chalice on a dark stone plinth with thin gold
+edges, a fine halo ring, one delicate light ribbon, a few gold flakes and a single top spotlight.
+Hero geometry + materials via geo()/sweep()/build_material(), audit_mesh receipt, then mgkit
+line_growth / light_trails / particle_field / camera_move / camera_shake / dof, three 1280x720
+stills, case.blend + case.json.
 """
 import json
 import math
@@ -18,6 +20,13 @@ import bpy  # noqa: E402
 sc = reset_scene()
 g = geo()
 RAD = math.radians
+MODELED = []
+
+
+def mk(fn, **params):
+    r = g(fn, params)
+    MODELED.append(params["name"])
+    return r
 
 
 def ring(z, r, segs=64):
@@ -33,21 +42,6 @@ def star_profile(cx, cz, r_out, r_in, n=5):
     return pts
 
 
-def catmull_rom(pts, samples_per_seg=6):
-    """Smooth interpolating spline through 3D control points (for the handle sweep path)."""
-    P = [pts[0]] + list(pts) + [pts[-1]]
-    out = []
-    for i in range(1, len(P) - 2):
-        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
-        for k in range(samples_per_seg):
-            t = k / float(samples_per_seg)
-            t2, t3 = t * t, t * t * t
-            out.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2
-                                   + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3) for j in range(3)))
-    out.append(tuple(pts[-1]))
-    return out
-
-
 def fix_normals(name):
     ob = bpy.data.objects[name]
     bm = bmesh.new()
@@ -58,8 +52,274 @@ def fix_normals(name):
     ob.data.update()
 
 
-def make_torus(name, center, R, r, major=64, minor=16):
-    """Welded closed torus built with bmesh (clean manifold, no seam duplicates)."""
+def set_emission(mat_name, color, strength):
+    """Runtime emission preset loses color/strength -> write the Emission sockets directly."""
+    m = bpy.data.materials[mat_name]
+    for n in m.node_tree.nodes:
+        if n.bl_idname == "ShaderNodeEmission":
+            n.inputs["Color"].default_value = (float(color[0]), float(color[1]), float(color[2]), 1.0)
+            n.inputs["Strength"].default_value = float(strength)
+            n.color = (float(color[0]), float(color[1]), float(color[2]))
+
+
+def add_strip_light(name, loc, target, power=300.0, width=0.4, height=2.6, color=(1.0, 1.0, 1.0)):
+    data = bpy.data.lights.new(name, type="AREA")
+    data.shape = "RECTANGLE"
+    data.size = float(width)
+    data.size_y = float(height)
+    data.energy = float(power)
+    data.color = color
+    obj = bpy.data.objects.new(name, data)
+    sc.collection.objects.link(obj)
+    obj.location = loc
+    look_at(obj, target)
+    return obj
+
+
+def principled(mat_name):
+    for n in bpy.data.materials[mat_name].node_tree.nodes:
+        if n.bl_idname == "ShaderNodeBsdfPrincipled":
+            return n
+    return None
+
+
+def clean_principled(mat_name, **inputs):
+    """Drop preset texture links on the given Principled sockets and set plain values."""
+    m = bpy.data.materials[mat_name]
+    p = principled(mat_name)
+    if p is None:
+        return
+    for key, val in inputs.items():
+        sock = p.inputs.get(key)
+        if sock is None:
+            continue
+        for lk in list(sock.links):
+            m.node_tree.links.remove(lk)
+        sock.default_value = val
+
+
+def build_stone(mat_name, dark, light, rough_lo=0.16, rough_hi=0.34, noise_scale=2.3):
+    """Dark honed stone: low-contrast marbling in base colour + roughness variation."""
+    m = bpy.data.materials[mat_name]
+    nt = m.node_tree
+    p = principled(mat_name)
+    for key in ("Base Color", "Roughness", "Metallic"):
+        sock = p.inputs.get(key)
+        if sock is not None:
+            for lk in list(sock.links):
+                nt.links.remove(lk)
+    p.inputs["Metallic"].default_value = 0.15
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.noise_dimensions = "3D"
+    noise.inputs["Scale"].default_value = float(noise_scale)
+    noise.inputs["Detail"].default_value = 7.0
+    noise.inputs["Roughness"].default_value = 0.62
+    noise.inputs["Distortion"].default_value = 0.6
+    nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.interpolation = "EASE"
+    els = ramp.color_ramp.elements
+    els[0].position = 0.38
+    els[0].color = (dark[0], dark[1], dark[2], 1.0)
+    els[1].position = 0.66
+    els[1].color = (light[0], light[1], light[2], 1.0)
+    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], p.inputs["Base Color"])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.clamp = True
+    mr.inputs["From Min"].default_value = 0.34
+    mr.inputs["From Max"].default_value = 0.70
+    mr.inputs["To Min"].default_value = float(rough_lo)
+    mr.inputs["To Max"].default_value = float(rough_hi)
+    nt.links.new(noise.outputs["Fac"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], p.inputs["Roughness"])
+
+
+def build_cove_material(mat_name):
+    """Seamless studio cove: glossy dark floor -> matte wall, with a warm halo painted on the wall."""
+    m = bpy.data.materials[mat_name]
+    nt = m.node_tree
+    p = principled(mat_name)
+    for key in ("Base Color", "Roughness", "Metallic", "Emission Color", "Emission Strength", "Specular IOR Level"):
+        sock = p.inputs.get(key)
+        if sock is not None:
+            for lk in list(sock.links):
+                nt.links.remove(lk)
+    p.inputs["Base Color"].default_value = (0.008, 0.009, 0.013, 1.0)
+    p.inputs["Metallic"].default_value = 0.0
+    p.inputs["Specular IOR Level"].default_value = 0.55
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs[0])
+    # radial halo around the wall point that sits behind the trophy from the camera (x=-1.8, z=2.30)
+    dx = nt.nodes.new("ShaderNodeMath")
+    dx.operation = "ADD"
+    dx.inputs[1].default_value = 1.8
+    nt.links.new(sep.outputs["X"], dx.inputs[0])
+    dz = nt.nodes.new("ShaderNodeMath")
+    dz.operation = "SUBTRACT"
+    dz.inputs[1].default_value = 2.30
+    nt.links.new(sep.outputs["Z"], dz.inputs[0])
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(dx.outputs[0], comb.inputs[0])
+    nt.links.new(dz.outputs[0], comb.inputs[2])
+    length = nt.nodes.new("ShaderNodeVectorMath")
+    length.operation = "LENGTH"
+    nt.links.new(comb.outputs[0], length.inputs[0])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.clamp = True
+    mr.inputs["From Min"].default_value = 0.0
+    mr.inputs["From Max"].default_value = 4.4
+    mr.inputs["To Min"].default_value = 0.0
+    mr.inputs["To Max"].default_value = 1.0
+    nt.links.new(length.outputs["Value"], mr.inputs["Value"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.interpolation = "EASE"
+    stops = [(0.0, (0.40, 0.215, 0.070)), (0.12, (0.235, 0.120, 0.038)), (0.30, (0.072, 0.038, 0.014)),
+             (0.52, (0.018, 0.014, 0.010)), (0.76, (0.004, 0.004, 0.007)), (1.0, (0.0, 0.0, 0.0))]
+    els = ramp.color_ramp.elements
+    els[0].position = stops[0][0]
+    els[0].color = (stops[0][1][0], stops[0][1][1], stops[0][1][2], 1.0)
+    els[1].position = stops[-1][0]
+    els[1].color = (stops[-1][1][0], stops[-1][1][1], stops[-1][1][2], 1.0)
+    for pos, col in stops[1:-1]:
+        e = els.new(pos)
+        e.color = (col[0], col[1], col[2], 1.0)
+    nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
+    # keep the halo on the wall / upper cove: fade emission out toward the floor
+    zm = nt.nodes.new("ShaderNodeMapRange")
+    zm.interpolation_type = "SMOOTHSTEP"
+    zm.clamp = True
+    zm.inputs["From Min"].default_value = 0.15
+    zm.inputs["From Max"].default_value = 1.35
+    zm.inputs["To Min"].default_value = 0.0
+    zm.inputs["To Max"].default_value = 1.0
+    nt.links.new(sep.outputs["Z"], zm.inputs["Value"])
+    zcomb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(zm.outputs["Result"], zcomb.inputs[0])
+    nt.links.new(zm.outputs["Result"], zcomb.inputs[1])
+    nt.links.new(zm.outputs["Result"], zcomb.inputs[2])
+    mul = nt.nodes.new("ShaderNodeVectorMath")
+    mul.operation = "MULTIPLY"
+    nt.links.new(ramp.outputs["Color"], mul.inputs[0])
+    nt.links.new(zcomb.outputs[0], mul.inputs[1])
+    nt.links.new(mul.outputs[0], p.inputs["Emission Color"])
+    p.inputs["Emission Strength"].default_value = 1.0
+    # roughness from the surface normal: glossy where it faces up (floor), matte on the wall
+    geo_n = nt.nodes.new("ShaderNodeNewGeometry")
+    nsep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geo_n.outputs["Normal"], nsep.inputs[0])
+    nabs = nt.nodes.new("ShaderNodeMath")
+    nabs.operation = "ABSOLUTE"
+    nt.links.new(nsep.outputs["Z"], nabs.inputs[0])
+    rmap = nt.nodes.new("ShaderNodeMapRange")
+    rmap.interpolation_type = "SMOOTHSTEP"
+    rmap.clamp = True
+    rmap.inputs["From Min"].default_value = 0.30
+    rmap.inputs["From Max"].default_value = 0.95
+    rmap.inputs["To Min"].default_value = 0.62
+    rmap.inputs["To Max"].default_value = 0.08
+    nt.links.new(nabs.outputs[0], rmap.inputs["Value"])
+    nt.links.new(rmap.outputs["Result"], p.inputs["Roughness"])
+
+
+def build_cove(name, half_w=30.0, y_front=-30.0, y_curve=5.0, radius=2.4, z_top=12.0, arc_steps=24):
+    """One seamless mesh: floor -> quarter-circle cove -> tall back wall (normals face the set)."""
+    prof = [(y_front, 0.0)]
+    for i in range(arc_steps + 1):
+        a = -math.pi / 2.0 + (math.pi / 2.0) * i / arc_steps
+        prof.append((y_curve + radius * math.cos(a), radius + radius * math.sin(a)))
+    prof.append((y_curve + radius, z_top))
+    bm = bmesh.new()
+    rows = [(bm.verts.new((-half_w, y, z)), bm.verts.new((half_w, y, z))) for (y, z) in prof]
+    for i in range(len(rows) - 1):
+        a0, b0 = rows[i]
+        a1, b1 = rows[i + 1]
+        bm.faces.new((a0, b0, b1, a1))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    ob = bpy.data.objects.new(name, me)
+    sc.collection.objects.link(ob)
+    return ob
+
+
+def build_dark_world(color=(0.012, 0.011, 0.012), strength=0.35):
+    world = bpy.data.worlds.get("Case_World") or bpy.data.worlds.new("Case_World")
+    world.use_nodes = True
+    bg = world.node_tree.nodes.get("Background")
+    if bg is not None:
+        bg.inputs[0].default_value = (color[0], color[1], color[2], 1.0)
+        bg.inputs[1].default_value = float(strength)
+    sc.world = world
+    return world
+
+# ============================================================ materials
+build_material("M_AwardNight_Gold", "metal_paint", base_color=[1.0, 0.68, 0.26, 1.0], metallic=0.96,
+               roughness=0.10, scale=3.0, bump=0.0)
+clean_principled("M_AwardNight_Gold", **{"Base Color": (1.0, 0.68, 0.26, 1.0), "Metallic": 0.96, "Roughness": 0.10})
+build_material("M_AwardNight_GoldSatin", "metal_paint", base_color=[0.92, 0.55, 0.17, 1.0], metallic=0.95,
+               roughness=0.17, scale=3.0, bump=0.0)
+clean_principled("M_AwardNight_GoldSatin", **{"Base Color": (0.92, 0.55, 0.17, 1.0), "Metallic": 0.95, "Roughness": 0.17})
+build_material("M_AwardNight_Stone", "metal_paint", base_color=[0.012, 0.013, 0.018, 1.0], metallic=0.15,
+               roughness=0.25, scale=2.0, bump=0.0)
+build_stone("M_AwardNight_Stone", (0.004, 0.005, 0.007), (0.013, 0.014, 0.018), 0.18, 0.36, 2.3)
+clean_principled("M_AwardNight_Stone", **{"Specular IOR Level": 0.30})
+build_material("M_AwardNight_StoneDark", "metal_paint", base_color=[0.007, 0.008, 0.012, 1.0], metallic=0.12,
+               roughness=0.30, scale=2.0, bump=0.0)
+build_stone("M_AwardNight_StoneDark", (0.004, 0.005, 0.008), (0.011, 0.012, 0.016), 0.22, 0.40, 3.1)
+clean_principled("M_AwardNight_StoneDark", **{"Specular IOR Level": 0.30})
+build_material("M_AwardNight_Cove", "metal_paint", base_color=[0.008, 0.009, 0.013, 1.0], metallic=0.0,
+               roughness=0.2, scale=1.0, bump=0.0)
+build_cove_material("M_AwardNight_Cove")
+build_material("M_AwardNight_Inner", "plastic", base_color=[0.003, 0.0025, 0.002, 1.0], metallic=0.0,
+               roughness=0.9, scale=8.0, bump=0.0)
+clean_principled("M_AwardNight_Inner", **{"Base Color": (0.003, 0.0025, 0.002, 1.0), "Roughness": 0.9,
+                                          "Specular IOR Level": 0.0})
+build_material("M_AwardNight_Halo", "unlit", base_color=[1.0, 0.68, 0.30, 1.0], strength=2.0)
+set_emission("M_AwardNight_Halo", (1.0, 0.56, 0.19), 0.95)
+
+# ============================================================ plinth: dark stone, thin gold edges
+mk("box", name="GEO_AwardNight_PlinthBase", xr=(-0.66, 0.66), yr=(-0.54, 0.54), zr=(0.0, 0.10), bevel_mm=10, seg=3,
+   smooth_angle=35)
+mk("box", name="GEO_AwardNight_PlinthColumn", xr=(-0.43, 0.43), yr=(-0.43, 0.43), zr=(0.10, 0.762), bevel_mm=8, seg=3,
+   smooth_angle=35)
+mk("box", name="GEO_AwardNight_PlinthReveal", xr=(-0.447, 0.447), yr=(-0.447, 0.447), zr=(0.10, 0.118), bevel_mm=2,
+   seg=2, smooth_angle=35)
+mk("box", name="GEO_AwardNight_PlinthCollar", xr=(-0.445, 0.445), yr=(-0.445, 0.445), zr=(0.762, 0.786), bevel_mm=2,
+   seg=2, smooth_angle=35)
+mk("box", name="GEO_AwardNight_PlinthTop", xr=(-0.425, 0.425), yr=(-0.425, 0.425), zr=(0.782, 0.800), bevel_mm=5,
+   seg=2, smooth_angle=35)
+mk("box", name="GEO_AwardNight_Nameplate", xr=(-0.135, 0.135), yr=(-0.436, -0.428), zr=(0.600, 0.612), bevel_mm=2,
+   seg=2, smooth_angle=35)
+
+# ============================================================ trophy: clean modern chalice, no handles (z 0.80 -> 2.16)
+mk("cyl", name="GEO_AwardNight_TrophyFoot", p0=(0, 0, 0.800), p1=(0, 0, 0.842), r=0.235, segs=96, bevel_mm=10,
+   smooth_angle=35)
+mk("cyl", name="GEO_AwardNight_TrophyFootStep", p0=(0, 0, 0.842), p1=(0, 0, 0.880), r=0.185, segs=80, bevel_mm=6,
+   smooth_angle=35)
+mk("cyl", name="GEO_AwardNight_TrophyNeck", p0=(0, 0, 0.880), p1=(0, 0, 0.945), r=0.115, r2=0.062, segs=64,
+   bevel_mm=5, smooth_angle=35)
+mk("cyl", name="GEO_AwardNight_TrophyStem", p0=(0, 0, 0.945), p1=(0, 0, 1.245), r=0.044, r2=0.052, segs=48,
+   bevel_mm=3, smooth_angle=40)
+knop = [(1.075, 0.044), (1.095, 0.066), (1.125, 0.080), (1.155, 0.066), (1.175, 0.044)]
+mk("loft", name="GEO_AwardNight_TrophyKnop", rings=[ring(z, r, 56) for z, r in knop], smooth_angle=60)
+cup_profile = [(1.245, 0.050), (1.275, 0.072), (1.320, 0.105), (1.380, 0.145), (1.450, 0.185), (1.530, 0.220),
+               (1.620, 0.248), (1.710, 0.268), (1.800, 0.281), (1.870, 0.290), (1.915, 0.299), (1.932, 0.306),
+               (1.940, 0.294)]
+# 28 flat facets -> crisp vertical highlight bands on polished gold
+mk("loft", name="GEO_AwardNight_TrophyCup", rings=[ring(z, r, 28) for z, r in cup_profile], smooth_angle=8)
+mk("cyl", name="GEO_AwardNight_TrophyInner", p0=(0, 0, 1.9455), p1=(0, 0, 1.953), r=0.289, segs=80, smooth_angle=40)
+
+
+def make_torus(name, center, R, r, major=96, minor=14):
+    """Welded closed torus via bmesh (clean manifold, no seam duplicates)."""
     bm = bmesh.new()
     grid = []
     for i in range(major):
@@ -89,235 +349,76 @@ def make_torus(name, center, R, r, major=64, minor=16):
     return ob
 
 
-def set_emission(mat_name, color, strength):
-    """Runtime emission preset loses color/strength (node attribute clash) -> write the sockets directly."""
-    m = bpy.data.materials[mat_name]
-    for n in m.node_tree.nodes:
-        if n.bl_idname == "ShaderNodeEmission":
-            n.inputs["Color"].default_value = (float(color[0]), float(color[1]), float(color[2]), 1.0)
-            n.inputs["Strength"].default_value = float(strength)
-            n.color = (float(color[0]), float(color[1]), float(color[2]))
+make_torus("GEO_AwardNight_TrophyRim", (0.0, 0.0, 1.951), 0.301, 0.017, 96, 14)
+MODELED.append("GEO_AwardNight_TrophyRim")
+make_torus("GEO_AwardNight_CupCollar", (0.0, 0.0, 1.262), 0.068, 0.013, 64, 12)
+MODELED.append("GEO_AwardNight_CupCollar")
+mk("cyl", name="GEO_AwardNight_FinialStem", p0=(0, 0, 1.953), p1=(0, 0, 2.025), r=0.015, segs=24, smooth_angle=40)
+mk("prism", name="GEO_AwardNight_Star", profile=star_profile(0.0, 2.075, 0.088, 0.038, 5), axis="Y", a0=-0.014,
+   a1=0.014, bevel_mm=3, seg=2, angle_deg=35, smooth_angle=35)
 
-
-def add_strip_light(name, loc, target, power=300.0, width=0.4, height=2.6, color=(1.0, 1.0, 1.0)):
-    data = bpy.data.lights.new(name, type="AREA")
-    data.shape = "RECTANGLE"
-    data.size = float(width)
-    data.size_y = float(height)
-    data.energy = float(power)
-    data.color = color
-    obj = bpy.data.objects.new(name, data)
-    sc.collection.objects.link(obj)
-    obj.location = loc
-    look_at(obj, target)
-    return obj
-
-
-def build_stage_world():
-    """Dark studio-gradient world: warm horizon band for reflections + atmosphere."""
-    world = bpy.data.worlds.get("Case_World") or bpy.data.worlds.new("Case_World")
-    world.use_nodes = True
-    nt = world.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputWorld")
-    bg = nt.nodes.new("ShaderNodeBackground")
-    bg.inputs["Strength"].default_value = 1.0
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    mr = nt.nodes.new("ShaderNodeMapRange")
-    mr.inputs["From Min"].default_value = -1.0
-    mr.inputs["From Max"].default_value = 1.0
-    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
-    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
-    nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
-    stops = [(0.15, (0.004, 0.005, 0.010)), (0.35, (0.010, 0.010, 0.018)), (0.45, (0.026, 0.020, 0.018)),
-             (0.495, (0.040, 0.029, 0.021)), (0.56, (0.050, 0.040, 0.032)), (0.64, (0.10, 0.08, 0.06)),
-             (0.72, (0.17, 0.13, 0.09)), (0.80, (0.12, 0.09, 0.065)), (0.88, (0.04, 0.04, 0.045)),
-             (1.0, (0.004, 0.005, 0.012))]
-    el = ramp.color_ramp.elements
-    el[0].position = stops[0][0]
-    el[0].color = (stops[0][1][0], stops[0][1][1], stops[0][1][2], 1.0)
-    el[1].position = stops[-1][0]
-    el[1].color = (stops[-1][1][0], stops[-1][1][1], stops[-1][1][2], 1.0)
-    for pos, col in stops[1:-1]:
-        e = el.new(pos)
-        e.color = (col[0], col[1], col[2], 1.0)
-    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
-    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
-    sc.world = world
-    return world
-
-
-# ============================================================ materials
-build_material("M_AwardNight_Gold", "metal_paint", base_color=[1.0, 0.54, 0.09, 1.0], metallic=0.92,
-               roughness=0.13, scale=6.0, bump=0.0)
-build_material("M_AwardNight_GoldBright", "metal_paint", base_color=[1.0, 0.68, 0.22, 1.0], metallic=0.92,
-               roughness=0.14, scale=7.0, bump=0.02)
-build_material("M_AwardNight_Obsidian", "plastic", base_color=[0.006, 0.007, 0.012, 1.0], metallic=0.0,
-               roughness=0.20, scale=4.0, bump=0.02)
-build_material("M_AwardNight_Podium", "metal_paint", base_color=[0.006, 0.007, 0.014, 1.0], metallic=0.50,
-               roughness=0.45, scale=2.5, bump=0.03)
-build_material("M_AwardNight_Top", "plastic", base_color=[0.005, 0.006, 0.011, 1.0], metallic=0.0,
-               roughness=0.45, scale=3.0, bump=0.02)
-build_material("M_AwardNight_Floor", "metal_paint", base_color=[0.006, 0.007, 0.012, 1.0], metallic=0.35,
-               roughness=0.35, scale=1.2, bump=0.015)
-build_material("M_AwardNight_Glow", "unlit", base_color=[1.0, 0.56, 0.18, 1.0], strength=3.2)
-set_emission("M_AwardNight_Glow", (1.0, 0.50, 0.14), 2.2)
-build_material("M_AwardNight_Inner", "plastic", base_color=[0.004, 0.003, 0.002, 1.0], metallic=0.0,
-               roughness=0.88, scale=8.0, bump=0.0)
-def set_principled(mat_name, **inputs):
-    for _n in bpy.data.materials[mat_name].node_tree.nodes:
-        if _n.bl_idname == "ShaderNodeBsdfPrincipled":
-            for _k, _v in inputs.items():
-                if _k in _n.inputs:
-                    _n.inputs[_k].default_value = _v
-
-
-set_principled("M_AwardNight_Top", **{"Roughness": 0.80, "Specular IOR Level": 0.05})
-set_principled("M_AwardNight_Podium", **{"Specular IOR Level": 0.30})
-set_principled("M_AwardNight_Obsidian", **{"Roughness": 0.25, "Specular IOR Level": 0.25})
-set_principled("M_AwardNight_Floor", **{"Specular IOR Level": 0.35})
-
-# kill dielectric specular on the dark cup interior so it reads as a shadowed hollow
-for _n in bpy.data.materials["M_AwardNight_Inner"].node_tree.nodes:
-    if _n.bl_idname == "ShaderNodeBsdfPrincipled":
-        for _k in ("Specular IOR Level", "Specular"):
-            if _k in _n.inputs:
-                _n.inputs[_k].default_value = 0.0
-
-# ============================================================ podium (2.4 x 1.6 x 0.5)
-g("box", {"name": "GEO_AwardNight_Podium_Base", "xr": (-1.20, 1.20), "yr": (-0.80, 0.80), "zr": (0.0, 0.18),
-          "bevel_mm": 14, "seg": 3, "smooth_angle": 35})
-g("box", {"name": "GEO_AwardNight_Podium_Mid", "xr": (-1.05, 1.05), "yr": (-0.68, 0.68), "zr": (0.18, 0.36),
-          "bevel_mm": 10, "seg": 3, "smooth_angle": 35})
-g("box", {"name": "GEO_AwardNight_Podium_Top", "xr": (-0.90, 0.90), "yr": (-0.58, 0.58), "zr": (0.36, 0.50),
-          "bevel_mm": 10, "seg": 3, "smooth_angle": 35})
-
-# gold trim frame on the mid-tier ledge, hugging the top tier
-trim_objs = []
-for tag, xr, yr in (("Front", (-1.0, 1.0), (-0.645, -0.605)), ("Back", (-1.0, 1.0), (0.605, 0.645)),
-                    ("Left", (-0.965, -0.925), (-0.605, 0.605)), ("Right", (0.925, 0.965), (-0.605, 0.605))):
-    n = "GEO_AwardNight_Trim_" + tag
-    g("box", {"name": n, "xr": xr, "yr": yr, "zr": (0.36, 0.376), "bevel_mm": 3, "seg": 2})
-    trim_objs.append(n)
-
-# glowing under-line around the base of the mid tier
-glow_objs = []
-for tag, xr, yr in (("Front", (-1.085, 1.085), (-0.715, -0.682)), ("Back", (-1.085, 1.085), (0.682, 0.715)),
-                    ("Left", (-1.088, -1.052), (-0.682, 0.682)), ("Right", (1.052, 1.088), (-0.682, 0.682))):
-    n = "GEO_AwardNight_Glow_" + tag
-    g("box", {"name": n, "xr": xr, "yr": yr, "zr": (0.18, 0.195)})
-    glow_objs.append(n)
-
-# front plaque with a dark engraving inlay
-g("box", {"name": "GEO_AwardNight_Plaque", "xr": (-0.32, 0.32), "yr": (-0.815, -0.798), "zr": (0.055, 0.14),
-          "bevel_mm": 5, "seg": 2, "smooth_angle": 35})
-g("box", {"name": "GEO_AwardNight_PlaqueInlay", "xr": (-0.24, 0.24), "yr": (-0.822, -0.812), "zr": (0.086, 0.108),
-          "bevel_mm": 2, "seg": 2})
-
-# ============================================================ trophy (z 0.50 -> 1.965, 1.465 m tall)
-g("cyl", {"name": "GEO_AwardNight_TrophyBase", "p0": (0, 0, 0.50), "p1": (0, 0, 0.645), "r": 0.37, "segs": 72,
-          "bevel_mm": 14, "smooth_angle": 35})
-g("cyl", {"name": "GEO_AwardNight_TrophyBaseRing", "p0": (0, 0, 0.645), "p1": (0, 0, 0.695), "r": 0.315, "segs": 72,
-          "bevel_mm": 6, "smooth_angle": 35})
-g("cyl", {"name": "GEO_AwardNight_TrophyPedestal", "p0": (0, 0, 0.695), "p1": (0, 0, 0.765), "r": 0.24, "r2": 0.175,
-          "segs": 56, "bevel_mm": 6, "smooth_angle": 35})
-g("cyl", {"name": "GEO_AwardNight_TrophyStem", "p0": (0, 0, 0.765), "p1": (0, 0, 0.985), "r": 0.048, "r2": 0.056,
-          "segs": 40, "smooth_angle": 40})
-knop = [(0.822, 0.050), (0.842, 0.092), (0.875, 0.110), (0.908, 0.092), (0.928, 0.050)]
-g("loft", {"name": "GEO_AwardNight_TrophyKnop", "rings": [ring(z, r, 48) for z, r in knop], "smooth_angle": 60})
-
-# goblet body: outer wall lofted from stem to flared lip (closed solid)
-cup_profile = [(0.985, 0.062), (1.02, 0.082), (1.07, 0.100), (1.15, 0.124), (1.26, 0.156), (1.38, 0.196),
-               (1.50, 0.242), (1.60, 0.284), (1.68, 0.320), (1.715, 0.338), (1.730, 0.326)]
-g("loft", {"name": "GEO_AwardNight_TrophyCup", "rings": [ring(z, r, 72) for z, r in cup_profile], "smooth_angle": 55})
-# dark inner bowl disc peeking above the lip plane (reads as a hollow cup)
-g("cyl", {"name": "GEO_AwardNight_TrophyInner", "p0": (0, 0, 1.724), "p1": (0, 0, 1.738), "r": 0.314, "segs": 64,
-          "smooth_angle": 40})
-
-# rolled rim torus around the lip (welded bmesh)
-make_torus("GEO_AwardNight_TrophyRim", (0.0, 0.0, 1.733), 0.334, 0.021, 64, 16)
-
-# two handles: arcs swept from the upper cup down to the lower cup
-handle_names = []
-for side, tag in ((1.0, "R"), (-1.0, "L")):
-    hp = [(0.20, 0.0, 1.620), (0.30, 0.0, 1.658), (0.42, 0.0, 1.668), (0.53, 0.0, 1.635), (0.60, 0.0, 1.560),
-          (0.605, 0.0, 1.470), (0.545, 0.0, 1.390), (0.435, 0.0, 1.335), (0.30, 0.0, 1.300), (0.14, 0.0, 1.288)]
-    path = catmull_rom([(side * x, y, z) for (x, y, z) in hp], 6)
-    nm = "GEO_AwardNight_Handle_" + tag
-    rr = sweep()("build", {"name": nm, "path": path,
-                           "profile": {"type": "circle", "radius": 0.026, "segments": 16}, "cap": True})
-    print("HANDLE", tag, rr if isinstance(rr, str) else rr.get("ok"))
-    handle_names.append(nm)
-for nm in handle_names:
-    fix_normals(nm)
-
-# star finial on top of the cup
-g("cyl", {"name": "GEO_AwardNight_StarStem", "p0": (0, 0, 1.70), "p1": (0, 0, 1.80), "r": 0.024, "segs": 24,
-          "smooth_angle": 40})
-g("prism", {"name": "GEO_AwardNight_Star", "profile": star_profile(0.0, 1.86, 0.105, 0.042, 5), "axis": "Y",
-            "a0": -0.036, "a1": 0.036, "bevel_mm": 5, "seg": 2, "angle_deg": 35, "smooth_angle": 35})
+# ============================================================ halo ring behind the trophy (sweep, welded seam)
+HALO_C = (0.0, 0.72, 1.68)
+HALO_R = 0.90
+halo_path = [(HALO_C[0] + HALO_R * math.cos(2.0 * math.pi * i / 96), HALO_C[1],
+              HALO_C[2] + HALO_R * math.sin(2.0 * math.pi * i / 96)) for i in range(97)]
+rr = sweep()("build", {"name": "GEO_AwardNight_Halo", "path": halo_path,
+                       "profile": {"type": "circle", "radius": 0.010, "segments": 12}, "cap": True})
+print("HALO", rr if isinstance(rr, str) else rr.get("ok"))
+# weld the first/last cap rings together so the closed ring has no seam gap
+_ob = bpy.data.objects["GEO_AwardNight_Halo"]
+_bm = bmesh.new()
+_bm.from_mesh(_ob.data)
+_caps = [f for f in _bm.faces if len(f.verts) < 4]  # triangle-fan end caps
+print("HALO_CAPS", len(_caps))
+bmesh.ops.delete(_bm, geom=_caps, context="FACES_ONLY")
+_loose_e = [e for e in _bm.edges if not e.link_faces]
+_loose_v = [v for v in _bm.verts if not v.link_edges]
+bmesh.ops.delete(_bm, geom=_loose_e, context="EDGES")
+bmesh.ops.delete(_bm, geom=_loose_v, context="VERTS")
+bmesh.ops.remove_doubles(_bm, verts=_bm.verts, dist=0.0008)
+bmesh.ops.recalc_face_normals(_bm, faces=_bm.faces)
+_bm.to_mesh(_ob.data)
+_bm.free()
+_ob.data.update()
+MODELED.append("GEO_AwardNight_Halo")
 
 # ============================================================ floor
-add_plane("GEO_AwardNight_Floor", (-45.0, 45.0), (-45.0, 45.0), z=0.0, material="M_AwardNight_Floor")
-
-# ============================================================ background light bars (stage columns)
-strip_objs = []
-strip_specs = [(-31, 2.2, 0.060, 1.2, (1.0, 0.22, 0.008)), (-18, 3.0, 0.065, 1.6, (1.0, 0.26, 0.010)),
-               (-6, 3.8, 0.075, 2.0, (1.0, 0.30, 0.012)), (6, 4.0, 0.075, 2.1, (1.0, 0.33, 0.015)),
-               (18, 3.2, 0.065, 1.7, (1.0, 0.27, 0.010)), (31, 2.4, 0.060, 1.3, (1.0, 0.23, 0.008))]
-R_STRIP = 4.9
-CAM_AZ = 25.0
-for i, (delta, height, width, strength, col) in enumerate(strip_specs):
-    theta = RAD(CAM_AZ + 180.0 + delta)  # behind the trophy as seen from the camera
-    cx, cy = R_STRIP * math.sin(theta), -R_STRIP * math.cos(theta)
-    mname = "M_AwardNight_Strip_%02d" % i
-    build_material(mname, "unlit", base_color=[col[0], col[1], col[2], 1.0], strength=strength)
-    set_emission(mname, col, strength)
-    nm = "GEO_AwardNight_Strip_%02d" % i
-    g("box", {"name": nm, "xr": (cx - width / 2, cx + width / 2), "yr": (cy - 0.035, cy + 0.035),
-              "zr": (0.04, 0.04 + height)})
-    apply_material(mname, [nm])
-    strip_objs.append(nm)
+build_cove("GEO_AwardNight_Cove").data.materials.append(bpy.data.materials["M_AwardNight_Cove"])
 
 # ============================================================ material assignment
-apply_material("M_AwardNight_Gold", ["GEO_AwardNight_TrophyBaseRing", "GEO_AwardNight_TrophyPedestal",
-                                     "GEO_AwardNight_TrophyStem", "GEO_AwardNight_TrophyKnop",
-                                     "GEO_AwardNight_TrophyCup", "GEO_AwardNight_StarStem",
-                                     "GEO_AwardNight_Plaque"] + trim_objs + handle_names)
-apply_material("M_AwardNight_GoldBright", ["GEO_AwardNight_Star"])
-apply_material("M_AwardNight_Gold", ["GEO_AwardNight_TrophyRim"])
-apply_material("M_AwardNight_Obsidian", ["GEO_AwardNight_TrophyBase"])
-apply_material("M_AwardNight_Top", ["GEO_AwardNight_Podium_Top"])
-apply_material("M_AwardNight_Podium", ["GEO_AwardNight_Podium_Base", "GEO_AwardNight_Podium_Mid"])
-apply_material("M_AwardNight_Glow", glow_objs)
-apply_material("M_AwardNight_Inner", ["GEO_AwardNight_PlaqueInlay", "GEO_AwardNight_TrophyInner"])
+apply_material("M_AwardNight_Gold", ["GEO_AwardNight_TrophyFoot", "GEO_AwardNight_TrophyFootStep",
+                                     "GEO_AwardNight_TrophyNeck", "GEO_AwardNight_TrophyStem",
+                                     "GEO_AwardNight_TrophyKnop", "GEO_AwardNight_TrophyCup",
+                                     "GEO_AwardNight_TrophyRim", "GEO_AwardNight_CupCollar",
+                                     "GEO_AwardNight_FinialStem"])
+apply_material("M_AwardNight_GoldSatin", ["GEO_AwardNight_PlinthReveal", "GEO_AwardNight_PlinthCollar",
+                                          "GEO_AwardNight_Nameplate", "GEO_AwardNight_Star"])
+apply_material("M_AwardNight_Stone", ["GEO_AwardNight_PlinthColumn", "GEO_AwardNight_PlinthTop"])
+apply_material("M_AwardNight_StoneDark", ["GEO_AwardNight_PlinthBase"])
+apply_material("M_AwardNight_Inner", ["GEO_AwardNight_TrophyInner"])
+apply_material("M_AwardNight_Halo", ["GEO_AwardNight_Halo"])
 
-# ============================================================ lights
-add_area("L_AwardNight_Key", (3.8, -5.2, 5.6), (0, 0, 1.5), power=800, size=3.0, color=(1.0, 0.86, 0.68))
-add_area("L_AwardNight_Beauty", (4.8, -8.6, 7.0), (0, 0, 1.45), power=600, size=2.6, color=(1.0, 0.90, 0.80))
-add_area("L_AwardNight_Fill", (-5.5, -4.5, 3.2), (0, 0, 1.2), power=380, size=5.0, color=(0.42, 0.58, 1.0))
-add_area("L_AwardNight_Rim", (-3.2, 4.6, 5.0), (0, 0, 1.6), power=2000, size=2.5, color=(1.0, 0.72, 0.38))
-add_area("L_AwardNight_Kicker", (4.6, 3.2, 2.8), (0, 0, 1.6), power=800, size=1.8, color=(1.0, 0.55, 0.30))
-add_area("L_AwardNight_FrontFill", (2.0, -6.5, 1.3), (0, 0, 0.9), power=150, size=3.0, color=(0.75, 0.82, 1.0))
-add_area("L_AwardNight_Bounce", (0.8, -3.2, 0.30), (0, 0, 1.5), power=170, size=2.0, color=(1.0, 0.85, 0.68))
-add_strip_light("L_AwardNight_SpecL", (-3.0, -2.6, 2.6), (0, 0, 1.45), power=1100, width=0.22, height=3.0,
-                color=(1.0, 0.88, 0.72))
-add_strip_light("L_AwardNight_SpecR", (3.2, -2.4, 2.3), (0, 0, 1.45), power=700, width=0.16, height=2.6,
-                color=(1.0, 0.94, 0.86))
-add_strip_light("L_AwardNight_SpecFront", (2.0, -5.4, 3.2), (0, 0, 1.5), power=450, width=0.18, height=2.8,
-                color=(1.0, 0.93, 0.82))
-add_strip_light("L_AwardNight_SpecCool", (1.8, 2.8, 2.9), (0, 0, 1.5), power=700, width=0.30, height=2.6,
-                color=(0.52, 0.68, 1.0))
-add_spot("L_AwardNight_TopSpot", (0.6, -1.2, 5.6), (0, 0, 1.4), power=90, size=0.8, color=(1.0, 0.90, 0.78),
-         spot_size=36.0, blend=0.55)
+# ============================================================ lights: one key, cool fill, warm rims, top spot
+add_area("L_AwardNight_Key", (3.0, -4.2, 4.2), (0, 0, 1.55), power=820, size=3.0, color=(1.0, 0.87, 0.72))
+add_area("L_AwardNight_Beauty", (-1.8, -5.2, 3.2), (0, 0, 1.75), power=320, size=2.6, color=(1.0, 0.86, 0.70))
+add_area("L_AwardNight_Fill", (-4.0, -4.6, 2.2), (0, 0, 1.4), power=120, size=4.0, color=(0.42, 0.56, 1.0))
+add_area("L_AwardNight_RimL", (-2.4, 2.9, 3.9), (0, 0, 1.7), power=1050, size=1.4, color=(1.0, 0.72, 0.40))
+add_area("L_AwardNight_TopSoft", (0.0, -1.2, 5.2), (0, 0, 1.75), power=260, size=1.6, color=(1.0, 0.88, 0.72))
+add_area("L_AwardNight_RimR", (2.9, 2.6, 2.6), (0, 0, 1.6), power=450, size=1.0, color=(1.0, 0.82, 0.58))
+add_area("L_AwardNight_FrontFill", (1.0, -6.0, 1.2), (0, 0, 0.9), power=70, size=3.0, color=(0.70, 0.78, 1.0))
+add_area("L_AwardNight_FloorWash", (0.0, -3.2, 4.8), (0, 0.4, 0.0), power=320, size=5.0, color=(1.0, 0.82, 0.62))
+add_area("L_AwardNight_CupBounce", (-1.6, -4.0, 1.2), (0, 0, 1.45), power=110, size=2.2, color=(1.0, 0.80, 0.54))
+add_area("L_AwardNight_FrontSoft", (0.3, -6.2, 3.0), (0, 0, 1.9), power=170, size=3.0, color=(1.0, 0.86, 0.70))
+add_area("L_AwardNight_BaseKick", (0.6, -3.0, 0.35), (0, -0.5, 0.08), power=45, size=1.2, color=(1.0, 0.82, 0.60))
+add_strip_light("L_AwardNight_SpecL", (-2.9, -3.2, 2.5), (0, 0, 1.5), power=200, width=0.16, height=2.8,
+                color=(1.0, 0.90, 0.78))
+add_strip_light("L_AwardNight_SpecR", (3.1, -3.0, 2.2), (0, 0, 1.5), power=150, width=0.12, height=2.6,
+                color=(1.0, 0.95, 0.88))
+add_spot("L_AwardNight_TopSpot", (0.20, 0.3, 7.0), (0, 0, 0.8), power=5200, size=0.5, color=(1.0, 0.90, 0.78),
+         spot_size=32.0, blend=0.85)
 
 # ============================================================ audit (before mgkit ops)
-MODELED = ["GEO_AwardNight_Podium_Base", "GEO_AwardNight_Podium_Mid", "GEO_AwardNight_Podium_Top"] + trim_objs + glow_objs + [
-    "GEO_AwardNight_Plaque", "GEO_AwardNight_PlaqueInlay", "GEO_AwardNight_TrophyBase", "GEO_AwardNight_TrophyBaseRing",
-    "GEO_AwardNight_TrophyPedestal", "GEO_AwardNight_TrophyStem", "GEO_AwardNight_TrophyKnop", "GEO_AwardNight_TrophyCup",
-    "GEO_AwardNight_TrophyInner", "GEO_AwardNight_TrophyRim", "GEO_AwardNight_StarStem", "GEO_AwardNight_Star"] + handle_names + strip_objs
 a = audit_objects(MODELED)
 print("AUDIT verdict=%r state=%r ok=%r reason=%r" % (a.get("verdict"), a.get("state"), a.get("ok"), a.get("reason")))
 print("AUDIT_TOTALS", json.dumps(a.get("totals"), ensure_ascii=False))
@@ -331,22 +432,22 @@ audit_digest = {"verdict": a.get("verdict"), "reason": a.get("reason"), "totals"
 
 # ============================================================ mgkit treatment
 ops = run_mgkit([
-    {"op": "line_growth", "params": {"shape": "spiral", "count": 4, "thickness": 0.019, "color1": "#ffc45c",
-                                    "color2": "#ff6e1f", "duration": 2.4, "stagger": 0.22, "loop": False,
-                                    "turbulence": 0.05, "glow": 2.6, "seed": 3}},
-    {"op": "light_trails", "params": {"count": 8, "length": 3.0, "thickness": 0.024, "color": "#ffb040",
-                                     "head_color": "#ffe8bc", "speed": 6.0, "taper": 2.6, "turbulence": 0.18,
-                                     "bend": 1.0, "glow": 2.2, "seed": 5}},
-    {"op": "particle_field", "params": {"count": 520, "emitter": "sphere", "spread": 2.6, "size": 0.014,
-                                       "wind": [0.40, 0.0, 0.18], "turbulence": 0.45, "speed": 0.9, "gravity": 0.3,
-                                       "shape": "shard", "colors": ["#ffc96a", "#ffe0a0", "#ff8f3a"],
-                                       "emission": 2.0, "swirl": 0.65, "seed": 11}},
-    {"op": "camera_move", "params": {"move": "orbit_right", "origin": "default", "target": [0, 0, 1.48],
-                                    "distance": 8.7, "height": 2.0, "azimuth": 25, "angle": 8.0, "duration": 3.0,
+    {"op": "line_growth", "params": {"shape": "spiral", "count": 1, "thickness": 0.005, "color1": "#f2b75c",
+                                    "color2": "#f2b75c", "duration": 2.2, "stagger": 0.0, "loop": False,
+                                    "turbulence": 0.03, "glow": 1.1, "seed": 7}},
+    {"op": "light_trails", "params": {"count": 1, "length": 1.4, "thickness": 0.008, "color": "#ffb64f",
+                                     "head_color": "#ffe2b0", "speed": 3.6, "taper": 3.6, "turbulence": 0.06,
+                                     "bend": 0.4, "glow": 0.85, "seed": 9}},
+    {"op": "particle_field", "params": {"count": 155, "emitter": "box", "spread": 1.35, "size": 0.0085,
+                                       "wind": [0.16, 0.0, 0.05], "turbulence": 0.18, "speed": 0.50, "gravity": 0.06,
+                                       "shape": "shard", "colors": ["#e8b257", "#ffd489", "#c9943f"],
+                                       "emission": 0.95, "swirl": 0.22, "seed": 17}},
+    {"op": "camera_move", "params": {"move": "orbit_right", "origin": "default", "target": [0, 0, 1.42],
+                                    "distance": 8.6, "height": 0.36, "azimuth": 13, "angle": 5.0, "duration": 3.0,
                                     "ease": "in_out", "lens": 52}},
-    {"op": "camera_shake", "params": {"mode": "handheld", "strength": 0.026, "rotation": 0.20, "seed": 2}},
-    {"op": "dof", "params": {"focus_distance": 8.65, "fstop": 2.8, "blades": 7}},
-], options={"seed": 0, "fps": 30, "frames": [1, 150], "resolution": [1280, 720], "engine": "eevee", "samples": 48,
+    {"op": "camera_shake", "params": {"mode": "handheld", "strength": 0.010, "rotation": 0.06, "scale": 28, "seed": 2}},
+    {"op": "dof", "params": {"focus_distance": 8.6, "fstop": 2.4, "blades": 9}},
+], options={"seed": 0, "fps": 30, "frames": [1, 150], "resolution": [1280, 720], "engine": "eevee", "samples": 64,
             "glare": True, "view_transform": "AgX", "transparent": False})
 for r in ops:
     print("OP", r["op"], r["seconds"], json.dumps(r["summary"], ensure_ascii=False)[:400])
@@ -365,14 +466,14 @@ def tune(col_name, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1)):
     return len(col.objects)
 
 
-print("TUNE LineGrowth", tune("LineGrowth", loc=(0, 0.15, 1.46), rot=(0, 0, RAD(25.0)), scale=(0.52, 1.0, 0.88)))
-print("TUNE LightTrails", tune("LightTrails", loc=(0, 0.75, 1.50), rot=(0, RAD(-8.0), 0), scale=(1, 1, 1)))
+print("TUNE LineGrowth", tune("LineGrowth", loc=(0, 0.70, 1.70), rot=(0, 0, RAD(13.0)), scale=(0.84, 1.0, 0.66)))
+print("TUNE LightTrails", tune("LightTrails", loc=(0, 2.60, 2.62), rot=(0, 0, 0), scale=(1.0, 0.5, 0.5)))
 pf = bpy.data.objects.get("Particles_Field")
 if pf is not None:
-    pf.location = (0.0, 0.90, 2.05)
+    pf.location = (0.0, 1.4, 3.00)
 
-# ---- dark stage world with a warm horizon band (mgkit ops reset it; set our own after)
-build_stage_world()
+# ---- dark halo world (mgkit ops reset the world; set ours after)
+build_dark_world()
 
 # ============================================================ renders
 try:
@@ -382,19 +483,18 @@ except Exception as exc:
     print("LOOK fallback", exc)
 
 FRAMES = [25, 55, 85]
-# build the mgkit compositor bloom, then dial it back so bright rims do not wash out the gold
-render.configure(sc, engine="eevee", samples=48, resolution=(1280, 720), glare=True, view_transform="AgX",
+render.configure(sc, engine="eevee", samples=64, resolution=(1280, 720), glare=True, view_transform="AgX",
                  transparent=False)
 for _n in bpy.data.node_groups["MG_Compositor"].nodes:
     if _n.bl_idname == "CompositorNodeGlare":
-        _n.inputs["Strength"].default_value = 0.34
-        _n.inputs["Size"].default_value = 0.46
-        _n.inputs["Threshold"].default_value = 1.05
-renders = render_stills(os.path.join(CASE_DIR, "render_{frame}.png"), FRAMES, engine="eevee", samples=48,
+        _n.inputs["Strength"].default_value = 0.20
+        _n.inputs["Size"].default_value = 0.42
+        _n.inputs["Threshold"].default_value = 1.20
+renders = render_stills(os.path.join(CASE_DIR, "render_{frame}.png"), FRAMES, engine="eevee", samples=64,
                         resolution=[1280, 720], glare=False, view_transform="AgX")
 print("RENDERS", renders)
 
 finish(CASE_DIR, "award_night", ops, MODELED, a, renders,
-       notes="Award Night: hollow golden goblet trophy with star finial on a 3-tier lacquer podium, spiral gold light ribbons, warm light trails, gold confetti; 3 frames of a gentle orbit.",
+       notes="Award Night V2: clean modern gold chalice on a dark stone plinth with thin gold edges and a fine halo ring; one delicate light ribbon, a few gold flakes, single top spotlight, large light ratio; 3 frames of a gentle orbit.",
        extra={"title": "荣耀之夜 / Award Night", "audit_digest": audit_digest})
 print("ALL_OK")

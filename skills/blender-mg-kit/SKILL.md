@@ -7,7 +7,9 @@ metadata:
 
 # blender-mg-kit · Blender 动态图形算子库
 
-仓库：`E:\code\blender-mg-kit`（GitHub `mifeixiong/blender-mg-kit`）。18 个无头 Blender 算子，把 AE 插件里值得迁移的能力（Plexus、Trapcode、Carousel、Projection 3D、Twitch、EasyCam…）用 Blender 原生 Geometry Nodes / F-Curve / UV 投影重建，统一成 JSON 参数 + 确定性种子 + 机器可读结果。
+仓库：`E:\code\blender-mg-kit`（GitHub `mifeixiong/blender-mg-kit`）。依赖：Blender 5.3.x（实测 5.3.1）即可运行全部 18 个算子与 15 个 recipe；重跑 `examples/cases/` 建模案例另需 [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin)（提供 `blender_run` 与 `dsh_blender_runtime`，实测 v3.1.0-alpha.2.1）；拼总览图需 Pillow（可选）。
+
+18 个无头 Blender 算子，把 AE 插件里值得迁移的能力（Plexus、Trapcode、Carousel、Projection 3D、Twitch、EasyCam…）用 Blender 原生 Geometry Nodes / F-Curve / UV 投影重建，统一成 JSON 参数 + 确定性种子 + 机器可读结果。
 
 ## 何时使用
 

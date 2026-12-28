@@ -1,7 +1,7 @@
 {
   "case": "launch_stage",
   "title": "发布会舞台 / Launch Stage",
-  "built_at": "2026-12-28T22:05:19+0800",
+  "built_at": "2026-12-28T23:23:33+0800",
   "blender": "5.3.1",
   "units": {
     "system": "METRIC",
@@ -9,78 +9,76 @@
   },
   "modeled_objects": [
     "GEO_Launch_Ground",
-    "GEO_Launch_Tier1",
-    "GEO_Launch_Tier2",
-    "GEO_Launch_Tier3",
-    "GEO_Launch_Trim1",
-    "GEO_Launch_Trim2",
-    "GEO_Launch_Trim3",
-    "GEO_Launch_Plinth",
+    "GEO_Launch_PlinthColumn",
+    "GEO_Launch_PlinthTop",
+    "GEO_Launch_InlayRing",
+    "GEO_Launch_BottleRing",
+    "GEO_Launch_SeamBand",
+    "GEO_Launch_Backdrop",
     "GEO_Launch_BottleBody",
-    "GEO_Launch_Neck",
+    "GEO_Launch_GlassBase",
+    "GEO_Launch_Liquid",
     "GEO_Launch_Collar",
+    "GEO_Launch_CapBand",
     "GEO_Launch_Cap",
-    "GEO_Launch_LabelPlate",
-    "GEO_Launch_LabelLineV",
-    "GEO_Launch_LabelDot",
+    "GEO_Launch_CapTop",
+    "GEO_Launch_EmblemBar",
+    "GEO_Launch_EmblemDot",
     "GEO_Launch_ArchMain",
-    "GEO_Launch_ArchInner",
-    "GEO_Launch_ArchOuter",
-    "GEO_Launch_FloorRing"
+    "GEO_Launch_ArchAccent"
   ],
   "mgkit_ops": [
     {
       "op": "particle_field",
       "params": {
-        "count": 400,
+        "count": 55,
         "emitter": "sphere",
-        "spread": 2.9,
-        "size": 0.014,
+        "spread": 1.9,
+        "size": 0.005,
         "wind": [
-          0.2,
+          0.1,
           0.0,
-          0.1
+          0.04
         ],
-        "turbulence": 0.5,
-        "speed": 0.9,
-        "gravity": 0.1,
+        "turbulence": 0.35,
+        "speed": 0.45,
+        "gravity": 0.02,
         "shape": "sphere",
         "colors": [
-          "#ffd27a",
-          "#ffc15a",
-          "#ffe2b0",
-          "#7fe7ff"
+          "#ffd9a8",
+          "#ffc98a",
+          "#fff1dc"
         ],
-        "emission": 1.9,
-        "swirl": 0.4,
-        "seed": 7
+        "emission": 0.9,
+        "swirl": 0.12,
+        "seed": 11
       },
       "summary": {
         "objects": 1,
         "object": "Particles_Field",
         "collection": "Particles",
-        "count": 400,
+        "count": 55,
         "emitter": "sphere",
         "shape": "sphere",
-        "emission": 1.9,
+        "emission": 0.9,
         "gn": "Particles_Field_GN"
       }
     },
     {
       "op": "camera_move",
       "params": {
-        "move": "orbit_right",
+        "move": "push_in",
         "target": [
+          0.09,
           0.0,
-          0.0,
-          1.25
+          0.985
         ],
-        "distance": 8.2,
-        "height": 1.55,
-        "azimuth": 18.0,
-        "amount": 0.35,
-        "angle": 10.0,
-        "lens": 48.0,
+        "distance": 5.3,
+        "height": 0.42,
+        "azimuth": 9.0,
+        "amount": 0.055,
+        "angle": 30.0,
+        "lens": 55.0,
         "duration": 3.2,
         "ease": "in_out",
         "origin": "default",
@@ -88,44 +86,44 @@
       },
       "summary": {
         "camera": "MG_Camera",
-        "move": "orbit_right",
+        "move": "push_in",
         "origin": "default",
         "ease": "in_out",
         "start_frame": 1,
         "end_frame": 97,
         "keys": 49,
         "start_location": [
-          2.4883,
-          -7.6581,
-          2.8
+          0.9165,
+          -5.2183,
+          1.405
         ],
         "end_location": [
-          3.7803,
-          -7.1096,
-          2.8
+          0.871,
+          -4.9313,
+          1.3819
         ],
         "start_rotation": [
-          1.3806,
+          1.4915,
           -0.0,
-          0.3142
+          0.1571
         ],
         "end_rotation": [
-          1.3806,
-          0.0,
-          0.4887
+          1.4915,
+          -0.0,
+          0.1571
         ],
-        "lens": 48.0
+        "lens": 55.0
       }
     },
     {
       "op": "camera_shake",
       "params": {
         "mode": "handheld",
-        "strength": 0.03,
-        "rotation": 0.22,
+        "strength": 0.012,
+        "rotation": 0.08,
         "scale": -1.0,
         "speed": -1.0,
-        "seed": 3,
+        "seed": 5,
         "channels": "both",
         "impact_time": 0.0,
         "impact_length": 0.8
@@ -133,11 +131,11 @@
       "summary": {
         "camera": "MG_Camera",
         "mode": "handheld",
-        "strength": 0.03,
-        "rotation": 0.22,
+        "strength": 0.012,
+        "rotation": 0.08,
         "scale": 22.0,
         "depth": 1,
-        "seed": 3,
+        "seed": 5,
         "channels": "both",
         "modifiers": 6,
         "added_base_keys": 0
@@ -147,8 +145,8 @@
       "op": "dof",
       "params": {
         "focus_object": "",
-        "focus_distance": 8.1,
-        "fstop": 2.0,
+        "focus_distance": 5.12,
+        "fstop": 2.2,
         "blades": 0,
         "rotation": 0.0,
         "ratio": 1.0
@@ -157,8 +155,8 @@
         "camera": "MG_Camera",
         "focus_mode": "distance",
         "focus_object": null,
-        "focus_distance": 8.1,
-        "fstop": 2.0,
+        "focus_distance": 5.12,
+        "fstop": 2.2,
         "blades": 0,
         "use_dof": true
       }
@@ -168,15 +166,16 @@
     "fps": 30,
     "frame_start": 1,
     "frame_end": 97,
-    "objects": 27,
+    "objects": 28,
     "collections": [
+      "COL_Launch_Backdrop",
       "COL_Launch_Hero",
       "COL_Launch_Stage",
       "MG_Camera",
       "Particles"
     ]
   },
-  "notes": "Launch Stage: three-tier dark metal dais, faceted lacquer serum flacon with faceted gold cap, full-circle gold/cyan halo arch; mgkit particle dust + slow orbit + handheld shake + f/2.0 DOF.",
+  "notes": "Launch Stage V2 (luxury fragrance still): monolithic obsidian plinth with fine gold inlay, slender glass serum flacon with thick tinted base and amber liquid, slim black/gold cap, minimal gold emblem; radial gradient backdrop + broad warm arch light band; side/back rim strips, sparse warm dust, 55mm push-in, f/2.2 DOF.",
   "audit_mesh": {
     "ok": true,
     "verdict": "pass",
@@ -184,14 +183,14 @@
   },
   "blend": {
     "path": "examples/cases/launch_stage/case.blend",
-    "md5": "b6bde3ea20317a4c9de31ad121f3f022",
-    "bytes": 317032
+    "md5": "4ccfd7618448042ff83bd763fa8493a7",
+    "bytes": 305462
   },
   "renders": [
     {
       "path": "examples/cases/launch_stage/render_0018.png",
-      "md5": "4454e63bb48a58bdca39a9f9adaff97c",
-      "bytes": 1027444,
+      "md5": "285279300eb4fe7635aba4f80e3e4c14",
+      "bytes": 823684,
       "size": [
         1280,
         720
@@ -199,8 +198,8 @@
     },
     {
       "path": "examples/cases/launch_stage/render_0050.png",
-      "md5": "44f978d0a0b415dd4090ca252b12eac1",
-      "bytes": 1025725,
+      "md5": "9710ac39180e44962a29513df5def827",
+      "bytes": 825223,
       "size": [
         1280,
         720
@@ -208,8 +207,8 @@
     },
     {
       "path": "examples/cases/launch_stage/render_0088.png",
-      "md5": "41ae6b411f9603605fa91292fdbb1045",
-      "bytes": 1018153,
+      "md5": "b5120e478032ddf3400dbf503a356089",
+      "bytes": 828369,
       "size": [
         1280,
         720
@@ -222,21 +221,28 @@
     88
   ],
   "lights": [
+    "L_Launch_Back",
+    "L_Launch_Bounce",
     "L_Launch_Fill",
-    "L_Launch_Front",
+    "L_Launch_Hair",
     "L_Launch_Key",
-    "L_Launch_Kick",
-    "L_Launch_Rim",
-    "L_Launch_Top"
+    "L_Launch_PlinthKick",
+    "L_Launch_RimL",
+    "L_Launch_RimR"
   ],
   "materials": [
-    "M_Launch_CyanGlow",
+    "M_Launch_ArchAccent",
+    "M_Launch_ArchGlow",
+    "M_Launch_Backdrop",
+    "M_Launch_CapBlack",
     "M_Launch_Emblem",
+    "M_Launch_Glass",
+    "M_Launch_GlassBase",
     "M_Launch_Gold",
-    "M_Launch_GoldCap",
-    "M_Launch_GoldGlow",
+    "M_Launch_GoldSoft",
     "M_Launch_Ground",
-    "M_Launch_Lacquer",
-    "M_Launch_Stage"
+    "M_Launch_Liquid",
+    "M_Launch_Stone",
+    "M_Launch_StoneTop"
   ]
 }

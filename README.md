@@ -16,7 +16,7 @@
 - **真三维**：真实透视/视差、Geometry Nodes 驱动、Scene Time 动画（不逐帧烘焙），EEVEE 单帧约 1–3 秒（1280×720）。
 - **可进 AE 合成**：`--transparent` 输出 RGBA PNG 序列，`--render-frames` 批量出帧。
 
-环境：**Blender 5.3.1**（Steam 版实测），零第三方依赖，只用 Blender 自带 Python。
+环境：核心库（`mgkit/` + recipes）只需要 **Blender 5.3.x**（实测 5.3.1），零第三方 Python 依赖，只用 Blender 自带 Python。重跑 `examples/cases/` 的建模案例需要 DSH + [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin)，生成总览拼图需要 Pillow —— 详见下方[依赖](#依赖--requirements)。
 
 ## 快速开始
 
@@ -45,6 +45,23 @@ python tools\run_mgkit.py recipe examples\recipes\networks_plexus_demo.json --sa
 ```
 
 常用全局参数：`--save x.blend`、`--render x.png`、`--frame N`、`--render-frames 1,30,60`、`--engine eevee|cycles|workbench`、`--samples N`、`--resolution 1280x720`、`--fps 30`、`--frames 1-150`、`--seed N`、`--transparent`、`--no-glare`、`--view-transform AgX|Standard`、`--report result.json`、`--json`。
+
+## 依赖 / Requirements
+
+| 用途 | 依赖 | 版本 / 说明 |
+|---|---|---|
+| 运行 `mgkit` 算子、CLI、`examples/recipes/` | **Blender** | 5.3.x（实测 **5.3.1**，Steam 版）；只使用 Blender 自带 Python 与 `bpy`/`bmesh`/`mathutils`，**无第三方 Python 包**。5.3 的 `scene.compositing_node_group`、Geometry Nodes 接口与 4.x 有差异，暂只验证 5.3.1。 |
+| 运行 `tools/run_mgkit.py`、`tests/run_recipes.py`、`tests/check_cases.py` | Python 3 | 仅标准库（实测 3.14）；通过 `BLENDER_EXE` 环境变量可覆盖 Blender 路径（默认 `D:\program\steam\steamapps\common\Blender\blender.exe`）。 |
+| **重跑 `examples/cases/` 建模案例** | [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin)（DSH 插件） | 实测 **v3.1.0-alpha.2.1**（addon v2.1.1 / protocol 13）。案例脚本通过 `blender_run(kind="headless")` 启动作业，并 `import dsh_blender_runtime`（`geo` / `sweep` / `material` / `audit_mesh` 等，来自插件随包的 `blender-modeling` 技能）。不装插件也能运行全部 18 个 mgkit 算子与 15 个 recipe。 |
+| 生成 `examples/cases/contact_sheet.png` | Python + Pillow（可选） | `python examples/cases/make_contact_sheet.py`；仅拼图脚本需要，核心库不需要。 |
+| 把 PNG 序列编码成 MP4（可选） | ffmpeg | 本库只出单帧/序列；编码用 Blender 自带动画渲染或 ffmpeg。 |
+
+**dsh-blender-plugin 的安装**：在 DeepSeek Harness 中按其仓库 [README](https://github.com/sixtysevenlf/dsh-blender-plugin) 安装（npm 安装 + addon zip），启用后即获得 `blender_run` / `blender_op` 等工具和随包的 `blender-modeling` 技能。插件在 Windows / macOS / Linux 均可用；无 GUI 时用 `blender_run(kind="headless")` 跑全新 Blender 进程即可，不需要打开 Blender 界面。
+
+```powershell
+# 可选：指定自己的 Blender 可执行文件
+$env:BLENDER_EXE = "D:\program\steam\steamapps\common\Blender\blender.exe"
+```
 
 ## 算子目录
 
@@ -92,11 +109,11 @@ python tools\run_mgkit.py recipe examples\recipes\networks_plexus_demo.json --sa
 
 | 案例 | 建模对象 | mgkit 算子 | 成图 |
 |---|---|---|---|
-| [发布会舞台 / Launch Stage](examples/cases/launch_stage/) | 19 | particle_field · camera_move · camera_shake · dof | [0018](examples/cases/launch_stage/render_0018.png) · [0050](examples/cases/launch_stage/render_0050.png) · [0088](examples/cases/launch_stage/render_0088.png) |
-| [数据核心 / Data Core](examples/cases/data_core/) | 64 | plexus · camera_move · camera_shake · dof | [0012](examples/cases/data_core/render_0012.png) · [0054](examples/cases/data_core/render_0054.png) · [0096](examples/cases/data_core/render_0096.png) |
-| [旋转画廊 / Gallery Carousel](examples/cases/gallery_carousel/) | 86 | carousel · camera_shake · dof | [0001](examples/cases/gallery_carousel/render_0001.png) · [0040](examples/cases/gallery_carousel/render_0040.png) · [0080](examples/cases/gallery_carousel/render_0080.png) |
-| [荣耀之夜 / Award Night](examples/cases/award_night/) | 31 | line_growth · light_trails · particle_field · camera_move · camera_shake · dof | [0025](examples/cases/award_night/render_0025.png) · [0055](examples/cases/award_night/render_0055.png) · [0085](examples/cases/award_night/render_0085.png) |
-| [液态光廊 / Liquid Lounge](examples/cases/liquid_lounge/) | 10 | liquid_flow · particle_field · camera_move · camera_shake · dof | [0016](examples/cases/liquid_lounge/render_0016.png) · [0055](examples/cases/liquid_lounge/render_0055.png) · [0096](examples/cases/liquid_lounge/render_0096.png) |
+| [发布会舞台 / Launch Stage](examples/cases/launch_stage/) | 18 | particle_field · camera_move · camera_shake · dof | [0018](examples/cases/launch_stage/render_0018.png) · [0050](examples/cases/launch_stage/render_0050.png) · [0088](examples/cases/launch_stage/render_0088.png) |
+| [数据核心 / Data Core](examples/cases/data_core/) | 112 | plexus · camera_move · camera_shake · dof | [0012](examples/cases/data_core/render_0012.png) · [0054](examples/cases/data_core/render_0054.png) · [0096](examples/cases/data_core/render_0096.png) |
+| [旋转画廊 / Gallery Carousel](examples/cases/gallery_carousel/) | 43 | carousel · particle_field · camera_shake · dof | [0001](examples/cases/gallery_carousel/render_0001.png) · [0055](examples/cases/gallery_carousel/render_0055.png) · [0110](examples/cases/gallery_carousel/render_0110.png) |
+| [荣耀之夜 / Award Night](examples/cases/award_night/) | 18 | line_growth · light_trails · particle_field · camera_move · camera_shake · dof | [0025](examples/cases/award_night/render_0025.png) · [0055](examples/cases/award_night/render_0055.png) · [0085](examples/cases/award_night/render_0085.png) |
+| [液态光廊 / Liquid Lounge](examples/cases/liquid_lounge/) | 42 | liquid_flow · particle_field · camera_move · camera_shake · dof | [0016](examples/cases/liquid_lounge/render_0016.png) · [0055](examples/cases/liquid_lounge/render_0055.png) · [0096](examples/cases/liquid_lounge/render_0096.png) |
 
 案例由 `build_case.py` 一键重跑（`blender_run(kind="headless")`，需 DSH blender 插件的 `dsh_blender_runtime`）；场景构成、复现命令和踩坑记录见 [examples/cases/README.md](examples/cases/README.md)。
 ## 给 agent 的用法

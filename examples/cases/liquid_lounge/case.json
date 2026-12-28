@@ -1,43 +1,75 @@
 {
   "case": "liquid_lounge",
   "title": "液态光廊 / Liquid Lounge",
-  "built_at": "2026-12-28T22:03:40+0800",
+  "built_at": "2026-12-28T23:23:04+0800",
   "blender": "5.3.1",
   "units": {
     "system": "METRIC",
     "scale_length": 1.0
   },
   "modeled_objects": [
-    "GEO_Liquid_Mono_L1",
-    "GEO_Liquid_Mono_L1_Slot",
-    "GEO_Liquid_Mono_L2",
-    "GEO_Liquid_Mono_L2_Slot",
-    "GEO_Liquid_Mono_R1",
-    "GEO_Liquid_Mono_R1_Slot",
-    "GEO_Liquid_Mono_R2",
-    "GEO_Liquid_Mono_R2_Slot",
-    "GEO_Liquid_Mono_B1",
-    "GEO_Liquid_Mono_B1_Slot"
+    "GEO_Liquid_Floor",
+    "GEO_Liquid_Pool",
+    "GEO_Liquid_PoolRim",
+    "GEO_Liquid_GuideL",
+    "GEO_Liquid_GuideR",
+    "GEO_Liquid_Rib1",
+    "GEO_Liquid_RibGlow1",
+    "GEO_Liquid_Veil1",
+    "GEO_Liquid_Shoe1L",
+    "GEO_Liquid_Shoe1R",
+    "GEO_Liquid_Rib2",
+    "GEO_Liquid_RibGlow2",
+    "GEO_Liquid_Veil2",
+    "GEO_Liquid_Shoe2L",
+    "GEO_Liquid_Shoe2R",
+    "GEO_Liquid_Rib3",
+    "GEO_Liquid_RibGlow3",
+    "GEO_Liquid_Veil3",
+    "GEO_Liquid_Shoe3L",
+    "GEO_Liquid_Shoe3R",
+    "GEO_Liquid_Rib4",
+    "GEO_Liquid_RibGlow4",
+    "GEO_Liquid_Veil4",
+    "GEO_Liquid_Shoe4L",
+    "GEO_Liquid_Shoe4R",
+    "GEO_Liquid_Rib5",
+    "GEO_Liquid_RibGlow5",
+    "GEO_Liquid_Veil5",
+    "GEO_Liquid_Shoe5L",
+    "GEO_Liquid_Shoe5R",
+    "GEO_Liquid_Rib6",
+    "GEO_Liquid_RibGlow6",
+    "GEO_Liquid_Veil6",
+    "GEO_Liquid_Shoe6L",
+    "GEO_Liquid_Shoe6R",
+    "GEO_Liquid_Plinth",
+    "GEO_Liquid_PlinthRing",
+    "GEO_Liquid_Drop",
+    "GEO_Liquid_Halo1",
+    "GEO_Liquid_Halo2",
+    "GEO_Liquid_Halo3",
+    "GEO_Liquid_Portal"
   ],
   "mgkit_ops": [
     {
       "op": "liquid_flow",
       "params": {
-        "count": 5,
-        "length": 7.4,
-        "thickness": 0.066,
-        "color": "#0d74c8",
-        "speed": 0.7,
-        "turbulence": 0.45,
+        "count": 6,
+        "length": 10.0,
+        "thickness": 0.02,
+        "color": "#ff8a1f",
+        "speed": 0.5,
+        "turbulence": 0.35,
         "material": "emissive",
-        "seed": 3,
-        "spread": 2.9
+        "seed": 5,
+        "spread": 2.6
       },
       "summary": {
         "objects": 1,
         "object": "Particles_LiquidFlow",
         "collection": "Particles",
-        "count": 5,
+        "count": 6,
         "material": "emissive",
         "gn": "Particles_LiquidFlow_GN"
       }
@@ -45,54 +77,55 @@
     {
       "op": "particle_field",
       "params": {
-        "count": 460,
+        "count": 150,
         "emitter": "sphere",
-        "spread": 4.8,
-        "size": 0.018,
+        "spread": 3.8,
+        "size": 0.008,
         "wind": [
-          0.6,
+          0.15,
           0.0,
-          0.25
+          0.08
         ],
-        "turbulence": 0.55,
-        "speed": 1.0,
-        "gravity": 0.2,
+        "turbulence": 0.5,
+        "speed": 0.9,
+        "gravity": 0.08,
         "shape": "sphere",
         "colors": [
-          "#38e0ff",
-          "#b58cff",
-          "#ffffff"
+          "#ffd28a",
+          "#ff9a5a",
+          "#ff6f8a",
+          "#fff0d0"
         ],
-        "emission": 2.0,
-        "swirl": 0.8,
-        "seed": 4
+        "emission": 1.3,
+        "swirl": 0.3,
+        "seed": 7
       },
       "summary": {
         "objects": 1,
         "object": "Particles_Field",
         "collection": "Particles",
-        "count": 460,
+        "count": 150,
         "emitter": "sphere",
         "shape": "sphere",
-        "emission": 2.0,
+        "emission": 1.3,
         "gn": "Particles_Field_GN"
       }
     },
     {
       "op": "camera_move",
       "params": {
-        "move": "orbit_left",
+        "move": "push_in",
         "target": [
           0.0,
-          0.0,
-          1.7
+          5.3,
+          1.45
         ],
-        "distance": 10.4,
-        "height": 1.9,
-        "azimuth": 22.0,
-        "amount": 0.35,
-        "angle": 24.0,
-        "lens": 50.0,
+        "distance": 15.5,
+        "height": 0.6,
+        "azimuth": 3.0,
+        "amount": 0.07,
+        "angle": 30.0,
+        "lens": 40.0,
         "duration": 3.2,
         "ease": "in_out",
         "origin": "default",
@@ -100,41 +133,41 @@
       },
       "summary": {
         "camera": "MG_Camera",
-        "move": "orbit_left",
+        "move": "push_in",
         "origin": "default",
         "ease": "in_out",
         "start_frame": 1,
         "end_frame": 97,
         "keys": 49,
         "start_location": [
-          3.8303,
-          -9.4804,
-          3.6
+          0.8106,
+          -10.1672,
+          2.05
         ],
         "end_location": [
-          -0.3568,
-          -10.2187,
-          3.6
+          0.7539,
+          -9.0845,
+          2.008
         ],
         "start_rotation": [
-          1.3871,
+          1.5321,
           -0.0,
-          0.384
+          0.0524
         ],
         "end_rotation": [
-          1.3871,
-          0.0,
-          -0.0349
+          1.5321,
+          -0.0,
+          0.0524
         ],
-        "lens": 50.0
+        "lens": 40.0
       }
     },
     {
       "op": "camera_shake",
       "params": {
         "mode": "handheld",
-        "strength": 0.035,
-        "rotation": 0.25,
+        "strength": 0.02,
+        "rotation": 0.12,
         "scale": -1.0,
         "speed": -1.0,
         "seed": 2,
@@ -145,8 +178,8 @@
       "summary": {
         "camera": "MG_Camera",
         "mode": "handheld",
-        "strength": 0.035,
-        "rotation": 0.25,
+        "strength": 0.02,
+        "rotation": 0.12,
         "scale": 22.0,
         "depth": 1,
         "seed": 2,
@@ -159,7 +192,7 @@
       "op": "dof",
       "params": {
         "focus_object": "",
-        "focus_distance": 10.4,
+        "focus_distance": 16.4,
         "fstop": 2.8,
         "blades": 7,
         "rotation": 0.0,
@@ -169,7 +202,7 @@
         "camera": "MG_Camera",
         "focus_mode": "distance",
         "focus_object": null,
-        "focus_distance": 10.4,
+        "focus_distance": 16.4,
         "fstop": 2.8,
         "blades": 7,
         "use_dof": true
@@ -180,14 +213,16 @@
     "fps": 30,
     "frame_start": 1,
     "frame_end": 150,
-    "objects": 17,
+    "objects": 51,
     "collections": [
-      "COL_Liquid",
+      "COL_Liquid_Corridor",
+      "COL_Liquid_Hero",
+      "COL_Liquid_Stage",
       "MG_Camera",
       "Particles"
     ]
   },
-  "notes": "Dark monoliths with emissive light slots + reflective floor modeled via blender-modeling geo/material presets (open stage plane excluded from closed-mesh audit); mgkit liquid_flow ribbons, particle dust, orbit camera, handheld shake and DOF.",
+  "notes": "Liquid Lounge V2: immersive warm 'liquid gold' light corridor — 6 sweep-built bronze arch ribs with inlaid ember-to-gold-to-rose emission grooves and frosted holographic membranes, mirror-water floor and pool, suspended rose-gold liquid-metal drop with three tilted halo rings, warm volumetric backlight fog and glowing portal arch; mgkit liquid_flow ribbons, particle dust, push-in camera, handheld shake and DOF.",
   "audit_mesh": {
     "ok": true,
     "verdict": "pass",
@@ -195,14 +230,14 @@
   },
   "blend": {
     "path": "examples/cases/liquid_lounge/case.blend",
-    "md5": "ea86a7b00c5ffeabe8a97c071a53550a",
-    "bytes": 146029
+    "md5": "c59771deef7354229018d2b0e20159d7",
+    "bytes": 269414
   },
   "renders": [
     {
       "path": "examples/cases/liquid_lounge/render_0016.png",
-      "md5": "e62845060dc76441b5e08d3640c1359d",
-      "bytes": 904515,
+      "md5": "4875b258de2a95887caf94fdd942b81c",
+      "bytes": 932272,
       "size": [
         1280,
         720
@@ -210,8 +245,8 @@
     },
     {
       "path": "examples/cases/liquid_lounge/render_0055.png",
-      "md5": "7c198500aa8cded00acb56a6a364dd38",
-      "bytes": 891598,
+      "md5": "43ab64f9b9fc792ee8e6487504403fca",
+      "bytes": 947723,
       "size": [
         1280,
         720
@@ -219,12 +254,39 @@
     },
     {
       "path": "examples/cases/liquid_lounge/render_0096.png",
-      "md5": "635b1d3ccf14c5321bdf2024e7ef7412",
-      "bytes": 874169,
+      "md5": "ad3f40188089c6ab33e982bd59ffc87d",
+      "bytes": 960686,
       "size": [
         1280,
         720
       ]
     }
+  ],
+  "renders_frames": [
+    16,
+    55,
+    96
+  ],
+  "lights": [
+    "L_Liquid_Back",
+    "L_Liquid_Key",
+    "L_Liquid_RimL",
+    "L_Liquid_RimR",
+    "L_Liquid_Top",
+    "L_Liquid_Warm"
+  ],
+  "materials": [
+    "M_Liquid_Drop",
+    "M_Liquid_Floor",
+    "M_Liquid_Halo",
+    "M_Liquid_Line",
+    "M_Liquid_Plinth",
+    "M_Liquid_Pool",
+    "M_Liquid_Portal",
+    "M_Liquid_Rib",
+    "M_Liquid_RibGlow",
+    "M_Liquid_Rim",
+    "M_Liquid_Shoe",
+    "M_Liquid_Veil"
   ]
 }
