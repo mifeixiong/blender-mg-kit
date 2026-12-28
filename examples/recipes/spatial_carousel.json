@@ -1,0 +1,35 @@
+{
+  "fps": 30,
+  "frames": [
+    1,
+    150
+  ],
+  "seed": 0,
+  "render": {
+    "path": "examples/renders/spatial_carousel_recipe.png",
+    "frames": [
+      30
+    ]
+  },
+  "steps": [
+    {
+      "op": "carousel",
+      "params": {
+        "count": 9,
+        "radius": 3.4,
+        "card_width": 1.8,
+        "card_height": 2.45,
+        "rotation_speed": 0.6,
+        "tilt": 9,
+        "images": [
+          "examples/assets/spatial_sample_01.png",
+          "examples/assets/spatial_sample_02.png",
+          "examples/assets/spatial_sample_03.png",
+          "examples/assets/spatial_sample_04.png",
+          "examples/assets/spatial_sample_05.png",
+          "examples/assets/spatial_sample_06.png"
+        ]
+      }
+    }
+  ]
+}

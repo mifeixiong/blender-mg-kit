@@ -1,0 +1,43 @@
+{
+  "fps": 30,
+  "frames": [
+    1,
+    150
+  ],
+  "seed": 0,
+  "steps": [
+    {
+      "op": "particle_field",
+      "params": {
+        "count": 1800,
+        "emitter": "sphere",
+        "spread": 3,
+        "size": 0.05,
+        "shape": "sphere",
+        "wind": [
+          0.6,
+          0,
+          0.25
+        ],
+        "turbulence": 0.95,
+        "speed": 1,
+        "gravity": 0.4,
+        "swirl": 1,
+        "colors": [
+          "#ffd27a",
+          "#ff6b4a",
+          "#a45bff",
+          "#3fd0ff"
+        ],
+        "emission": 2.2,
+        "seed": 0
+      }
+    }
+  ],
+  "render": {
+    "path": "examples/renders/particles_galaxy.png",
+    "frames": [
+      30
+    ]
+  }
+}

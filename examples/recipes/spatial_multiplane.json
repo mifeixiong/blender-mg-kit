@@ -1,0 +1,40 @@
+{
+  "fps": 30,
+  "frames": [
+    1,
+    150
+  ],
+  "seed": 0,
+  "render": {
+    "path": "examples/renders/spatial_multiplane_recipe.png",
+    "frames": [
+      30
+    ]
+  },
+  "steps": [
+    {
+      "op": "multiplane",
+      "params": {
+        "count": 5,
+        "spread": 3.5,
+        "camera_move": "orbit_push",
+        "speed": 1,
+        "images": [
+          "examples/assets/spatial_sample_06.png",
+          "examples/assets/spatial_sample_05.png",
+          "examples/assets/spatial_sample_01.png",
+          "examples/assets/spatial_sample_02.png",
+          "examples/assets/spatial_sample_03.png"
+        ]
+      }
+    },
+    {
+      "op": "dof",
+      "params": {
+        "focus_distance": 6.2,
+        "fstop": 1.4,
+        "blades": 7
+      }
+    }
+  ]
+}

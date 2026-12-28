@@ -1,0 +1,93 @@
+{
+  "name": "showcase_plexus_nebula",
+  "description": "Hero combo: particle nebula + plexus cage + orbit camera + handheld shake + shallow DOF",
+  "fps": 30,
+  "frames": [
+    1,
+    150
+  ],
+  "resolution": [
+    1280,
+    720
+  ],
+  "seed": 7,
+  "steps": [
+    {
+      "op": "particle_field",
+      "params": {
+        "count": 900,
+        "emitter": "sphere",
+        "spread": 3.3,
+        "size": 0.032,
+        "colors": [
+          "#27e0ff",
+          "#ff58d8",
+          "#ffb86b",
+          "#8a7dff"
+        ],
+        "emission": 2.2,
+        "turbulence": 0.65,
+        "seed": 5
+      }
+    },
+    {
+      "op": "plexus",
+      "params": {
+        "count": 78,
+        "shape": "sphere",
+        "size": 1.85,
+        "max_distance": 0.8,
+        "max_links": 3,
+        "node_size": 0.034,
+        "line_width": 0.009,
+        "color_a": "#27e0ff",
+        "color_b": "#ff3bd4",
+        "glow": 2.8,
+        "pulse_speed": 0.4,
+        "seed": 7
+      }
+    },
+    {
+      "op": "camera_move",
+      "params": {
+        "move": "orbit_right",
+        "origin": "default",
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 9.6,
+        "height": 1.6,
+        "azimuth": 28,
+        "angle": 32,
+        "duration": 3.2,
+        "ease": "in_out",
+        "lens": 52
+      }
+    },
+    {
+      "op": "camera_shake",
+      "params": {
+        "mode": "handheld",
+        "strength": 0.035,
+        "rotation": 0.28,
+        "seed": 3
+      }
+    },
+    {
+      "op": "dof",
+      "params": {
+        "focus_distance": 9.6,
+        "fstop": 2.2,
+        "blades": 7
+      }
+    }
+  ],
+  "render": {
+    "path": "examples/renders/showcase_plexus_nebula.png",
+    "frames": [
+      46
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "fps": 30,
+  "frames": [
+    1,
+    90
+  ],
+  "steps": [
+    {
+      "op": "connector",
+      "params": {
+        "cols": 10,
+        "rows": 6,
+        "spacing": 0.95,
+        "tilt": 22,
+        "yaw": 0,
+        "style": "circuit",
+        "links": 38,
+        "reach": 2,
+        "show_nodes": true,
+        "node_size": 0.085,
+        "line_width": 0.022,
+        "fillet": 0.16,
+        "color": "#35e6ff",
+        "pulse_color": "#ff58d8",
+        "glow": 1.45,
+        "pulse_speed": 0.5,
+        "pulse_length": 0.2,
+        "seed": 4
+      }
+    },
+    {
+      "op": "camera_move",
+      "params": {
+        "move": "push_in",
+        "origin": "current",
+        "amount": 0.08,
+        "duration": 3,
+        "ease": "in_out",
+        "start_frame": 1
+      }
+    }
+  ],
+  "render": {
+    "path": "examples/renders/networks_connector_recipe.png",
+    "frames": [
+      1,
+      60
+    ]
+  }
+}

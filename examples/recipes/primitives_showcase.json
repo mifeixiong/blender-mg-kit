@@ -1,0 +1,127 @@
+{
+  "description": "Primitives showcase: an orbiting ring of spheres (array) framing a small gallery of primitives (box, cylinder, pyramid, domino, wall).",
+  "seed": 0,
+  "render": {
+    "path": "examples/renders/primitives_showcase.png",
+    "frames": [
+      30
+    ]
+  },
+  "steps": [
+    {
+      "op": "array",
+      "params": {
+        "kind": "sphere",
+        "pattern": "circle",
+        "count": 16,
+        "radius": 3.9,
+        "size": 0.46,
+        "palette": [
+          "#4fd8ff",
+          "#7c6bff",
+          "#ff6b9d"
+        ],
+        "metallic": 0.8,
+        "roughness": 0.18,
+        "variation": 0.25,
+        "seed": 3
+      }
+    },
+    {
+      "op": "primitive",
+      "params": {
+        "kind": "box",
+        "size": 1.15,
+        "color": "#ff6b4a",
+        "metallic": 0.7,
+        "roughness": 0.2,
+        "rotation": [
+          0,
+          0,
+          18
+        ],
+        "location": [
+          -1.85,
+          0.35,
+          0
+        ]
+      }
+    },
+    {
+      "op": "primitive",
+      "params": {
+        "kind": "cylinder",
+        "size": 1.05,
+        "color": "#ffc24a",
+        "metallic": 0.75,
+        "roughness": 0.2,
+        "location": [
+          -0.55,
+          0.25,
+          0
+        ]
+      }
+    },
+    {
+      "op": "primitive",
+      "params": {
+        "kind": "pyramid",
+        "size": 1.1,
+        "color": "#f3eee4",
+        "metallic": 0.25,
+        "roughness": 0.3,
+        "rotation": [
+          0,
+          0,
+          12
+        ],
+        "location": [
+          0.72,
+          0.2,
+          0
+        ]
+      }
+    },
+    {
+      "op": "primitive",
+      "params": {
+        "kind": "domino",
+        "size": 0.98,
+        "color": "#f3eee4",
+        "metallic": 0.15,
+        "roughness": 0.3,
+        "rotation": [
+          0,
+          0,
+          -14
+        ],
+        "location": [
+          1.98,
+          0.45,
+          0
+        ],
+        "seed": 7
+      }
+    },
+    {
+      "op": "primitive",
+      "params": {
+        "kind": "wall",
+        "size": 0.52,
+        "color": "#57e0b0",
+        "metallic": 0.55,
+        "roughness": 0.28,
+        "location": [
+          -0.1,
+          2.15,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -7
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "fps": 30,
+  "frames": [
+    1,
+    150
+  ],
+  "seed": 0,
+  "render": {
+    "path": "examples/renders/spatial_projection_recipe.png",
+    "frames": [
+      60
+    ]
+  },
+  "steps": [
+    {
+      "op": "projection",
+      "params": {
+        "image": "examples/assets/spatial_sample_03.png",
+        "geometry": "boxes",
+        "camera_move": "orbit_push",
+        "orbit_angle": 26,
+        "push_distance": 1.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "fps": 30,
+  "frames": [
+    1,
+    91
+  ],
+  "steps": [
+    {
+      "op": "array",
+      "params": {
+        "kind": "box",
+        "pattern": "circle",
+        "count": 34,
+        "radius": 6.2,
+        "size": 0.95,
+        "palette": [
+          "#243350",
+          "#2f4266",
+          "#3d5685",
+          "#1c2740"
+        ],
+        "metallic": 0.65,
+        "roughness": 0.28,
+        "variation": 0.35,
+        "bevel": 0.1,
+        "seed": 4
+      }
+    },
+    {
+      "op": "primitive",
+      "params": {
+        "kind": "sphere",
+        "count": 3,
+        "size": 1.7,
+        "spacing": 2.6,
+        "palette": [
+          "#ff8a3d",
+          "#ffd166",
+          "#4fd8ff"
+        ],
+        "metallic": 0.4,
+        "roughness": 0.12,
+        "emission": 1.2,
+        "bevel": 0.05
+      }
+    },
+    {
+      "op": "camera_move",
+      "params": {
+        "move": "push_in",
+        "target": [
+          0,
+          0,
+          1.1
+        ],
+        "amount": 0.32,
+        "duration": 2.5,
+        "ease": "in_out",
+        "start_frame": 1,
+        "origin": "default",
+        "distance": 15,
+        "height": 5,
+        "azimuth": 30,
+        "lens": 42
+      }
+    },
+    {
+      "op": "camera_shake",
+      "params": {
+        "mode": "twitch",
+        "seed": 1
+      }
+    }
+  ],
+  "render": {
+    "path": "examples/renders/camera_shake_twitch.png",
+    "frames": [
+      20,
+      21,
+      60
+    ]
+  }
+}

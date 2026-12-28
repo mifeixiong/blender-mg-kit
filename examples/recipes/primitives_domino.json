@@ -1,0 +1,22 @@
+{
+  "description": "Domino wave: 18 ivory dominoes toppling left to right; preview mid-fall at frame 40 (animation ends at frame 57).",
+  "seed": 0,
+  "render": {
+    "path": "examples/renders/primitives_domino_recipe.png",
+    "frames": [
+      40
+    ]
+  },
+  "steps": [
+    {
+      "op": "domino",
+      "params": {
+        "count": 18,
+        "size": 0.8,
+        "delay": 0.08,
+        "fall_angle": 82,
+        "duration": 0.42
+      }
+    }
+  ]
+}

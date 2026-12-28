@@ -1,0 +1,166 @@
+{
+  "fps": 30,
+  "frames": [
+    1,
+    91
+  ],
+  "steps": [
+    {
+      "op": "primitive",
+      "params": {
+        "kind": "sphere",
+        "size": 1.3,
+        "color": "#ff9a3c",
+        "emission": 1.1,
+        "metallic": 0.45,
+        "roughness": 0.1,
+        "bevel": 0.05,
+        "location": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "array",
+      "params": {
+        "kind": "sphere",
+        "pattern": "line",
+        "count": 6,
+        "spacing": 0.62,
+        "size": 0.2,
+        "palette": [
+          "#ffd166",
+          "#ff7a59",
+          "#4fd8ff"
+        ],
+        "metallic": 0,
+        "roughness": 0.3,
+        "emission": 12,
+        "variation": 0.4,
+        "location": [
+          -3.1,
+          -0.9,
+          0
+        ],
+        "seed": 3
+      }
+    },
+    {
+      "op": "array",
+      "params": {
+        "kind": "sphere",
+        "pattern": "line",
+        "count": 18,
+        "spacing": 1,
+        "size": 0.34,
+        "palette": [
+          "#ffd166",
+          "#ff7a59",
+          "#4fd8ff",
+          "#ff5fa2",
+          "#b78cff",
+          "#7dffb2"
+        ],
+        "metallic": 0,
+        "roughness": 0.3,
+        "emission": 9,
+        "variation": 0.5,
+        "location": [
+          0,
+          9,
+          0.6
+        ],
+        "seed": 5
+      }
+    },
+    {
+      "op": "array",
+      "params": {
+        "kind": "sphere",
+        "pattern": "line",
+        "count": 16,
+        "spacing": 1.3,
+        "size": 0.42,
+        "palette": [
+          "#ffd166",
+          "#4fd8ff",
+          "#ff7a59",
+          "#b78cff",
+          "#7dffb2"
+        ],
+        "metallic": 0,
+        "roughness": 0.3,
+        "emission": 8,
+        "variation": 0.5,
+        "location": [
+          0,
+          11.6,
+          1.6
+        ],
+        "seed": 9
+      }
+    },
+    {
+      "op": "array",
+      "params": {
+        "kind": "sphere",
+        "pattern": "line",
+        "count": 14,
+        "spacing": 1.65,
+        "size": 0.5,
+        "palette": [
+          "#ff7a59",
+          "#ffd166",
+          "#4fd8ff",
+          "#ff5fa2"
+        ],
+        "metallic": 0,
+        "roughness": 0.3,
+        "emission": 7,
+        "variation": 0.5,
+        "location": [
+          0,
+          14.6,
+          2.5
+        ],
+        "seed": 13
+      }
+    },
+    {
+      "op": "camera_move",
+      "params": {
+        "move": "push_in",
+        "target": [
+          0,
+          0,
+          0.85
+        ],
+        "origin": "default",
+        "distance": 7,
+        "height": 1.35,
+        "azimuth": 18,
+        "amount": 0.1,
+        "duration": 3,
+        "ease": "in_out",
+        "start_frame": 1,
+        "lens": 50
+      }
+    },
+    {
+      "op": "dof",
+      "params": {
+        "focus_object": "Prim_Sphere_00",
+        "fstop": 1.4,
+        "blades": 7
+      }
+    }
+  ],
+  "render": {
+    "path": "examples/renders/camera_dof_bokeh.png",
+    "frames": [
+      46
+    ]
+  }
+}
