@@ -1,0 +1,132 @@
+{
+  "comp": {
+    "name": "KineticType",
+    "preset": "16_9",
+    "rate": "25",
+    "seconds": 4,
+    "color": "#070912"
+  },
+  "layers": [
+    {
+      "kind": "RECT",
+      "name": "BG",
+      "color": "#0b0e1a",
+      "x": 960,
+      "y": 540,
+      "sx": 480,
+      "sy": 270
+    },
+    {
+      "kind": "ELLIPSE",
+      "name": "AccentPink",
+      "color": "#ff3d81",
+      "x": 1440,
+      "y": 300,
+      "sx": 90,
+      "sy": 90,
+      "opacity": 80,
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 90,
+            "force": 110,
+            "seuil": 20,
+            "couleur": "#ff3d81"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "ELLIPSE",
+      "name": "AccentCyan",
+      "color": "#22d3ee",
+      "x": 460,
+      "y": 820,
+      "sx": 70,
+      "sy": 70,
+      "opacity": 75,
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 80,
+            "force": 100,
+            "seuil": 20,
+            "couleur": "#22d3ee"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "RECT",
+      "name": "Bar",
+      "color": "#22d3ee",
+      "x": 960,
+      "y": 862,
+      "sx": 42,
+      "sy": 1.6,
+      "expressions": [
+        {
+          "path": "rotation_euler",
+          "text": "wiggle(2, 14)"
+        }
+      ]
+    },
+    {
+      "kind": "TEXT",
+      "name": "Word1",
+      "text": "MOTION",
+      "color": "#f8fafc",
+      "x": 960,
+      "y": 400,
+      "size": 190,
+      "animate_text": {
+        "style": "POP",
+        "by": "0",
+        "out": "IN"
+      }
+    },
+    {
+      "kind": "TEXT",
+      "name": "Word2",
+      "text": "IS A LANGUAGE",
+      "color": "#a5b4fc",
+      "x": 960,
+      "y": 590,
+      "size": 104,
+      "animate_text": {
+        "style": "FADE",
+        "by": "1",
+        "out": "IN"
+      }
+    },
+    {
+      "kind": "TEXT",
+      "name": "Tagline",
+      "text": "NEMO KIT × BLENDER MGKIT",
+      "color": "#64748b",
+      "x": 960,
+      "y": 730,
+      "size": 38,
+      "keys": [
+        {
+          "frame": 36,
+          "opacity": 0
+        },
+        {
+          "frame": 56,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH"
+    }
+  ],
+  "render": {
+    "path": "examples/renders/nemo_kinetic_type.png",
+    "frames": [
+      54
+    ]
+  },
+  "save": "examples/nemo/out/kinetic_type.blend"
+}

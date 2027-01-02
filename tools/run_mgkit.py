@@ -2,10 +2,17 @@
 """Run mgkit inside Blender without flashing console windows (Windows-friendly).
 
 Usage (same arguments as the mgkit CLI, without the Blender/-P part):
+    python tools/run_mgkit.py nemo check
+    python tools/run_mgkit.py nemo apply examples/nemo/title_card.json --json
+    python tools/run_mgkit.py nemo state --project examples/nemo/out/title_card.blend --no-keys
     python tools/run_mgkit.py catalog
     python tools/run_mgkit.py describe plexus
     python tools/run_mgkit.py run plexus --set count=80 --render out.png --frame 30 --json
     python tools/run_mgkit.py recipe examples/recipes/plexus_demo.json --json
+
+In DSH prefer the persistent channels instead of this wrapper:
+    blender_run(kind="headless", script_file=".../mgkit/adapters/dsh_job.py", args=...)
+    blender_py(code="... from mgkit.adapters import dsh_live ...")
 
 Blender path: env BLENDER_EXE, else the Steam install on this machine.
 Output is captured and echoed so it works even when the parent console is hidden.

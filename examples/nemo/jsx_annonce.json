@@ -1,0 +1,11 @@
+{
+  "jsx": "examples/nemo/annonce.jsx",
+  "render": {
+    "path": "examples/renders/nemo_jsx_annonce.png",
+    "frames": [
+      20
+    ],
+    "comp": "Annonce"
+  },
+  "save": "examples/nemo/out/jsx_annonce.blend"
+}

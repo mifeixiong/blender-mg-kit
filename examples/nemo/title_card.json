@@ -1,0 +1,126 @@
+{
+  "comp": {
+    "name": "TitleCard",
+    "preset": "16_9",
+    "rate": "25",
+    "seconds": 3,
+    "color": "#05070f"
+  },
+  "layers": [
+    {
+      "kind": "RECT",
+      "name": "BG",
+      "color": "#0a1024",
+      "x": 960,
+      "y": 540,
+      "sx": 480,
+      "sy": 270
+    },
+    {
+      "kind": "ELLIPSE",
+      "name": "Halo",
+      "color": "#1d4ed8",
+      "x": 960,
+      "y": 590,
+      "sx": 170,
+      "sy": 170,
+      "opacity": 70,
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 140,
+            "force": 120,
+            "seuil": 25,
+            "couleur": "#3b82f6"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "RECT",
+      "name": "Rule",
+      "color": "#38bdf8",
+      "x": 960,
+      "y": 648,
+      "sx": 62,
+      "sy": 1.4,
+      "keys": [
+        {
+          "frame": 4,
+          "sx": 0,
+          "opacity": 0
+        },
+        {
+          "frame": 22,
+          "sx": 62,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH"
+    },
+    {
+      "kind": "TEXT",
+      "name": "Title",
+      "text": "NEMO × MGKIT",
+      "color": "#f8fafc",
+      "x": 960,
+      "y": 400,
+      "size": 150,
+      "animate_text": {
+        "style": "UP",
+        "by": "1",
+        "out": "IN"
+      }
+    },
+    {
+      "kind": "TEXT",
+      "name": "Subtitle",
+      "text": "AI-first motion graphics for Blender",
+      "color": "#9fb3d9",
+      "x": 960,
+      "y": 540,
+      "size": 44,
+      "keys": [
+        {
+          "frame": 10,
+          "y": 575,
+          "opacity": 0
+        },
+        {
+          "frame": 28,
+          "y": 540,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH"
+    },
+    {
+      "kind": "TEXT",
+      "name": "Footer",
+      "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  DSH × BLENDER",
+      "color": "#5f7db3",
+      "x": 960,
+      "y": 980,
+      "size": 24,
+      "keys": [
+        {
+          "frame": 18,
+          "opacity": 0
+        },
+        {
+          "frame": 36,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH"
+    }
+  ],
+  "render": {
+    "path": "examples/renders/nemo_title_card.png",
+    "frames": [
+      34
+    ]
+  },
+  "save": "examples/nemo/out/title_card.blend"
+}

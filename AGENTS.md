@@ -1,152 +1,150 @@
 # AGENTS.md — working on blender-mg-kit
 
-This repo is an **agent-first** toolkit: every capability is a headless Blender op with a flat JSON
-parameter schema, deterministic seed, and a machine-readable result.  Agents call the CLI; humans
-use the same CLI or open the saved `.blend`.
+This repo is an **agent-first, Nemo-first** motion-graphics toolkit for Blender.
+Nemo Kit is the composition engine (comps, layers, effects, text animation,
+expressions, JSX, export); mgkit adds a declarative plan runner, 18 deterministic
+3D "Set" generators, and adapters for the DSH Blender plugin channels.
 
 ## Environment
 
 - Blender **5.3.1** (Steam install): `D:\program\steam\steamapps\common\Blender\blender.exe`
-- Repo root: `E:\code\blender-mg-kit` (run commands from here)
+- Nemo Kit **0.8.9** extension (id `nemo_kit`, module `bl_ext.user_default.nemo_kit`) installed in Blender.
+- Repo root: `E:\code\blender-mg-kit` (run commands from here).
+- dsh-blender-plugin **3.1.0-alpha.2.1** (6 tools: blender_run / blender_py / blender_see / blender_op / blender_session / blender_inspect).
 - No external Python packages. Only Blender-bundled modules (`bpy`, `bmesh`, `mathutils`, ...).
-- `examples/cases/` additionally needs DSH + [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin) (provides `blender_run` and `dsh_blender_runtime`; tested v3.1.0-alpha.2.1); `make_contact_sheet.py` needs Pillow.
 - Everything must work **headless** (`blender -b --factory-startup`). No UI-only operators.
+- `examples/cases/` additionally needs DSH + `dsh_blender_runtime`; `make_contact_sheet.py` needs Pillow.
 
-## CLI (the only public entry point)
+## Architecture (read this first)
 
-On Windows, prefer the hidden-window wrapper (no console flash, output echoed):
-
-```powershell
-python tools\run_mgkit.py catalog
-python tools\run_mgkit.py run plexus --set count=80 --render out.png --frame 30 --json
+```
+mgkit/nemo.py      Nemo bridge + declarative plan runner (primary)
+mgkit/cli.py       nemo check/state/catalog/apply/render/jsx + legacy catalog/describe/run/recipe
+mgkit/core.py      3D op registry, param validation, Runtime
+mgkit/render.py    3D Set still rendering + compositor bloom
+mgkit/ops/*.py     18 deterministic 3D Set generators (do not change their contracts)
+mgkit/adapters/    protocol.py, dsh_job.py (blender_run headless), dsh_live.py (blender_py GUI)
 ```
 
-Raw Blender invocation (equivalent):
+### Nemo-first rules
 
-```powershell
-$B = "D:\program\steam\steamapps\common\Blender\blender.exe"
-$CLI = "E:\code\blender-mg-kit\mgkit\cli.py"
+- New 2D/text/effect/animation capability belongs in **Nemo plan fields or `mgkit.nemo`**; do not re-implement it in ops.
+- 3D ops stay pure 3D generators (`rt.scene`, flat JSON params, deterministic seed, no UI context).
+- `scene3d` runs ops in a separate 3D scene and embeds it via `bpy.ops.nemo_kit.decor(do="PLACE", scene=...)`.
+- Nemo comp frame 0 is the first frame; 3D scene frame range must match the comp.
+- Nemo layer names are unique across the project; always read back `obj.name`.
+- `ak_opacity` is the Python attribute; `["ak_opacite"]` is the keyframe data path.
+- Effect params are `fx<i>_<key>`; discover keys with `nemo catalog effects <word>`; 0.8.9 has 151 effects.
+- Never call `bpy.ops.nemo_kit.start()` headless (GUI only).
 
-# list every op with parameter schemas (JSON)
-& $B -b --factory-startup -P $CLI -- catalog
+## Entry points
 
-# one op -> render + save
-& $B -b --factory-startup --python-exit-code 1 -P $CLI -- run plexus `
-    --params '{"count": 90, "max_distance": 1.1}' `
-    --render "E:\code\blender-mg-kit\examples\renders\plexus_demo.png" `
-    --frame 30 --json
+### DSH headless (preferred)
 
-# recipe (several ops, optional render/save blocks)
-& $B -b --factory-startup --python-exit-code 1 -P $CLI -- recipe examples/recipes/plexus_demo.json `
-    --render "E:\code\blender-mg-kit\examples\renders\plexus_recipe.png" --json
+```text
+blender_run(action="submit", kind="headless",
+  script_file="E:/code/blender-mg-kit/mgkit/adapters/dsh_job.py",
+  args="plan E:/code/blender-mg-kit/examples/nemo/title_card.json",
+  outdir="E:/code/out/x", out_json="E:/code/out/x/result.json")
 ```
 
-- Result line: `MGKIT_RESULT {json}` on success, `MGKIT_ERROR {json}` + exit code 1 on failure.
-- Global options: `--save`, `--render`, `--frame`, `--render-frames 1,30,60`, `--engine eevee|cycles|workbench`,
-  `--samples`, `--resolution WxH`, `--fps`, `--frames A-B`, `--seed`, `--no-glare`, `--view-transform`,
-  `--transparent`, `--report`, `--json`.
-- In `run`, parameters come from `--params JSON`, `--params-file`, or repeated `--set key=value`
-  (value is JSON-parsed when possible, otherwise kept as a string, e.g. `--set color=#ff3366`).
+- `dsh_job.py` must NOT contain `from __future__ import annotations` (the plugin inlines `script_file`).
+- It reads `DSH_ARGS` first, else argv after `--` skipping `DSH_OUTDIR`.
+- It prints `MGKIT_RESULT {json}` and last line `HEADLESS {json}` (parsed as `result.parsed`).
+- Use forward slashes in `args` paths (backslashes are eaten by the plugin arg parser).
+- Default result file: `DSH_OUTDIR/result.json`.
+
+### DSH GUI (`blender_py`)
+
+```python
+import sys; sys.path.insert(0, r"E:/code/blender-mg-kit")
+from mgkit.adapters import dsh_live
+dsh_live.status(); dsh_live.plan(path); dsh_live.state("Comp"); dsh_live.run("camera_move", {...})
+```
+
+- `dsh_live.plan` defaults to `keep_scene=True`; never reset the user scene implicitly.
+
+### Local CLI (fallback / CI)
+
+```powershell
+python tools\run_mgkit.py nemo check
+python tools\run_mgkit.py nemo apply examples\nemo\title_card.json --json
+python tools\run_mgkit.py nemo state --project examples\nemo\out\title_card.blend --no-keys
+python tools\run_mgkit.py catalog | describe <op> | run <op> --set k=v | recipe <file.json>
+```
+
+Raw: `blender -b --factory-startup --python-exit-code 1 -P mgkit/cli.py -- <same args>`.
+`nemo *` commands re-enable Nemo after the factory reset automatically.
+
+## Declarative Nemo plan (summary)
+
+Top-level: `comp`, `layers`, `scene3d`, `jsx`, `decor`, `render`, `save`, `open`, `reset`, `seed`, `state`.
+Relative paths resolve against the repo root. Full reference: `docs/nemo.md`.
+
+- `comp`: `{name, preset (16_9/9_16/1_1/4_5/4K/CUSTOM), rate|fps, seconds, color, mode, frames, reuse}`
+- layer: `{kind, name, color, x, y, sx, sy, r, opacity, text, size(px), align, tracking, line_height,
+  fx:[{kind, params}], keys:[{frame, x?, y?, sx?, sy?, r?, opacity?, fx1_rayon?}], ease,
+  animate_text:{style,by,out}, expressions:[{path,text}], blend, flip}`
+- `scene3d`: `{name, options:{seed,fps,frames,resolution}, ops:[{op,params}], place, colors, depth}`
+- `render`: `{path, frames|frame, percent}` or `{path, kind:"MP4|H265|PRORES|WEBM|PNG|SOUND", size, image, span, moteur}`
 
 ## Repo layout & ownership
 
 ```
-mgkit/
-  core.py        registry, param coercion, Runtime (DO NOT EDIT outside lead)
-  cli.py         argument parsing, execution, save/render (DO NOT EDIT outside lead)
-  render.py      EEVEE/Cycles still rendering + compositor bloom (DO NOT EDIT outside lead)
-  ops/
-    __init__.py  imports all op modules (DO NOT EDIT outside lead)
-    primitives.py  -> primitives workstream
-    spatial.py     -> spatial workstream
-    networks.py    -> networks workstream
-    lines.py       -> lines workstream
-    particles.py   -> particles workstream
-    camera.py      -> camera workstream
-docs/<module>.md   per-module docs (yours)
-examples/recipes/  recipe JSONs (yours, prefix with module name)
-examples/renders/  verification PNGs (yours, prefix with module name)
-examples/cases/    full showcase cases: blender-modeling geo/sweep/material + mgkit ops + audit + renders
-                   (shared helper _case_lib.py; one folder per case: build_case.py / case.blend / case.json / render_*.png)
+mgkit/nemo.py        Nemo bridge + plan runner (lead)
+mgkit/cli.py         CLI dispatch (lead)
+mgkit/core.py        registry / Runtime / param coercion (lead)
+mgkit/render.py      3D Set still rendering (lead)
+mgkit/adapters/      DSH adapters (lead)
+mgkit/ops/           primitives / spatial / networks / lines / particles / camera (3D workstreams)
+docs/nemo.md, docs/dsh.md, README.md, AGENTS.md, skills/ (lead)
+examples/nemo/       Nemo plans + jsx + out/*.blend (lead)
+examples/recipes/    legacy 3D recipes (3D workstreams)
+examples/renders/    verification PNGs (prefix nemo_* for Nemo examples)
+examples/cases/      blender-modeling + mgkit cases (shared helper _case_lib.py)
+tools/               run_mgkit.py, install_nemo.py, install_skill.py
+tests/               run_nemo_plans.py, run_recipes.py, check_cases.py
 ```
 
-Only edit the files owned by your workstream. If core/CLI lacks something, message the lead
-instead of editing shared files. No git commits / pushes / GitHub operations (lead does those).
+No git commits / pushes / GitHub operations from subagents (lead does those).
 
-## Writing an op
+## Writing a 3D op (unchanged contract)
 
 ```python
 from mgkit import core
 
 @core.register(
-    "plexus",                      # unique, snake_case, what agents type after `run`
-    group="networks",
-    summary="One sentence: what it builds and when to use it.",
-    params={
-        "count": {"type": "int", "default": 80, "min": 2, "max": 500, "desc": "number of nodes"},
-        "color": {"type": "color", "default": "#4fd8ff", "desc": "hex #rrggbb"},
-        "shape": {"type": "enum", "choices": ["sphere", "box", "plane"], "default": "sphere", "desc": "..."},
-        "seed": {"type": "int", "default": 0, "desc": "extra local seed (optional)"},
-    },
-    example={"count": 80, "shape": "sphere", "color": "#4fd8ff"},
-    notes="How it works / limits / AE origin.",
+    "plexus", group="networks", summary="One sentence.",
+    params={"count": {"type": "int", "default": 80, "min": 2, "max": 500, "desc": "..."}},
+    example={"count": 80}, notes="How it works / limits / AE origin.",
 )
-def op_plexus(rt, count=80, color="#4fd8ff", shape="sphere", seed=0):
-    ...  # build objects via bpy.data / bmesh / modifiers
-    return {"objects": n, "collection": "Plexus"}  # JSON-serialisable summary
+def op_plexus(rt, count=80):
+    ...
+    return {"objects": n, "collection": "Plexus"}
 ```
 
-Parameter types: `int`, `float`, `bool`, `str`, `enum` (+`choices`), `color` (hex string),
-`vector` (+`length`), `list`, `dict`. Numeric specs may add `min`/`max`. Every param MUST have a
-default (the runner passes all resolved params as keyword args). Keep the schema flat — no nested
-config blobs unless a `dict`/`list` is genuinely the right tool.
+- Runtime helpers: `rt.scene`, `rt.seed`, `rt.rng(salt)`, `rt.collection(name)`, `rt.link(...)`,
+  `rt.color()`, `rt.material(...)`, `rt.emissive(...)`, `rt.get_camera()`, `rt.set_camera(...)`,
+  `rt.world(...)`, `rt.studio_lights()`, `rt.look_at(...)`, `rt.add_material(...)`, `rt.log(...)`.
+- Conventions: never move an existing camera (unless camera op); namespace collections/objects/materials;
+  deterministic seeds; seconds-based timing with `rt.scene.render.fps`; headless-safe (`bpy.data`/`bmesh`);
+  idempotent reruns; Blender 5.3 API (`scene.compositing_node_group`, not `scene.node_tree`).
 
-### Runtime helpers (`rt`, a `mgkit.core.Runtime`)
+## Verification (required before reporting)
 
-- `rt.scene`, `rt.seed`, `rt.options`, `rt.rng("salt")` → deterministic `random.Random`
-- `rt.collection(name)` / `rt.link(obj, collection, name=None)` — put objects in your own named collection
-- `rt.color(value)` → linear RGBA tuple; `rt.material(name, color=..., emission=..., emission_strength=...,
-  metallic=..., roughness=..., alpha=..., transmission=..., coat=...)`; `rt.emissive(name, color, strength)`
-- `rt.get_camera()` — existing scene camera or a default 3/4 camera
-- `rt.set_camera(location=..., look_at=..., lens=..., ortho_scale=...)`
-- `rt.world(color=..., strength=...)`, `rt.studio_lights(key=..., fill=..., rim=...)` (no-op if lights exist)
-- `rt.look_at(obj, target)`, `rt.add_material(obj, mat)`, `rt.log(...)`
+1. `python tests\run_nemo_plans.py` — nemo check + all `examples/nemo/*.json` + DSH adapter smoke.
+2. `python tests\run_recipes.py` — legacy catalog + all 15 recipes.
+3. `python tests\check_cases.py` — 5 cases (audit=pass + md5 + 1280x720).
+4. For every new/edited render: look at the PNG with the image-reading tool (no blank/blown-out/cluttered frames).
+5. Check at least two frames for animated plans (e.g. `--frame 10` and `--frame 40`) to confirm motion.
+6. Delete throwaway files (`_tmp*`, probe outputs) before reporting; keep renders <= ~2 MB.
+7. For DSH changes: run at least one real `blender_run(kind="headless", script_file=.../dsh_job.py, args=...)`
+   and confirm `result.parsed.ok == true` + artifacts/out_json.
 
-### Conventions (important for composition)
+## Docs & examples
 
-1. **Never move an existing camera.** Geometry/effect ops: `if rt.scene.camera is None: rt.set_camera(...)`
-   with a framing tailored to the op. Camera ops own camera motion and may reposition any camera.
-2. **Collections & names are namespaced** (`Plexus`, `Carousel`, ...; objects `Plexus_*`). Other ops
-   must not rely on your internals except where a param explicitly references an object name.
-3. **Lighting**: emission-driven scenes set `rt.world("#05060a", 0.3)` and skip studio lights;
-   solid-geometry scenes call `rt.studio_lights()` (it is a no-op if lights already exist).
-4. **Materials**: prefix names with your module (e.g. `Plexus_Glow_0`) to avoid cache collisions.
-5. **Deterministic**: all randomness through `rt.rng(salt)` seeded from `rt.seed` + your own `seed` param.
-6. **Time**: use `rt.scene.render.fps` and seconds-based params; default scene range is 1–150 @ 30 fps.
-   Make loops/holds explicit in docs; preview at a frame where the motion is already visible.
-7. **Headless-safe**: use `bpy.data` APIs / `bmesh` / `bpy.ops.mesh.primitive_*` in background; never
-   rely on selection, active object, or viewport context. Set `obj.data.materials` directly.
-8. **Scale**: a typical scene spans 2–12 m, camera ~50 mm at 8–12 m. Keep the default framing sane at
-   `--resolution 1280x720`.
-9. **Idempotent runs**: rerunning an op in the same scene should not crash (reuse/rename collections is fine).
-10. **Blender 5.3 API**: `scene.node_tree` is gone — use `scene.compositing_node_group` (already handled in
-    `mgkit/render.py`). Geometry nodes: `bpy.data.node_groups.new(name, "GeometryNodeTree")`,
-    `ng.interface.new_socket(...)`, modifier `NodesModifier` with `modifier.node_group = ng`.
-    EEVEE bloom is handled by the render helper; use emission materials with strength ~2–12.
-
-## Verification (required before you report)
-
-1. `catalog` lists your ops; `describe <op>` shows the schema.
-2. Standalone: `run <op> ... --render examples/renders/<module>_<name>.png --frame 30 --json` exits 0.
-3. Composition: a recipe in `examples/recipes/<module>_*.json` runs via `recipe` and renders 1280×720.
-4. **Look at every preview PNG** with the image-reading tool; iterate on framing, contrast, readability.
-   A blank / blown-out / cluttered frame is a failure. Aim for something you would show a client.
-5. Check at least two frames for animated ops (e.g. `--render-frames 1,30,60`) to confirm motion.
-6. Keep renders ≤ ~1.5 MB each; delete throwaway files (`_tmp*`) before reporting.
-
-## Docs & examples (each module)
-
-- `docs/<module>.md`: what each op does, parameter table, 1–2 copy-paste CLI examples, how it maps to
-  the original AE script/plugin, limits & tips. Chinese is fine (repo docs are bilingual-friendly).
-- 1–2 recipes in `examples/recipes/` with relative `"render": {"path": "examples/renders/...png", "frames": [30]}`.
-- Final report to the lead: ops + params summary, files added, render paths, test commands, known issues.
+- `docs/nemo.md`: plan fields, Python API, effect/command catalog, rendering, pitfalls.
+- `docs/dsh.md`: channel matrix, DSH protocol (DSH_ARGS/DSH_OUTDIR/HEADLESS), GUI live usage, Windows hidden console.
+- `README.md`: overview, installation, quick start, plan reference, CLI, examples, limits.
+- `skills/blender-mg-kit/SKILL.md`: DSH agent instructions (install via `python tools/install_skill.py`).
+- `docs/<module>.md`: 3D op parameter tables (legacy, still valid).

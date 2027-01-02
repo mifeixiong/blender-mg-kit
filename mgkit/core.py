@@ -14,7 +14,7 @@ import re
 import bpy
 from mathutils import Vector
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 _REGISTRY = {}
 _HEX_RE = re.compile(r"^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
@@ -206,9 +206,9 @@ def resolve_params(spec, raw):
 class Runtime:
     """Per-run context passed to every op. Holds scene, options and caches."""
 
-    def __init__(self, options=None):
+    def __init__(self, options=None, scene=None):
         self.options = dict(options or {})
-        self.scene = bpy.context.scene
+        self.scene = scene if scene is not None else bpy.context.scene
         self.seed = int(self.options.get("seed", 0))
         self._materials = {}
         self._collections = {}

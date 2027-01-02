@@ -1,111 +1,171 @@
 ---
 name: blender-mg-kit
-description: 用 Blender 无头生成 AE 风格的动态图形与三维包装镜头：3D 基础体/阵列/骨牌、Carousel/图片墙/Multiplane/相机投射、Plexus 点线网络与电路走线、Super Lines/线条生长/光轨、Particular 粒子/风摆/液体流、Twitch 相机抖动/EasyCam 运镜/景深。Use when building 3D motion-graphics shots, titles backgrounds, particle/line effects, camera moves or image walls in Blender from an agent or CLI.
+description: 以 Nemo Kit 为核心的 Blender 动态图形工具集（DSH × Blender 优先）。用声明式 JSON plan 在 Nemo Kit 里创建 comp/图层/效果/关键帧/缓动/文字动画/表达式/JSX，并用 mgkit 的 18 个确定性 3D 算子生成 Plexus、粒子、光轨、Carousel、运镜、景深等 3D Set，通过 decor 嵌入 Nemo comp 后渲染 PNG/MP4。Use when building motion-graphics comps, title cards, kinetic type, 3D motion-graphics shots, or automating Nemo Kit from DSH / CLI.
 metadata:
-  version: "1.0"
+  version: "2.0"
 ---
 
-# blender-mg-kit · Blender 动态图形算子库
+# blender-mg-kit · Nemo-first 动态图形（DSH × Blender）
 
-仓库：`E:\code\blender-mg-kit`（GitHub `mifeixiong/blender-mg-kit`）。依赖：Blender 5.3.x（实测 5.3.1）即可运行全部 18 个算子与 15 个 recipe；重跑 `examples/cases/` 建模案例另需 [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin)（提供 `blender_run` 与 `dsh_blender_runtime`，实测 v3.1.0-alpha.2.1）；拼总览图需 Pillow（可选）。
+仓库：`E:/code/blender-mg-kit`（GitHub `mifeixiong/blender-mg-kit`）。
+依赖：Blender ≥ 5.2（实测 5.3.1）+ **Nemo Kit 0.8.9**（Blender 扩展，id `nemo_kit`）；
+DSH 侧需 [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin)（实测 3.1.0-alpha.2.1）；
+仅用 CLI 时需要 Python 3（标准库）。
 
-18 个无头 Blender 算子，把 AE 插件里值得迁移的能力（Plexus、Trapcode、Carousel、Projection 3D、Twitch、EasyCam…）用 Blender 原生 Geometry Nodes / F-Curve / UV 投影重建，统一成 JSON 参数 + 确定性种子 + 机器可读结果。
+> 分工：**Nemo Kit = 合成台**（comp、图层、效果、文字、表达式、JSX、导出）；
+> **mgkit = 3D 摄影棚 + 场务**（18 个 3D 算子产 3D Set；`mgkit.nemo` 声明式编排；`mgkit.adapters` 接 DSH 通道）。
 
-## 何时使用
+## 0. 通道选择（先读）
 
-- 需要真三维包装镜头：基础体产品感展示、三维阵列、骨牌连锁、图片环/图片墙、多层视差、相机投射（投影映射）。
-- 需要程序化动效背景：Plexus 点线网络、电路走线、流动霓虹线、路径生长、彗星光轨、粒子星云、风摆卡片、液体流带。
-- 需要给已有 Blender 场景加运镜/抖动/景深：`camera_move` / `camera_shake` / `dof`。
-- 不适合：二维文字动画、形状变形、2D 角色绑定、Halftone/LongShadow 这类屏幕空间效果、调色磨皮 —— 留在 AE / Resolve。
+| 场景 | 用什么 | 入口 |
+|---|---|---|
+| 一次生成/批量/长活（推荐默认） | `blender_run(kind="headless")` | `script_file="E:/code/blender-mg-kit/mgkit/adapters/dsh_job.py"` + `args=...` |
+| 已有 GUI 会话，想改一步看一眼 | `blender_py`（持久内核，**不重置场景**） | `from mgkit.adapters import dsh_live` |
+| 已有 `.blend` 的最终 Nemo 渲染 | `blender_run(kind="headless")` 调 `nemo render`，或 `blender_run(kind="render")`（仅纯 3D 场景） | 见下 |
+| 人在终端 / CI | CLI 包装器（每次新起 Blender 进程，较慢） | `python tools/run_mgkit.py ...` |
+| 3D 建模/材质/审计（插件自带能力） | `blender_op` / `dsh_blender_runtime` | 与 `blender-modeling` 技能配合 |
 
-## 调用方式
+**Windows 注意**：
+- DSH `args` 里用**正斜杠**路径（`E:/code/...`）；反斜杠会被当作转义吃掉。
+- CLI 包装器 `tools/run_mgkit.py` 与 `tools/install_nemo.py` 已用 `CREATE_NO_WINDOW` 隐藏控制台；
+  自己在 PowerShell 里起 Blender 时用 `Start-Process -WindowStyle Hidden` 或 `pythonw`，避免弹窗。
+- DSH headless 默认 `--factory-startup`，Nemo 扩展会被禁用；`dsh_job.py` 已自动重新启用，无需手动处理。
 
-工作目录切到仓库根；Windows 下用隐藏窗口包装器（不弹控制台、回显输出）：
+## 1. DSH headless：`blender_run` + `dsh_job.py`
 
-```powershell
-python tools\run_mgkit.py catalog                 # 全部 op 的 JSON schema
-python tools\run_mgkit.py describe plexus         # 单个 op 的完整参数说明
-python tools\run_mgkit.py run plexus --set count=90 --set max_distance=0.95 --render out.png --frame 30 --json
-python tools\run_mgkit.py recipe examples\recipes\showcase_plexus_nebula.json --json
+```text
+blender_run(action="submit", kind="headless",
+  script_file="E:/code/blender-mg-kit/mgkit/adapters/dsh_job.py",
+  args="plan E:/code/blender-mg-kit/examples/nemo/title_card.json",
+  outdir="E:/code/out/title", out_json="E:/code/out/title/result.json",
+  timeout_ms=300000)
+# 然后 wait / collect
 ```
 
-在 DSH Blender 插件 / 其他环境：`blender -b --factory-startup --python-exit-code 1 -P mgkit/cli.py -- <同样的参数>`。Blender 路径默认 `D:\program\steam\steamapps\common\Blender\blender.exe`，可用环境变量 `BLENDER_EXE` 覆盖。
+`args` 子命令（与 `mgkit/cli.py` 同义）：
 
-结果：成功行 `MGKIT_RESULT {json}`（含 `ops[].summary`、`saved`、`renders`），失败行 `MGKIT_ERROR {json}` + 退出码 1；`MGKIT_DEBUG=1` 给 traceback。
+| args | 作用 |
+|---|---|
+| `plan <plan.json> [--save x.blend] [--render out.png] [--frame N] [--percent 50] [--state]` | 执行 Nemo plan（最常用） |
+| `nemo state [--project x.blend] [--comp NAME] [--no-keys]` | 读 comp/图层/效果/关键帧 JSON |
+| `nemo catalog effects [word]` / `nemo catalog commands [word]` | 查 151 个效果 / 530 个命令及参数键 |
+| `nemo check` | 确认 Blender/Nemo 版本与可用性 |
+| `nemo render <out.png|out.mp4> --project x.blend --comp NAME [--frame N] [--kind MP4 --size 50]` | 渲染静帧或成片 |
+| `nemo jsx <file.jsx> [--save out.blend]` | 无头跑 AE 风格 JSX |
+| `run <op> --set k=v ... [--render out.png --frame N]` / `recipe <file.json>` / `catalog` / `describe <op>` | 旧 3D Set 算子（仍可用） |
 
-## 标准工作流
+**结果协议**：stdout 同时打印 `MGKIT_RESULT {json}` 和最后一行 `HEADLESS {json}`；
+插件把 `HEADLESS` 解析为 `result.parsed`，`out_json` 落盘，`outdir` 顶层文件进 artifacts。
+`DSH_OUTDIR` 存在时默认把结果写到 `DSH_OUTDIR/result.json`。失败时 `HEADLESS {"ok":false,...}` + 非零退出。
 
-1. `catalog` / `describe <op>` 看参数名、默认值、范围、枚举；**不要猜参数**。
-2. 单镜头：`run <op> --set key=value ... --render out.png --frame 30`（`--set` 值按 JSON 解析，`#ff3366` 这类颜色直接写）。
-3. 组合镜头：写 recipe JSON 放 `examples/recipes/` 或临时目录，`steps` 里按顺序列 `{"op": ..., "params": {...}}`；顶层可写 `fps`、`frames`、`resolution`、`seed`、`render`、`save`。
-4. 用 `--render-frames 1,30,60` 或 `--render "..._{frame}.png"` 看多帧确认运动；**必须用读图工具看渲染结果**，不满意就改参数重跑。
-5. 交付：`--save out.blend` 留可编辑工程；`--transparent` 出 RGBA PNG 序列给 AE 合成；批量帧用 `--render-frames`。
+## 2. DSH GUI：`blender_py` + `dsh_live.py`（持久内核，不重置场景）
 
-## 算子速查
-
-| 组 | op | 用途 | 关键参数（先 describe 再调） |
-|---|---|---|---|
-| primitives | `primitive` | 倒角金属基础体 + 舞台 | kind(box/sphere/cylinder/wall/pyramid/domino), size, color, metallic, roughness, emission, count, palette |
-| primitives | `array` | 三维阵列 | kind, pattern(line/grid/circle/helix/sphere/shell), count, rows, cols, spacing, radius, variation |
-| primitives | `domino` | 骨牌连锁倒下 | count, spacing, size, delay, fall_angle, duration |
-| spatial | `carousel` | 环形图片卡片 | count, radius, images/image_dir, colors, rotation_speed, tilt, camera_distance |
-| spatial | `image_wall` | 图片墙 + 波浪 | rows, cols, images/image_dir, colors, wave, wave_cycles, wave_mode, gap_x/gap_y |
-| spatial | `multiplane` | 多层视差 | count, images, spread, front_scale, camera_move(push_in/orbit/pan/static), speed, colors |
-| spatial | `projection` | 相机投影映射 | image/pattern/colors, geometry(boxes/plane/grid/spheres), subdiv, camera_move, orbit_angle, projector_lens |
-| networks | `plexus` | 邻近连线网络 + 脉冲 | count, shape, size, max_distance, max_links, node_size, line_width, color_a/color_b, glow, pulse_speed |
-| networks | `connector` | 节点阵列 + 电路走线 | cols, rows, spacing, tilt, style(circuit/direct), links, reach, line_width, color, pulse_color, pulse_speed |
-| lines | `super_lines` | 流动霓虹线条 | count, length, thickness, color1/color2, speed, turbulence, glow |
-| lines | `line_growth` | 路径生长 | shape(spiral/arc/wave/circle/zigzag), count, duration, stagger, loop, thickness, color1/color2 |
-| lines | `light_trails` | 彗星光轨 | count, length, thickness, color, head_color, speed, taper, turbulence, glow |
-| particles | `particle_field` | 粒子星云 | count, emitter, spread, size, wind, turbulence, gravity, shape, colors, emission, swirl |
-| particles | `wind_sway` | 风摆卡片墙 | cols, rows, card_width, card_height, amplitude, frequency, colors, gap, emission |
-| particles | `liquid_flow` | 液体流带 | count, length, thickness, color, speed, turbulence, material(glossy/emissive), spread |
-| camera | `camera_shake` | 手持/强抖/冲击 | mode(handheld/twitch/impact), strength, rotation, scale, speed, seed, channels |
-| camera | `camera_move` | 9 种运镜 + 缓动 | move(push_in/pull_out/orbit_left/orbit_right/dolly_left/dolly_right/crane_up/crane_down/whip_pan), target, distance, height, azimuth, angle, amount, duration, ease, origin, lens |
-| camera | `dof` | 景深/散景 | focus_object / focus_distance, fstop, blades |
-
-## 组合规则（避免踩坑）
-
-- 造景 op 只在场景**没有相机**时才设置相机；已有相机时不会动它。
-- `camera_move` 会重建相机的 location/rotation 曲线（覆盖旧运镜/旧抖动）→ recipe 顺序必须是 **先 move，后 shake**，`dof` 放最后或任意。
-- `multiplane` / `projection` 自己会移动并关键帧化相机；不要再和 `camera_move` 同时用（可后接 `camera_shake` / `dof`）。
-- 每个 op 有自己的 collection（`Primitives_Hero`、`Plexus`、`Carousel`…）；叠放多个效果时注意它们都以原点为中心，必要时用 `location`/相机 target 调整。
-- 默认 30 fps、帧范围 1–150、1280×720、EEVEE + 合成器 Bloom；`--no-glare` 关辉光；AgX 下自发光建议强度 1.5–3（过曝发白），想要更鲜艳霓虹可加 `--view-transform Standard`。
-- 发光/纯特效场景自带深色 World，不加灯；实体几何 op 自带三点布光与地面。
-- 同输入 + 同 seed = 同几何；需要不同随机效果改 op 的 `seed` 或全局 `--seed`。
-- 6 个以上 Blender 进程并发跑 EEVEE 偶发 GPU 崩溃（`EXCEPTION_ACCESS_VIOLATION`），串行重跑即可。
-
-## 最小示例
-
-单算子：
-
-```powershell
-python tools\run_mgkit.py run plexus --set count=90 --set shape=sphere --set max_distance=0.95 `
-    --render examples\renders\my_plexus.png --frame 30 --json
+```python
+import sys; sys.path.insert(0, r"E:/code/blender-mg-kit")
+from mgkit.adapters import dsh_live
+dsh_live.status()                       # blender / nemo / 当前场景 / comps
+dsh_live.plan(r"E:/code/blender-mg-kit/examples/nemo/title_card.json")  # 默认 keep scene
+dsh_live.state("TitleCard")             # 图层/效果/关键帧
+dsh_live.run("camera_move", {"move": "orbit_right", "duration": 3.0})   # 在当前场景跑 3D op
 ```
 
-组合（粒子星云 + Plexus + 环绕 + 手持抖动 + 景深）：
+跑完用 `blender_py(see=True)` 或 `blender_see(viewpoint="camera")` 看画面；
+改一步 → 看一步 → 再改。不要用 `read_factory_settings` 清掉用户场景；
+需要空场景时显式 `dsh_live.plan(plan, reset=True)`。
+
+## 3. 声明式 Nemo Plan（核心）
+
+一个 JSON 文件 = 一个 comp + 若干图层 + 3D Set + 渲染/保存。相对路径按**仓库根**解析。
 
 ```json
 {
-  "fps": 30, "frames": [1, 150], "resolution": [1280, 720], "seed": 7,
-  "steps": [
-    {"op": "particle_field", "params": {"count": 900, "emitter": "sphere", "spread": 3.3, "size": 0.032, "colors": ["#27e0ff", "#ff58d8", "#ffb86b", "#8a7dff"], "emission": 2.2, "turbulence": 0.65, "seed": 5}},
-    {"op": "plexus", "params": {"count": 78, "shape": "sphere", "size": 1.85, "max_distance": 0.8, "node_size": 0.034, "line_width": 0.009, "glow": 2.8, "seed": 7}},
-    {"op": "camera_move", "params": {"move": "orbit_right", "origin": "default", "target": [0, 0, 0], "distance": 9.6, "height": 1.6, "azimuth": 28, "angle": 32, "duration": 3.2, "ease": "in_out", "lens": 52}},
-    {"op": "camera_shake", "params": {"mode": "handheld", "strength": 0.035, "rotation": 0.28, "seed": 3}},
-    {"op": "dof", "params": {"focus_distance": 9.6, "fstop": 2.2, "blades": 7}}
+  "comp": {"name": "TitleCard", "preset": "16_9", "rate": "25", "seconds": 3, "color": "#05070f"},
+  "scene3d": {
+    "name": "MGSet",
+    "options": {"seed": 7, "fps": 25, "frames": [0, 74], "resolution": [1920, 1080]},
+    "ops": [
+      {"op": "particle_field", "params": {"count": 480, "emitter": "sphere", "spread": 1.9}},
+      {"op": "plexus", "params": {"count": 56, "size": 1.5}},
+      {"op": "camera_move", "params": {"move": "orbit_right", "distance": 10.2, "duration": 3.0}},
+      {"op": "camera_shake", "params": {"mode": "handheld", "strength": 0.035}},
+      {"op": "dof", "params": {"focus_distance": 10.2, "fstop": 2.2}}
+    ],
+    "place": true, "colors": "COMP"
+  },
+  "layers": [
+    {"kind": "SOLID", "name": "BG", "color": "#0a1024", "x": 960, "y": 540, "sx": 480, "sy": 270},
+    {"kind": "TEXT", "name": "Title", "text": "HELLO", "color": "#ffffff",
+     "x": 960, "y": 420, "size": 150,
+     "keys": [{"frame": 0, "y": 520, "opacity": 0}, {"frame": 20, "y": 420, "opacity": 100}],
+     "ease": "BOTH",
+     "fx": [{"kind": "glow", "params": {"rayon": 30, "force": 80, "couleur": "#38bdf8"}}],
+     "animate_text": {"style": "UP", "by": "1", "out": "IN"},
+     "expressions": [{"path": "rotation_euler", "text": "wiggle(2, 6)"}]}
   ],
-  "render": {"path": "examples/renders/my_showcase.png", "frames": [46]}
+  "render": {"path": "examples/renders/out.png", "frames": [34]},
+  "save": "examples/nemo/out/title_card.blend"
 }
 ```
 
-## 交付前自检
+图层字段：`kind`（SOLID/TEXT/RECT/ELLIPSE/NULL/GRADIENT/ADJUST）、`name`、`color`（hex 或线性 RGB）、
+`x/y`（像素，左上角原点）、`sx/sy`（%）、`r`（度）、`opacity`（0-100）、TEXT 的 `text/size(px)/align/tracking/line_height`、
+`fx:[{kind,params}]`、`keys:[{frame, x,y,sx,sy,r,opacity, fx1_rayon,...}]`、`ease`（BOTH/IN/OUT）、
+`animate_text:{style,by,out}`、`expressions:[{path,text}]`、`blend`、`flip`。
 
-1. `python tests\run_recipes.py` 全绿（18 op / 15 recipe，约 30 秒）。
-2. 看渲染图：不空白、不过曝、主体居中/构图清楚；动画至少看两帧。
-3. 记住边界：文字/二维形状/角色绑定/2D 调色不在本库范围，交回 AE/Resolve。
+`scene3d`：先建独立 3D 场景并跑 mgkit ops（options 缺省继承 comp 的 fps/帧范围/分辨率），
+`place:true` 时用 `bpy.ops.nemo_kit.decor(do="PLACE", scene=...)` 嵌入 comp；`colors:"COMP"` 保持 2D 图层颜色。
 
-需要「blender-modeling 建模 + mgkit 动效」的完整成品示例时，看 `examples/cases/`（5 个案例：发布会舞台、数据核心、旋转画廊、荣耀之夜、液态光廊；各含 `build_case.py` / `case.blend` / `case.json` / 3 张成图），说明与复现命令见 `examples/cases/README.md`。
+`render`：`frames:[..]` 出 PNG 静帧（多帧自动加 `_0001` 后缀，或路径里写 `{frame}`）；
+`kind:"MP4"|"PRORES"|"WEBM"|"H265"|"SOUND"` 走 `bpy.ops.nemo_kit.export` 成片；`percent`/`size` 控尺寸。
+`jsx`：可写一个/多个 `.jsx` 路径（AE 风格脚本，禁止弹窗/提问）。
 
-详细参数表：`docs/primitives.md`、`docs/spatial.md`、`docs/networks.md`、`docs/lines.md`、`docs/particles.md`、`docs/camera.md`；开发契约：`AGENTS.md`；总览：`README.md`。
+## 4. 从零到交付的标准流程
+
+1. **确认环境**：`nemo check`（或 `dsh_live.status()`）看 Nemo 0.8.9 是否可用。
+2. **查目录，不要猜**：`nemo catalog effects <word>` 拿效果 kind 与参数键（如 glow 的 `rayon/force/seuil/couleur`）；
+   旧 3D op 用 `catalog` / `describe <op>`。
+3. **先写小 plan**：comp + 背景 + 1 个文字层，渲染 1 帧（`--percent 50` 更快）→ 读图确认版式。
+4. **迭代**：加效果/关键帧/缓动/文字动画/表达式；每轮渲染 1-2 帧并用读图工具看；
+   动画至少看两个帧（如 frame 10 与 40）确认在动且不穿帮。
+5. **加 3D Set（可选）**：写 `scene3d.ops`，帧范围与 comp 对齐（Nemo 帧从 **0** 开始）；
+   3D 元素可能遮挡 2D 图层：把文字放在 3D 元素稀疏区，或单独渲 3D plate 后再合成。
+6. **保存 + 渲染**：`save` 留 `.blend`；静帧 PNG 验证；成片用 `kind:"MP4"`（0.8.9 走 Nemo 2D 引擎，快）。
+7. **交付**：把渲染路径、comp 名、`.blend` 路径和结果 JSON 汇报给用户。
+
+## 5. 旧 3D Set 算子速查（`run <op>` / `scene3d.ops`）
+
+| 组 | op | 用途 |
+|---|---|---|
+| primitives | `primitive` `array` `domino` | 基础体+舞台 / 三维阵列 / 骨牌连锁 |
+| spatial | `carousel` `image_wall` `multiplane` `projection` | 环形卡片 / 图片墙 / 多层视差 / 相机投射 |
+| networks | `plexus` `connector` | 邻近连线网络 / 电路走线 |
+| lines | `super_lines` `line_growth` `light_trails` | 流动霓虹线 / 路径生长 / 彗星光轨 |
+| particles | `particle_field` `wind_sway` `liquid_flow` | 粒子星云 / 风摆卡片 / 液体流带 |
+| camera | `camera_move` `camera_shake` `dof` | 9 种运镜 / 抖动 / 景深 |
+
+组合规则：先 `camera_move` 后 `camera_shake`，`dof` 最后；造景 op 不覆盖已有相机；
+`multiplane`/`projection` 自己动相机，不要再叠 `camera_move`。完整参数表见 `docs/<module>.md`。
+
+## 6. 坑（务必遵守）
+
+- **Nemo comp 第一帧是 0**；25fps × 3s = 0..74。
+- **颜色是线性 RGB**：plan 里写 hex 会自动转线性；手写 `[r,g,b]` 视为线性。
+- **图层名全项目唯一**：重名会变 `.001`，后续引用前先读 `state` 里的真实名字。
+- **改已有关键帧的图层前先 `frame_set(frame)`**（plan 的 keys 已自动处理）。
+- **`fx_add` 只作用于当前选中图层**；plan 每层自动选中；连续加效果编号 `fx1_`, `fx2_`…。
+- **`ak_opacite` 是底层 ID 属性，Python 属性是 `ak_opacity`**；关键帧路径写作 `["ak_opacite"]`。
+- **Nemo 0.8.9 没有** `fx_dosage`、`feu`、`modele3d`、`neon` 等 0.9.0 特性；先 `nemo catalog` 确认。
+- **`bpy.ops.nemo_kit.start()` 只能前台 GUI 用**，无头不需要。
+- **google_font 需在线权限**；离线时用默认字体。
+- **JSX 成功不能只看 `{"FINISHED"}`**：看 `nemo jsx` 返回的 `error/journal`；弹窗/提问在无头下直接失败。
+- **3D Set 的相机/帧范围**要与 comp 对齐；`decor` 后 3D 物体可能在 Blender 静帧渲染里遮住 2D 图层（见上）。
+- **DSH `args` 用正斜杠**；`script_file` 会被内联，入口文件不能写 `from __future__ import annotations`。
+- 多个 Blender 进程并发跑 EEVEE 偶发 GPU 崩溃，串行重跑即可。
+
+## 7. 仓库与参考
+
+- `mgkit/nemo.py`：Nemo 桥 + plan 执行器（`run_plan/add_layer/state/catalog/render_still/render_movie/run_jsx`）。
+- `mgkit/adapters/dsh_job.py` / `dsh_live.py`：DSH headless / GUI 入口。
+- `examples/nemo/*.json`：title_card / kinetic_type / three_d_launch / jsx_annonce。
+- `docs/nemo.md`：plan 字段与 API 全表；`docs/dsh.md`：DSH 集成细节；`README.md`：总览。
+- 测试：`python tests/run_nemo_plans.py`、`python tests/run_recipes.py`。

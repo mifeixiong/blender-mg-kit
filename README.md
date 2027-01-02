@@ -1,69 +1,227 @@
 # blender-mg-kit
 
-**Agent-first motion-graphics ops for Blender.** 把 AE 插件里真正值得迁移到 Blender 的能力，做成「一句话调用」的无头算子：真三维基础体与阵列、图片空间、Plexus 点线网络、流线/生长/光轨、粒子/风摆/液体流、Twitch 抖动 / EasyCam 运镜 / 景深。
+**Nemo-first、agent-first 的 Blender 动态图形工具集（DSH × Blender）。**
 
-![Hero — particle nebula + plexus cage + orbit + handheld shake + DOF](examples/renders/showcase_plexus_nebula.png)
+以 [Nemo for Blender](https://github.com/mysteropodes/nemo-for-blender)（Nemo Kit，Blender 的 AE 风格动效扩展）为**合成台**：
+comp、图层、效果、文字动画、表达式、JSX、成片导出都交给 Nemo Kit；
+blender-mg-kit 负责三件事：
 
-> 不是移植 AE 插件（它们闭源且绑定 AE 图层体系），而是用 Blender 的原生能力重建同等能力：Geometry Nodes、F-Curve 噪波、UV 投影、关键帧缓动。
-> 文字动画、二维形状/角色绑定、Halftone/LongShadow 这类 2D 屏幕效果仍建议留在 AE —— 见文末「边界」。
+1. **声明式编排**：一个 JSON plan 描述 comp + 图层 + 关键帧 + 效果 + 3D Set + 渲染/保存，一条命令执行。
+2. **3D 摄影棚**：18 个确定性 3D 算子（Plexus、粒子、光轨、Carousel、运镜、景深…）生成 3D Set，
+   通过 `decor PLACE` 直接嵌进 Nemo comp。
+3. **DSH 深度适配**：原生走 [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin) 的
+   `blender_run(kind="headless")` 作业队列与 `blender_py` 持久 GUI 内核，而不是每次调用都新起一个 Blender CLI 进程。
 
-## 为什么是「算子」
+![Nemo Kit title card](examples/renders/nemo_title_card.png)
 
-- **18 个 op / 6 个组**，全部是纯 JSON 参数 + 确定性种子，适合 agent 直接调用，也适合人用 CLI 或打开 `.blend` 继续改。
-- **一条 CLI**：`catalog`（看全部算子与 schema）→ `describe <op>` → `run <op>` → `recipe <file.json>`。
-- **机器可读结果**：成功输出 `MGKIT_RESULT {json}`，失败输出 `MGKIT_ERROR {json}` 且退出码 1。
-- **可组合**：每个 op 用独立 collection 与命名空间；相机 op 可叠加在任意造景之后。
-- **真三维**：真实透视/视差、Geometry Nodes 驱动、Scene Time 动画（不逐帧烘焙），EEVEE 单帧约 1–3 秒（1280×720）。
-- **可进 AE 合成**：`--transparent` 输出 RGBA PNG 序列，`--render-frames` 批量出帧。
+| Nemo 文字动画 + 效果 | 3D Set 嵌入 Nemo comp | AE 风格 JSX |
+|---|---|---|
+| ![kinetic](examples/renders/nemo_kinetic_type.png) | ![3d](examples/renders/nemo_three_d_launch.png) | ![jsx](examples/renders/nemo_jsx_annonce.png) |
 
-环境：核心库（`mgkit/` + recipes）只需要 **Blender 5.3.x**（实测 5.3.1），零第三方 Python 依赖，只用 Blender 自带 Python。重跑 `examples/cases/` 的建模案例需要 DSH + [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin)，生成总览拼图需要 Pillow —— 详见下方[依赖](#依赖--requirements)。
+> 实测环境：**Blender 5.3.1**（Windows）+ **Nemo Kit 0.8.9**（扩展 id `nemo_kit`）+
+> **dsh-blender-plugin 3.1.0-alpha.2.1**。Nemo Kit 需要 Blender ≥ 5.2。
+
+## 为什么这样分工
+
+| 能力 | 以前（纯 mgkit） | 现在（Nemo-first） |
+|---|---|---|
+| 文字/字幕/逐字动画 | 不支持 | Nemo `TEXT` + `animate_text`（40+ 种） |
+| 2D 形状、描边、填充、圆角、转场 | 不支持 | Nemo `RECT/ELLIPSE/SOLID/GRADIENT` + 151 个效果 |
+| 关键帧缓动、表达式、JSX | 不支持 | Nemo `ease` / `expr_text` / `.jsx` |
+| 视频/序列/音频导出 | 只有 PNG 单帧 | Nemo `export`（MP4/H265/PRORES/WEBM/PNG/EXR/SOUND） |
+| 程序化 3D 场景、真三维排版、3D 相机 | 18 个 op | **保留**，作为 Nemo 的 3D Set 供给层 |
+| 确定性编排、机器可读结果 | CLI + recipe | **保留并升级**：Nemo plan + `nemo state/catalog` + DSH 入口 |
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│ 入口层   DSH: blender_run(kind=headless) / blender_py   │   CLI   │
+│          mgkit/adapters/dsh_job.py · dsh_live.py        │ cli.py  │
+├──────────────────────────────────────────────────────────────────────┤
+│ 编排层   mgkit.nemo — plan 执行器 · 状态读取 · 效果目录 · 渲染/JSX     │
+├──────────────────────────────────────────────────────────────────────┤
+│ 引擎层   Nemo Kit（comp/layer/fx/text/expr/jsx/export）  ← 合成台     │
+│          3D Set 算子（18 ops: plexus/particles/lines/camera…）        │
+├──────────────────────────────────────────────────────────────────────┤
+│ 资产层   examples/nemo/*.json · examples/recipes/*.json · renders/   │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+## 安装
+
+### 1) 安装 Nemo Kit 到 Blender（必需）
+
+要求 Blender **≥ 5.2**（实测 5.3.1）。用仓库脚本一键安装（隐藏控制台、无需点界面）：
+
+```powershell
+cd E:\code\blender-mg-kit
+python tools\install_nemo.py                 # 下载官方 v0.8.9 release + Blender 扩展 CLI 安装启用
+python tools\run_mgkit.py nemo check          # 应返回 nemo_available: true, version: "0.8.9"
+```
+
+等价手动步骤（也可用于升级）：
+
+```powershell
+blender --command extension install-file -r user_default -e nemo_kit-0.8.9-windows-x64-mac-linux.zip
+```
+
+- 扩展安装到 Blender 用户扩展仓库（`user_default`），模块 id `bl_ext.user_default.nemo_kit`。
+- **无头模式不需要** `bpy.ops.nemo_kit.start()`（只在前台 GUI 可用，用于创建 Motion 工作区）。
+- GUI 首次使用：偏好设置 → 插件 → Nemo Kit → **Create the Motion workspace**。
+- 无头/DSH 作业默认 `--factory-startup` 会禁用用户扩展，`mgkit.nemo.ensure_nemo()` 与 `dsh_job.py` 会自动重新启用。
+
+### 2) 本仓库与 Python
+
+- 核心库只用 Blender 自带 Python（`bpy`/`bmesh`/`mathutils`），**零第三方 Python 包**。
+- 外层包装器 / 测试 / 安装脚本只需要 Python 3 标准库（实测 3.14）。
+- 用环境变量 `BLENDER_EXE` 指定 Blender 路径（默认 `D:\program\steam\steamapps\common\Blender\blender.exe`）。
+
+```powershell
+$env:BLENDER_EXE = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
+```
+
+### 3) 可选但推荐：dsh-blender-plugin（DSH 用户）
+
+在 DeepSeek Harness 里按插件仓库 [README](https://github.com/sixtysevenlf/dsh-blender-plugin) 安装
+（npm / Plugins 页安装 `dsh-blender-plugin`，并安装其 `dsh_blender_bridge.zip` 扩展）。
+启用后获得 `blender_run` / `blender_py` / `blender_see` / `blender_op` 等工具。
+
+安装本仓库给 DSH agent 的技能（让 agent 自动知道怎么调用）：
+
+```powershell
+python tools\install_skill.py               # 复制到 %USERPROFILE%\.dsh\skills\blender-mg-kit
+```
+
+### 4) Windows 隐藏控制台（建议）
+
+- `tools/run_mgkit.py`、`tools/install_nemo.py` 已对 Blender 子进程使用 `CREATE_NO_WINDOW`，不弹窗。
+- 自己在 PowerShell 里起 Blender 用 `Start-Process -WindowStyle Hidden -Wait`，或 `pythonw.exe`；
+  在 Python 里用 `subprocess.run(..., creationflags=subprocess.CREATE_NO_WINDOW)`。
+- DSH 的 `blender_run` 作业由插件无窗口启动；GUI 通道是用户自己开的 Blender。
 
 ## 快速开始
 
-Windows 下推荐用隐藏窗口包装器（不弹控制台、自动回显输出）：
+### 方式 A：DSH agent（推荐，走插件通道）
+
+**无头作业**（`blender_run(kind="headless")`，默认 `--factory-startup`，全新 Blender 进程）：
+
+```text
+blender_run(action="submit", kind="headless",
+  script_file="E:/code/blender-mg-kit/mgkit/adapters/dsh_job.py",
+  args="plan E:/code/blender-mg-kit/examples/nemo/title_card.json",
+  outdir="E:/code/out/title",
+  out_json="E:/code/out/title/result.json",
+  timeout_ms=300000)
+# 然后 wait → collect；result.parsed 是完整 JSON，outdir 顶层文件进 artifacts
+```
+
+> `args` 里的 Windows 路径请用**正斜杠**（反斜杠会被插件当转义吃掉）。
+> 入口同时输出 `MGKIT_RESULT` 与最后一行 `HEADLESS`，后者被插件解析为 `result.parsed`。
+
+**GUI 持久内核**（`blender_py`，不重置场景，改一步看一步）：
+
+```python
+import sys; sys.path.insert(0, r"E:/code/blender-mg-kit")
+from mgkit.adapters import dsh_live
+dsh_live.status()
+dsh_live.plan(r"E:/code/blender-mg-kit/examples/nemo/title_card.json")  # 默认保留当前场景
+dsh_live.state("TitleCard")
+dsh_live.run("camera_move", {"move": "orbit_right", "duration": 3.0})
+```
+
+更多：`docs/dsh.md`（通道矩阵、协议、`DSH_ARGS`/`DSH_OUTDIR`、与 `blender_op`/`blender-modeling` 的协作）。
+
+### 方式 B：本地 CLI（人 / CI）
+
+Windows 下用隐藏窗口包装器（不弹控制台、回显输出）：
 
 ```powershell
 cd E:\code\blender-mg-kit
 
-python tools\run_mgkit.py catalog                 # 18 个 op 的参数 schema
-python tools\run_mgkit.py describe plexus         # 单个 op 的完整说明
+python tools\run_mgkit.py nemo check
+python tools\run_mgkit.py nemo apply examples\nemo\title_card.json --json
+python tools\run_mgkit.py nemo state --project examples\nemo\out\title_card.blend --no-keys
+python tools\run_mgkit.py nemo catalog effects glow
+python tools\run_mgkit.py nemo render out\still.png --project examples\nemo\out\title_card.blend --comp TitleCard --frame 12
+python tools\run_mgkit.py nemo render out\film.mp4 --project examples\nemo\out\title_card.blend --comp TitleCard --kind MP4 --size 50
+python tools\run_mgkit.py nemo jsx examples\nemo\annonce.jsx --save out\annonce.blend
 
-# 单算子：生成 + 渲染
-python tools\run_mgkit.py run plexus --set count=90 --set max_distance=0.95 `
-    --render out\plexus.png --frame 30 --json
-
-# 多算子 recipe（含镜头/动画/渲染设置）
+# 旧 3D Set 算子 / recipe 仍然可用
+python tools\run_mgkit.py catalog
+python tools\run_mgkit.py describe plexus
+python tools\run_mgkit.py run plexus --set count=90 --render out\plexus.png --frame 30 --json
 python tools\run_mgkit.py recipe examples\recipes\showcase_plexus_nebula.json --json
-python tools\run_mgkit.py recipe examples\recipes\networks_plexus_demo.json --save out\plexus.blend --json
 ```
 
-等价的原始调用（跨平台 / 在 DSH Blender 插件里）：
+等价的原始调用：`blender -b --factory-startup --python-exit-code 1 -P mgkit/cli.py -- <同样的参数>`。
+注意 CLI 每次调用都会新起一个 Blender 进程（约 2–4 秒启动开销）；在 DSH 里优先用方式 A。
 
-```powershell
-& "D:\program\steam\steamapps\common\Blender\blender.exe" -b --factory-startup --python-exit-code 1 `
-    -P mgkit\cli.py -- run plexus --params '{"count": 90}' --render out.png --frame 30 --json
+## 声明式 Nemo Plan
+
+一个 JSON 文件 = comp + 图层 + 效果 + 关键帧 + 3D Set + 渲染/保存。相对路径按仓库根解析。
+完整字段与坑见 [docs/nemo.md](docs/nemo.md)。最小示例：
+
+```json
+{
+  "comp": {"name": "TitleCard", "preset": "16_9", "rate": "25", "seconds": 3, "color": "#05070f"},
+  "layers": [
+    {"kind": "RECT", "name": "BG", "color": "#0a1024", "x": 960, "y": 540, "sx": 480, "sy": 270},
+    {"kind": "TEXT", "name": "Title", "text": "HELLO", "color": "#f8fafc",
+     "x": 960, "y": 420, "size": 150,
+     "keys": [{"frame": 0, "y": 520, "opacity": 0}, {"frame": 20, "y": 420, "opacity": 100}],
+     "ease": "BOTH",
+     "fx": [{"kind": "glow", "params": {"rayon": 30, "force": 80, "couleur": "#38bdf8"}}],
+     "animate_text": {"style": "UP", "by": "1", "out": "IN"}}
+  ],
+  "render": {"path": "out/title.png", "frames": [34]},
+  "save": "out/title.blend"
+}
 ```
 
-常用全局参数：`--save x.blend`、`--render x.png`、`--frame N`、`--render-frames 1,30,60`、`--engine eevee|cycles|workbench`、`--samples N`、`--resolution 1280x720`、`--fps 30`、`--frames 1-150`、`--seed N`、`--transparent`、`--no-glare`、`--view-transform AgX|Standard`、`--report result.json`、`--json`。
+| 顶层字段 | 说明 |
+|---|---|
+| `comp` | `{"name","preset","rate","seconds","color","mode"}`；预设 `16_9 / 9_16 / 1_1 / 4_5 / 4K / CUSTOM`；**帧从 0 开始** |
+| `layers` | 图层数组：`kind`（SOLID/TEXT/RECT/ELLIPSE/NULL/GRADIENT/ADJUST）、`name`、`color`、`x/y`、`sx/sy`、`r`、`opacity`、TEXT 的 `text/size/align/tracking/line_height`、`fx`、`keys`、`ease`、`animate_text`、`expressions`、`blend`、`flip` |
+| `scene3d` | `{name, options:{seed,fps,frames,resolution}, ops:[{op,params}], place, colors, depth}`：跑 18 个 3D 算子并用 `decor PLACE` 嵌入 comp |
+| `jsx` | 一个/多个 `.jsx` 路径（AE 风格脚本，无头下禁止弹窗/提问） |
+| `render` | `{path, frames|frame, percent}` 出 PNG；或 `{path, kind:"MP4|PRORES|WEBM|H265|PNG|SOUND", size, image, span, moteur}` 出成片/序列 |
+| `save` / `open` / `reset` / `seed` / `state` | 保存路径 / 先打开已有工程 / 是否清空场景（默认 true）/ 3D 种子 / 返回状态 |
 
-## 依赖 / Requirements
+## 示例（`examples/nemo/`）
 
-| 用途 | 依赖 | 版本 / 说明 |
+| plan | 演示内容 | 成图 |
 |---|---|---|
-| 运行 `mgkit` 算子、CLI、`examples/recipes/` | **Blender** | 5.3.x（实测 **5.3.1**，Steam 版）；只使用 Blender 自带 Python 与 `bpy`/`bmesh`/`mathutils`，**无第三方 Python 包**。5.3 的 `scene.compositing_node_group`、Geometry Nodes 接口与 4.x 有差异，暂只验证 5.3.1。 |
-| 运行 `tools/run_mgkit.py`、`tests/run_recipes.py`、`tests/check_cases.py` | Python 3 | 仅标准库（实测 3.14）；通过 `BLENDER_EXE` 环境变量可覆盖 Blender 路径（默认 `D:\program\steam\steamapps\common\Blender\blender.exe`）。 |
-| **重跑 `examples/cases/` 建模案例** | [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin)（DSH 插件） | 实测 **v3.1.0-alpha.2.1**（addon v2.1.1 / protocol 13）。案例脚本通过 `blender_run(kind="headless")` 启动作业，并 `import dsh_blender_runtime`（`geo` / `sweep` / `material` / `audit_mesh` 等，来自插件随包的 `blender-modeling` 技能）。不装插件也能运行全部 18 个 mgkit 算子与 15 个 recipe。 |
-| 生成 `examples/cases/contact_sheet.png` | Python + Pillow（可选） | `python examples/cases/make_contact_sheet.py`；仅拼图脚本需要，核心库不需要。 |
-| 把 PNG 序列编码成 MP4（可选） | ffmpeg | 本库只出单帧/序列；编码用 Blender 自带动画渲染或 ffmpeg。 |
+| `title_card.json` | comp + SOLID/RECT/ELLIPSE + 文字逐字 UP 动画 + 关键帧缓动 + glow 效果 | `examples/renders/nemo_title_card.png` |
+| `kinetic_type.json` | 多段文字动画（POP/FADE）+ 表达式 wiggle + 发光装饰 + 淡入 | `examples/renders/nemo_kinetic_type.png` |
+| `three_d_launch.json` | `scene3d`：particle_field + plexus + camera_move + camera_shake + dof → `decor PLACE` → 文字图层 | `examples/renders/nemo_three_d_launch.png` |
+| `jsx_annonce.json` + `annonce.jsx` | 用 AE 风格 JSX 创建 comp/文字/关键帧/表达式 | `examples/renders/nemo_jsx_annonce.png` |
 
-**dsh-blender-plugin 的安装**：在 DeepSeek Harness 中按其仓库 [README](https://github.com/sixtysevenlf/dsh-blender-plugin) 安装（npm 安装 + addon zip），启用后即获得 `blender_run` / `blender_op` 等工具和随包的 `blender-modeling` 技能。插件在 Windows / macOS / Linux 均可用；无 GUI 时用 `blender_run(kind="headless")` 跑全新 Blender 进程即可，不需要打开 Blender 界面。
+每个 plan 都带 `save`（`examples/nemo/out/*.blend`）与 `render`；`python tests/run_nemo_plans.py` 会逐个重跑并校验产物。
 
-```powershell
-# 可选：指定自己的 Blender 可执行文件
-$env:BLENDER_EXE = "D:\program\steam\steamapps\common\Blender\blender.exe"
-```
+## Nemo 能力速查（通过 `mgkit.nemo`）
 
-## 算子目录
+| 能力 | 用法 |
+|---|---|
+| 新建 comp | `comp_new`（`comp` 字段 / `nemo.new_comp`） |
+| 添加图层 | `add_layer(kind, color)` + `ak_x/ak_y/ak_sx/ak_sy/ak_r/ak_opacity`；TEXT 用 `data.body`、`data.size`（1.0=100px） |
+| 关键帧 | `frame_set(f)` → 改属性 → `keyframe_insert`；plan 里写 `keys` 自动完成 |
+| 缓动 | `bpy.ops.nemo_kit.ease(mode="BOTH|IN|OUT")`；plan 里 `ease` |
+| 效果 | `fx_add(kind)` + `o["fx1_rayon"]=...` + `update_tag()`；参数键用 `nemo catalog effects <word>` 查 |
+| 文字动画 | `animate_text(style, by, out)`；40+ 种 style |
+| 表达式 | `expr_text(path, text)`，如 `wiggle(2, 10)` |
+| 混合/翻转 | `set_mode(mode)` / `layer_flip(axe)` |
+| JSX | `nemo jsx <file.jsx>` / plan 的 `jsx`；返回 `error/journal/unsupported` |
+| 状态读取 | `nemo state [--project x.blend] [--comp NAME]` → comps/layers/effects/keys |
+| 目录 | `nemo catalog effects [word]`（0.8.9 共 151 个）/ `nemo catalog commands [word]`（530 个） |
+| 静帧 | `nemo render out.png --project x.blend --comp NAME --frame N [--percent 50]` |
+| 成片/序列/声音 | `nemo render out.mp4 --kind MP4|PRORES|WEBM|H265|PNG|SOUND [--size 50]` |
+| 3D 场景嵌入 | `bpy.ops.nemo_kit.decor(do="PLACE", scene="MGSet")`；plan 的 `scene3d.place` |
+
+API 与 plan 全字段：[docs/nemo.md](docs/nemo.md)。
+
+## 3D Set 算子（18 ops / 6 组，保留）
+
+这些算子只负责在独立 3D 场景里生成可复现的 3D 元素、灯光、相机与 GN 动画；
+既可以通过 `scene3d.ops` 嵌进 Nemo comp，也可以单独 `run`/`recipe` 出 3D 画面或 `.blend`。
 
 | 组 | op | 对应 AE 脚本 / 插件 | 做什么 |
 |---|---|---|---|
@@ -73,7 +231,7 @@ $env:BLENDER_EXE = "D:\program\steam\steamapps\common\Blender\blender.exe"
 | spatial | `carousel` | Carousel Creator | 环形图片卡片旋转展示（真实图片或渐变占位卡片） |
 | spatial | `image_wall` | ImagesWall / 图片墙 | rows×cols 图片/卡片墙 + 无缝正弦波浪 |
 | spatial | `multiplane` | pt_Multiplane | 多层图片在不同深度 + 推近/环绕/平移，真视差 |
-| spatial | `projection` | Projection 3D | 把图片/程序纹理从固定投影机位投到 3D 几何（UV 逐顶点烘焙），相机运动有真实透视 |
+| spatial | `projection` | Projection 3D | 把图片/程序纹理从固定投影机位投到 3D 几何（UV 逐顶点烘焙） |
 | networks | `plexus` | Plexus、Connect Layers PRO | 邻近连线网络：KDTree 连边、霓虹圆管、实例节点、沿边脉冲 |
 | networks | `connector` | Dojo Array Connector、circuitFX | 节点阵列 + 电路折线/直线连接 + 沿路径生长的脉冲 |
 | lines | `super_lines` | Super Lines、Trails | 4D 噪波驱动的流动霓虹线条，渐变 + 粗细变化 |
@@ -83,104 +241,119 @@ $env:BLENDER_EXE = "D:\program\steam\steamapps\common\Blender\blender.exe"
 | particles | `wind_sway` | Wind、AutoSway | 挂杆下成片卡片随风摆动（位置相位 + 噪波） |
 | particles | `liquid_flow` | Super Liquids | 光泽/自发光液体流带（4D 噪波起伏 + 变半径） |
 | camera | `camera_shake` | Twitch / Wiggle | 在相机 location/rotation F-Curve 上叠加 Noise 修改器；handheld / twitch / impact |
-| camera | `camera_move` | EasyCam 运镜助手 | 9 种预设运镜（推/拉/环绕/横移/升降/甩镜）+ 8 种缓动，逐关键帧 look-at |
+| camera | `camera_move` | EasyCam 运镜助手 | 9 种预设运镜 + 8 种缓动，逐关键帧 look-at |
 | camera | `dof` | Fast Bokeh / Camera Lens Blur | 对焦物体/距离、f-stop、光圈叶片 |
 
 每个 op 的完整参数表、CLI 示例与限制见 [docs/](docs/)：
-[primitives](docs/primitives.md) · [spatial](docs/spatial.md) · [networks](docs/networks.md) · [lines](docs/lines.md) · [particles](docs/particles.md) · [camera](docs/camera.md)。
+[primitives](docs/primitives.md) · [spatial](docs/spatial.md) · [networks](docs/networks.md) ·
+[lines](docs/lines.md) · [particles](docs/particles.md) · [camera](docs/camera.md)。
 
-## 效果预览
+![3D Set hero — particle nebula + plexus + orbit + shake + DOF](examples/renders/showcase_plexus_nebula.png)
 
-| | |
-|---|---|
-| ![primitives](examples/renders/primitives_showcase.png) `primitives_showcase` | ![carousel](examples/renders/spatial_carousel_images.png) `spatial_carousel` |
-| ![projection](examples/renders/spatial_projection_f0001.png) `spatial_projection`（帧 1） | ![projection f60](examples/renders/spatial_projection_f0060.png) 同场景帧 60：贴图钉在物体上，视差变化 |
-| ![plexus](examples/renders/networks_plexus_sphere.png) `networks_plexus` | ![connector](examples/renders/networks_connector_circuit.png) `networks_connector` |
-| ![lines](examples/renders/lines_super_lines.png) `lines_super_lines` | ![particles](examples/renders/particles_galaxy.png) `particles_galaxy` |
-| ![wind](examples/renders/particles_wind_sway.png) `particles_wind_sway` | ![dof](examples/renders/camera_dof_bokeh.png) `camera_dof_bokeh` |
+旧 `examples/recipes/`（15 个 recipe）与 `examples/cases/`（5 个 blender-modeling 建模 + mgkit 动效案例）**全部保留**，
+测试仍通过；它们展示的是 3D Set 层单独使用、以及与 `dsh_blender_runtime`（geo/sweep/material/audit）协作的方式。
 
-更多预览（含多帧动画对照）在 [examples/renders/](examples/renders/)，全部由 `examples/recipes/` 里的 recipe 直接产出。
+## CLI 参考
 
-## 案例展示（blender-modeling 建模 + mgkit 动效）
+```text
+mgkit {version}
 
-[examples/cases/](examples/cases/) 里有 5 个完整案例：用 **blender-modeling** 运行时（`geo` / `sweep` / `material` / `audit_mesh`）建模英雄场景，再叠加 mgkit 动效算子，每个案例产出 3 张 1280×720 成图 + 可编辑 `case.blend` + `case.json` 清单（建模对象、op 参数、audit 回执、md5），**全部 audit_mesh verdict = pass**。
+Nemo Kit 命令：
+  nemo check                         探测 Blender / Nemo Kit 版本与可用性
+  nemo state [--project x.blend] [--comp NAME] [--no-keys]   读取 comp/图层/效果/关键帧
+  nemo catalog [effects|commands] [word]                     效果/命令目录（含参数键与范围）
+  nemo apply <plan.json> [--save x.blend] [--render out.png] [--frame N] [--percent 50] [--state]
+  nemo render <out> [--project x.blend] [--comp NAME] [--frame N] [--percent N]
+              [--kind PNG|MP4|H265|PRORES|WEBM|SOUND] [--size 50] [--image PNG8] [--span COMP]
+  nemo jsx <file.jsx> [--project x.blend] [--save out.blend]
 
-![Showcase cases](examples/cases/contact_sheet.png)
+3D Set 算子（也可加 `kit` 前缀）：
+  catalog | describe <op> | run <op> [--params JSON] [--set k=v ...] | recipe <file.json>
 
-| 案例 | 建模对象 | mgkit 算子 | 成图 |
-|---|---|---|---|
-| [发布会舞台 / Launch Stage](examples/cases/launch_stage/) | 18 | particle_field · camera_move · camera_shake · dof | [0018](examples/cases/launch_stage/render_0018.png) · [0050](examples/cases/launch_stage/render_0050.png) · [0088](examples/cases/launch_stage/render_0088.png) |
-| [数据核心 / Data Core](examples/cases/data_core/) | 112 | plexus · camera_move · camera_shake · dof | [0012](examples/cases/data_core/render_0012.png) · [0054](examples/cases/data_core/render_0054.png) · [0096](examples/cases/data_core/render_0096.png) |
-| [旋转画廊 / Gallery Carousel](examples/cases/gallery_carousel/) | 43 | carousel · particle_field · camera_shake · dof | [0001](examples/cases/gallery_carousel/render_0001.png) · [0055](examples/cases/gallery_carousel/render_0055.png) · [0110](examples/cases/gallery_carousel/render_0110.png) |
-| [荣耀之夜 / Award Night](examples/cases/award_night/) | 18 | line_growth · light_trails · particle_field · camera_move · camera_shake · dof | [0025](examples/cases/award_night/render_0025.png) · [0055](examples/cases/award_night/render_0055.png) · [0085](examples/cases/award_night/render_0085.png) |
-| [液态光廊 / Liquid Lounge](examples/cases/liquid_lounge/) | 42 | liquid_flow · particle_field · camera_move · camera_shake · dof | [0016](examples/cases/liquid_lounge/render_0016.png) · [0055](examples/cases/liquid_lounge/render_0055.png) · [0096](examples/cases/liquid_lounge/render_0096.png) |
-
-案例由 `build_case.py` 一键重跑（`blender_run(kind="headless")`，需 DSH blender 插件的 `dsh_blender_runtime`）；场景构成、复现命令和踩坑记录见 [examples/cases/README.md](examples/cases/README.md)。
-## 给 agent 的用法
-
-完整开发/调用契约见 [AGENTS.md](AGENTS.md)，可复用技能见 [skills/blender-mg-kit/SKILL.md](skills/blender-mg-kit/SKILL.md)。要点：
-
-1. **先看 schema**：`catalog` 返回每个 op 的 `params`（类型、默认值、范围、枚举、描述）、`example`、`notes`。不要猜参数名。
-2. **一次只调一个 op 或写 recipe**：`run <op> --set key=value` 适合微调；`recipe` 把多个 op 串起来，顶层可写 `fps`、`frames`、`resolution`、`seed`、`render`、`save`。
-3. **读结果**：`MGKIT_RESULT` 里有 `ops[].summary`（对象数、节点数、集合名…）、`saved`、`renders`；失败时看 `MGKIT_ERROR.error`，加 `MGKIT_DEBUG=1` 拿 traceback。
-4. **组合约定**：造景 op 只在场景没有相机时才设置相机；`camera_move` 会重建相机曲线，所以顺序是 **先 `camera_move`，后 `camera_shake`**；`dof` 随时可加。
-5. **确定性**：全局 `--seed` + 每个 op 的 `seed` 参数；同样的输入得到同样的几何。
-6. **进 AE**：`--transparent` + `--render-frames 1,30,60` 出 RGBA PNG 序列；或在 Blender 里直接按帧区间渲染动画。
-
-Recipe 示例（[examples/recipes/showcase_plexus_nebula.json](examples/recipes/showcase_plexus_nebula.json)）：
-
-```json
-{
-  "fps": 30, "frames": [1, 150], "resolution": [1280, 720], "seed": 7,
-  "steps": [
-    {"op": "particle_field", "params": {"count": 900, "emitter": "sphere", "spread": 3.3, "size": 0.032, "colors": ["#27e0ff", "#ff58d8", "#ffb86b", "#8a7dff"], "emission": 2.2, "turbulence": 0.65, "seed": 5}},
-    {"op": "plexus", "params": {"count": 78, "shape": "sphere", "size": 1.85, "max_distance": 0.8, "max_links": 3, "node_size": 0.034, "line_width": 0.009, "color_a": "#27e0ff", "color_b": "#ff3bd4", "glow": 2.8, "pulse_speed": 0.4, "seed": 7}},
-    {"op": "camera_move", "params": {"move": "orbit_right", "origin": "default", "target": [0, 0, 0], "distance": 9.6, "height": 1.6, "azimuth": 28, "angle": 32, "duration": 3.2, "ease": "in_out", "lens": 52}},
-    {"op": "camera_shake", "params": {"mode": "handheld", "strength": 0.035, "rotation": 0.28, "seed": 3}},
-    {"op": "dof", "params": {"focus_distance": 9.6, "fstop": 2.2, "blades": 7}}
-  ],
-  "render": {"path": "examples/renders/showcase_plexus_nebula.png", "frames": [46]}
-}
+通用：--save PATH --render PATH --frame N --render-frames 1,30,60 --engine eevee|cycles|workbench
+      --samples N --resolution WxH --fps N --frames A-B --seed N --no-glare --view-transform
+      --transparent --report PATH --json --keep-scene
 ```
+
+- 结果协议：成功 `MGKIT_RESULT {json}`；失败 `MGKIT_ERROR {json}` + 退出码 1（`MGKIT_DEBUG=1` 带 traceback）。
+- DSH 入口额外输出 `HEADLESS {json}`（最后一行），并默认把结果写到 `DSH_OUTDIR/result.json`。
+
+## DSH 集成（详见 [docs/dsh.md](docs/dsh.md)）
+
+- **headless 入口**：`mgkit/adapters/dsh_job.py`。读 `DSH_ARGS`（避开 `outdir` 抢占 argv）、`DSH_OUTDIR`；
+  输出 `MGKIT_RESULT` + `HEADLESS`；文件不含 `from __future__ import annotations`（会被插件内联导致 SyntaxError）。
+- **GUI 入口**：`mgkit/adapters/dsh_live.py`。在 `blender_py` 持久内核里调用，**不 reset 场景**；
+  `status/plan/state/catalog/run/recipe/render_set`。
+- **渲染**：Nemo comp 的成片/序列走 `nemo render`（`bpy.ops.nemo_kit.export`）；纯 3D `.blend` 可直接用
+  `blender_run(kind="render")`。
+- **技能**：`skills/blender-mg-kit/SKILL.md`（`python tools/install_skill.py` 安装到 `~/.dsh/skills/`）。
+- **与插件自带能力协作**：3D 建模/材质/audit/交付门用 `blender_op` + `blender-modeling` 技能（`dsh_blender_runtime`）；
+  动效合成/导出用 Nemo + mgkit；两者共享同一个 Blender 场景与 `.blend`。
+- **Windows**：`args` 用正斜杠；子进程隐藏控制台（`CREATE_NO_WINDOW` / `Start-Process -WindowStyle Hidden` / `pythonw`）。
 
 ## 仓库结构
 
 ```
 mgkit/
-  core.py           算子注册表、参数校验、Runtime（材质/相机/灯光/集合）
-  cli.py            catalog / describe / run / recipe
-  render.py         EEVEE / Cycles 静帧渲染 + Blender 5.3 合成器 Bloom
-  ops/              primitives / spatial / networks / lines / particles / camera
-tools/run_mgkit.py  Windows 隐藏窗口包装器（可选）
-tests/run_recipes.py  catalog + 全部 recipe 回归测试（纯标准库）
-tests/check_cases.py  案例清单校验（audit=pass + md5 + 1280×720）
-docs/               每个模块的中文参数手册
-examples/recipes/   15 个 recipe（含 1 个跨模块 showcase）
-examples/renders/   65 张 1280×720 预览与多帧对照
-examples/assets/    6 张程序生成的样例图片
-examples/cases/     5 个 blender-modeling 建模 + mgkit 动效案例（build_case.py / case.blend / case.json / 3 张成图）
-skills/blender-mg-kit/SKILL.md  DSH 技能说明
+  nemo.py           Nemo Kit 桥 + 声明式 plan 执行器（新增，核心）
+  cli.py            nemo check/state/catalog/apply/render/jsx + 旧 catalog/describe/run/recipe
+  core.py           3D 算子注册表、参数校验、Runtime
+  render.py         3D Set 的 EEVEE/Cycles 静帧渲染 + 合成器 Bloom
+  ops/              18 个 3D 算子（primitives/spatial/networks/lines/particles/camera）
+  adapters/
+    protocol.py     MGKIT_RESULT / HEADLESS 输出协议
+    dsh_job.py      blender_run(kind="headless") 入口（DSH_ARGS / DSH_OUTDIR / HEADLESS）
+    dsh_live.py     blender_py 持久 GUI 内核助手（不 reset 场景）
+tools/
+  run_mgkit.py      Windows 隐藏窗口 CLI 包装器
+  install_nemo.py   下载并安装 Nemo Kit 到 Blender（扩展 CLI）
+  install_skill.py  安装 blender-mg-kit 技能到 ~/.dsh/skills/
+skills/blender-mg-kit/SKILL.md   DSH 技能（Nemo-first）
+docs/
+  nemo.md           Nemo plan 字段 / API / 效果 / 坑（新增）
+  dsh.md            DSH 通道、协议与协作（新增）
+  primitives.md … camera.md   3D 算子参数手册
+examples/nemo/     4 个 Nemo plan + annonce.jsx + out/*.blend
+examples/recipes/  15 个 3D recipe（保留）
+examples/renders/  3D 预览 + nemo_*.png 成图
+examples/cases/    5 个 blender-modeling + mgkit 案例（保留）
+tests/
+  run_nemo_plans.py Nemo plan + DSH 适配器回归（新增）
+  run_recipes.py    3D catalog + 15 recipe 回归
+  check_cases.py    5 个建模案例清单校验
 ```
 
 ## 测试
 
 ```powershell
-python tests\run_recipes.py                 # catalog + 全部 recipe
-python tests\run_recipes.py --only plexus   # 只跑文件名含 plexus 的 recipe
-python tests\run_recipes.py --engine cycles # 换渲染器
-python tests\check_cases.py                 # 5 个建模案例：audit=pass + 文件/md5/1280×720
+python tests\run_nemo_plans.py              # nemo check + 4 个 plan + DSH headless 适配器
+python tests\run_nemo_plans.py --only title # 只跑文件名含 title 的 plan
+python tests\run_recipes.py                 # 3D catalog + 15 个 recipe
+python tests\run_recipes.py --only plexus
+python tests\check_cases.py                 # 5 个建模案例（audit=pass + md5 + 1280×720）
 ```
 
-当前状态：**18 个 op、15 个 recipe 全部通过**（约 30 秒，EEVEE，1280×720）；**5 个建模案例全部通过** `check_cases`（audit_mesh verdict = pass）。
+当前状态：`run_nemo_plans.py` **PASS**（约 20s）；`run_recipes.py` **15/15 PASS**（约 27s）；`check_cases.py` 通过。
 
 ## 边界与已知限制
 
-- **不迁的**：文字动画（Monkey 系列、Typemonkey、Curva…）、二维形状变形/切片、2D 角色绑定（Duik、Limber…）、Halftone / LongShadow / Shade_It 等屏幕空间 2D 效果、Sapphire / Magic Bullet 这类 2D 合成与调色——留在 AE（或 Resolve）效率更高，硬迁到 Blender 只会更慢更难改。
-- **不是 AE 导出器**：没有 `.aep` 导入导出；与 AE 的协作方式是 PNG/EXR 序列（`--transparent`）或把 `.blend` 交给 Blender 继续做。
-- **无视频编码**：本工具只出单帧/序列；编码用 Blender 自带动画渲染或 ffmpeg。
-- **EEVEE 并发**：多个 Blender 进程同时用 GPU 跑 EEVEE 偶尔会 `EXCEPTION_ACCESS_VIOLATION`（实测在 6 个并发子智能体时出现过），串行重跑即可；需要稳定批量渲染时建议串行或改用 `--engine cycles`。
-- **版本**：只在 Blender 5.3.1 实测（5.3 的 `scene.compositing_node_group`、GN 接口等与 4.x 有差异）。
+- **Nemo Kit 版本**：以 **0.8.9** 为准。0.9.0 新增的 `fx_dosage`、`feu`、`modele3d`、`neon/verre/pellicule…`、
+  `montage/film` 等在本仓库未验证；用前先升级并用 `nemo catalog` 确认。
+- **3D 遮挡**：`decor` 嵌入的 3D 物体在 Blender 静帧渲染里可能遮住 2D 图层（`ak_profondeur` 对遮挡的影响不稳定）；
+  标题类画面让文字避开 3D 密集区，或把 3D Set 单独渲成 plate 再作为 footage 合成。
+- **Nemo 2D 引擎**：0.8.9 的成片导出默认走 2D 引擎（快）；实测对带 3D 粒子场景的 50% 尺寸 PNG 序列导出出现花屏，
+  此类场景先用 Blender 静帧/`moteur:"BLENDER"` 验证。
+- **google_font** 需要 Blender 在线访问权限；离线时失败并保留原字体。
+- **JSX** 无头下不能弹窗/提问/写文件；成功与否看 `error` 而不是 `{"FINISHED"}`。
+- **并发**：多个 Blender 进程同时跑 EEVEE 偶发 GPU 崩溃，串行重跑即可。
+- **CLI 启动开销**：每次 `tools/run_mgkit.py` 都会新起 Blender（约 2–4s）；DSH 里请用 `dsh_job.py`/`dsh_live.py`。
+- **只验证了 Blender 5.3.1**（Windows）；Nemo Kit 0.8.9 官方支持 Blender ≥5.2 的 Windows x64 / macOS arm64 / Linux x64。
+- **不是 AE 导出器**：没有 `.aep` 读写；与 AE 协作走 PNG/EXR 序列或 JSX 脚本。
 
-## License
+## License 与致谢
 
-MIT © 2026 mifeixiong
+- 本仓库代码：**MIT** © 2026 mifeixiong。
+- [Nemo for Blender / Nemo Kit](https://github.com/mysteropodes/nemo-for-blender)：独立项目，**GPL-3.0-or-later**；
+  本仓库不复制其源码，只通过 `bpy.ops.nemo_kit.*`、`ak_*` 属性与公开扩展模块调用。
+- [dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin)：DSH × Blender 插件；本仓库通过其作业/会话通道调用。
+- 感谢 Nemo Kit 作者 mysteropodes 与 dsh-blender-plugin 作者 sixtysevenlf。
