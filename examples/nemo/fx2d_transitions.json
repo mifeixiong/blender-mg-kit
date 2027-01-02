@@ -1,0 +1,591 @@
+{
+ "comp": {
+  "name": "Fx2d_transitions",
+  "preset": "16_9",
+  "rate": "25",
+  "seconds": 2,
+  "color": "#06080f"
+ },
+ "layers": [
+  {
+   "kind": "RECT",
+   "name": "BG_Canvas",
+   "color": "#06080f",
+   "x": 960,
+   "y": 540,
+   "sx": 480.0,
+   "sy": 270.0
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Kicker",
+   "text": "STUDY 07 / 10  ·  TRANSITIONS",
+   "color": "#34d399",
+   "x": 80,
+   "y": 46,
+   "size": 21,
+   "align": "LEFT",
+   "tracking": 1.12
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Title",
+   "text": "TRANSITION MIDPOINTS",
+   "color": "#f8fafc",
+   "x": 80,
+   "y": 108,
+   "size": 60,
+   "align": "LEFT",
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Sub",
+   "text": "wipe · iris · blocks · stores · brule · radial   —   fin frozen at 44–55 to show each transition mid-way",
+   "color": "#8b9cc0",
+   "x": 80,
+   "y": 166,
+   "size": 23,
+   "align": "LEFT"
+  },
+  {
+   "kind": "RECT",
+   "name": "HD_Rule",
+   "color": "#34d399",
+   "x": 140,
+   "y": 200,
+   "sx": 30.0,
+   "sy": 0.75
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Left",
+   "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  2D EFFECT PRESETS  /  AE PLUGIN STUDIES",
+   "color": "#4a5a7a",
+   "x": 80,
+   "y": 1044,
+   "size": 17,
+   "align": "LEFT"
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Right",
+   "text": "fx2d_transitions  ·  07 / 10",
+   "color": "#4a5a7a",
+   "x": 1840,
+   "y": 1044,
+   "size": 17,
+   "align": "RIGHT"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_wipe",
+   "color": "#182338",
+   "x": 360,
+   "y": 322,
+   "sx": 145.0,
+   "sy": 72.5
+  },
+  {
+   "kind": "RECT",
+   "name": "IN_wipe",
+   "color": "#223344",
+   "x": 360,
+   "y": 322,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#1e3a8a",
+      "c2": "#312e81",
+      "fx": 180,
+      "fy": 120,
+      "c3": "#0f172a"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "OUT_wipe",
+   "color": "#223344",
+   "x": 360,
+   "y": 322,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 200,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "wipe",
+     "params": {
+      "fin": 48,
+      "angle": 90,
+      "doux": 0
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_wipe",
+   "text": "01 · Straight Wipe — wipe",
+   "color": "#f8fafc",
+   "x": 360,
+   "y": 474,
+   "size": 25,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_wipe",
+   "text": "fin 48 · angle 90°",
+   "color": "#8b9cc0",
+   "x": 360,
+   "y": 505,
+   "size": 17,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_iris",
+   "color": "#182338",
+   "x": 960,
+   "y": 322,
+   "sx": 145.0,
+   "sy": 72.5
+  },
+  {
+   "kind": "RECT",
+   "name": "IN_iris",
+   "color": "#223344",
+   "x": 960,
+   "y": 322,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#1e3a8a",
+      "c2": "#312e81",
+      "fx": 180,
+      "fy": 120,
+      "c3": "#0f172a"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "OUT_iris",
+   "color": "#223344",
+   "x": 960,
+   "y": 322,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 200,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "iris",
+     "params": {
+      "x": 0,
+      "y": 0,
+      "rayon": 110,
+      "doux": 8
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_iris",
+   "text": "02 · Iris Shutter — iris",
+   "color": "#f8fafc",
+   "x": 960,
+   "y": 474,
+   "size": 25,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_iris",
+   "text": "rayon 110 · doux 8",
+   "color": "#8b9cc0",
+   "x": 960,
+   "y": 505,
+   "size": 17,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_blocks",
+   "color": "#182338",
+   "x": 1560,
+   "y": 322,
+   "sx": 145.0,
+   "sy": 72.5
+  },
+  {
+   "kind": "RECT",
+   "name": "IN_blocks",
+   "color": "#223344",
+   "x": 1560,
+   "y": 322,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#1e3a8a",
+      "c2": "#312e81",
+      "fx": 180,
+      "fy": 120,
+      "c3": "#0f172a"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "OUT_blocks",
+   "color": "#223344",
+   "x": 1560,
+   "y": 322,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 200,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "blocks",
+     "params": {
+      "fin": 52,
+      "largeur": 38,
+      "hauteur": 38,
+      "doux": 0
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_blocks",
+   "text": "03 · Tile Dissolve — blocks",
+   "color": "#f8fafc",
+   "x": 1560,
+   "y": 474,
+   "size": 25,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_blocks",
+   "text": "fin 52 · 38 × 38",
+   "color": "#8b9cc0",
+   "x": 1560,
+   "y": 505,
+   "size": 17,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_stores",
+   "color": "#182338",
+   "x": 360,
+   "y": 668,
+   "sx": 145.0,
+   "sy": 72.5
+  },
+  {
+   "kind": "RECT",
+   "name": "IN_stores",
+   "color": "#223344",
+   "x": 360,
+   "y": 668,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#1e3a8a",
+      "c2": "#312e81",
+      "fx": 180,
+      "fy": 120,
+      "c3": "#0f172a"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "OUT_stores",
+   "color": "#223344",
+   "x": 360,
+   "y": 668,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 200,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "stores",
+     "params": {
+      "fin": 55,
+      "angle": 24,
+      "largeur": 64,
+      "doux": 0
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_stores",
+   "text": "04 · Slats — stores",
+   "color": "#f8fafc",
+   "x": 360,
+   "y": 820,
+   "size": 25,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_stores",
+   "text": "fin 55 · angle 24° · largeur 64",
+   "color": "#8b9cc0",
+   "x": 360,
+   "y": 851,
+   "size": 17,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_brule",
+   "color": "#182338",
+   "x": 960,
+   "y": 668,
+   "sx": 145.0,
+   "sy": 72.5
+  },
+  {
+   "kind": "RECT",
+   "name": "IN_brule",
+   "color": "#223344",
+   "x": 960,
+   "y": 668,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#1e3a8a",
+      "c2": "#312e81",
+      "fx": 180,
+      "fy": 120,
+      "c3": "#0f172a"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "OUT_brule",
+   "color": "#223344",
+   "x": 960,
+   "y": 668,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 200,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "brule",
+     "params": {
+      "fin": 50,
+      "taille": 100,
+      "bord": 26,
+      "feu": "#ff7a1a",
+      "force": 180
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_brule",
+   "text": "05 · Burning Paper — brule",
+   "color": "#f8fafc",
+   "x": 960,
+   "y": 820,
+   "size": 25,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_brule",
+   "text": "fin 50 · taille 100 · bord 26",
+   "color": "#8b9cc0",
+   "x": 960,
+   "y": 851,
+   "size": 17,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_radial",
+   "color": "#182338",
+   "x": 1560,
+   "y": 668,
+   "sx": 145.0,
+   "sy": 72.5
+  },
+  {
+   "kind": "RECT",
+   "name": "IN_radial",
+   "color": "#223344",
+   "x": 1560,
+   "y": 668,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#1e3a8a",
+      "c2": "#312e81",
+      "fx": 180,
+      "fy": 120,
+      "c3": "#0f172a"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "OUT_radial",
+   "color": "#223344",
+   "x": 1560,
+   "y": 668,
+   "sx": 140.0,
+   "sy": 67.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 200,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "radial",
+     "params": {
+      "fin": 44,
+      "angle": 0,
+      "doux": 0
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_radial",
+   "text": "06 · Clock Wipe — radial",
+   "color": "#f8fafc",
+   "x": 1560,
+   "y": 820,
+   "size": 25,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_radial",
+   "text": "fin 44 · angle 0°",
+   "color": "#8b9cc0",
+   "x": 1560,
+   "y": 851,
+   "size": 17,
+   "align": "CENTER"
+  }
+ ],
+ "render": {
+  "path": "examples/renders/nemo_fx2d_transitions.png",
+  "frames": [
+   0
+  ]
+ },
+ "save": "examples/nemo/out/fx2d_transitions.blend"
+}

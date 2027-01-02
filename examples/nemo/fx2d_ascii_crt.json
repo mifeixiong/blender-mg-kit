@@ -1,0 +1,324 @@
+{
+ "comp": {
+  "name": "Fx2d_ascii_crt",
+  "preset": "16_9",
+  "rate": "25",
+  "seconds": 2,
+  "color": "#06080f"
+ },
+ "layers": [
+  {
+   "kind": "RECT",
+   "name": "BG_Canvas",
+   "color": "#050807",
+   "x": 960,
+   "y": 540,
+   "sx": 480.0,
+   "sy": 270.0
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_mosaic",
+   "color": "#182338",
+   "x": 1560,
+   "y": 470,
+   "sx": 145.0,
+   "sy": 105.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_mosaic",
+   "color": "#223344",
+   "x": 1560,
+   "y": 470,
+   "sx": 140.0,
+   "sy": 100.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 220,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "PNLT_mosaic",
+   "text": "PIXEL",
+   "color": "#ffffff",
+   "x": 1560,
+   "y": 470,
+   "size": 128,
+   "align": "CENTER",
+   "tracking": 1.06
+  },
+  {
+   "kind": "ADJUST",
+   "name": "ADJ_Mosaic",
+   "fx": [
+    {
+     "kind": "mosaic",
+     "params": {
+      "h": 56,
+      "v": 32
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_ascii",
+   "color": "#182338",
+   "x": 360,
+   "y": 470,
+   "sx": 145.0,
+   "sy": 105.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_ascii",
+   "color": "#223344",
+   "x": 360,
+   "y": 470,
+   "sx": 140.0,
+   "sy": 100.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 220,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "ascii",
+     "params": {
+      "jeu": 0,
+      "encres": 0,
+      "taille": 22,
+      "couleur": "#7cff6b",
+      "fond": "#05130b",
+      "inverse": 0,
+      "melange": 0
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_crt",
+   "color": "#182338",
+   "x": 960,
+   "y": 470,
+   "sx": 145.0,
+   "sy": 105.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_crt",
+   "color": "#223344",
+   "x": 960,
+   "y": 470,
+   "sx": 140.0,
+   "sy": 100.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 220,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "crt",
+     "params": {
+      "ligne": 6,
+      "force": 80,
+      "masque": 55,
+      "bande": 45,
+      "scintille": 15,
+      "gain": 190
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "PNLT_crt",
+   "text": "CRT",
+   "color": "#67e8f9",
+   "x": 960,
+   "y": 470,
+   "size": 130,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "crt",
+     "params": {
+      "ligne": 6,
+      "force": 80,
+      "masque": 55,
+      "bande": 45,
+      "scintille": 15,
+      "gain": 190
+     }
+    },
+    {
+     "kind": "glow",
+     "params": {
+      "rayon": 36,
+      "force": 55,
+      "seuil": 60,
+      "couleur": "#22d3ee"
+     }
+    }
+   ],
+   "tracking": 1.1
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_ascii",
+   "text": "01 · Picture in Characters — ascii",
+   "color": "#f8fafc",
+   "x": 360,
+   "y": 722,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_ascii",
+   "text": "taille 22 · jeu 0 · encres 0 · fond #05130b",
+   "color": "#8b9cc0",
+   "x": 360,
+   "y": 753,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_crt",
+   "text": "02 · Old TV Screen — crt",
+   "color": "#f8fafc",
+   "x": 960,
+   "y": 722,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_crt",
+   "text": "ligne 6 · masque 55 · gain 190",
+   "color": "#8b9cc0",
+   "x": 960,
+   "y": 753,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_mosaic",
+   "text": "03 · Pixelate — mosaic (adjust)",
+   "color": "#f8fafc",
+   "x": 1560,
+   "y": 722,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_mosaic",
+   "text": "h 56 · v 32 · TEXT + gradient blockified",
+   "color": "#8b9cc0",
+   "x": 1560,
+   "y": 753,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Kicker",
+   "text": "STUDY 08 / 10  ·  ASCII / CRT / MOSAIC",
+   "color": "#4ade80",
+   "x": 80,
+   "y": 46,
+   "size": 21,
+   "align": "LEFT",
+   "tracking": 1.12
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Title",
+   "text": "TERMINAL SCREEN",
+   "color": "#f8fafc",
+   "x": 80,
+   "y": 108,
+   "size": 60,
+   "align": "LEFT",
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Sub",
+   "text": "ascii (Picture in Characters) · crt (Old TV Screen) · mosaic (Pixelate)   —   retro display study",
+   "color": "#8b9cc0",
+   "x": 80,
+   "y": 166,
+   "size": 23,
+   "align": "LEFT"
+  },
+  {
+   "kind": "RECT",
+   "name": "HD_Rule",
+   "color": "#4ade80",
+   "x": 140,
+   "y": 200,
+   "sx": 30.0,
+   "sy": 0.75
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Left",
+   "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  2D EFFECT PRESETS  /  AE PLUGIN STUDIES",
+   "color": "#4a5a7a",
+   "x": 80,
+   "y": 1044,
+   "size": 17,
+   "align": "LEFT"
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Right",
+   "text": "fx2d_ascii_crt  ·  08 / 10",
+   "color": "#4a5a7a",
+   "x": 1840,
+   "y": 1044,
+   "size": 17,
+   "align": "RIGHT"
+  }
+ ],
+ "render": {
+  "path": "examples/renders/nemo_fx2d_ascii_crt.png",
+  "frames": [
+   0
+  ]
+ },
+ "save": "examples/nemo/out/fx2d_ascii_crt.blend"
+}

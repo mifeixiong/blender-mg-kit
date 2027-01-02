@@ -1,5 +1,5 @@
 """Op modules. Importing this package registers every op in the CLI catalog."""
-from . import primitives, spatial, networks, lines, particles, camera  # noqa: F401
+from . import primitives, spatial, networks, lines, particles, camera, plugin3d  # noqa: F401
 
 
 def load_ops():

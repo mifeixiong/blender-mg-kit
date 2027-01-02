@@ -118,6 +118,7 @@ def main():
         return 2
     print("Blender:", BLENDER)
     plans = sorted(glob.glob(os.path.join(REPO, "examples", "nemo", "*.json")))
+    plans = [p for p in plans if os.path.basename(p) != "presets.json"]
     if only:
         plans = [p for p in plans if only.lower() in os.path.basename(p).lower()]
     ok = True

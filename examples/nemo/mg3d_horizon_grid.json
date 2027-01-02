@@ -1,0 +1,126 @@
+{
+  "comp": {
+    "name": "MG3D_Horizon",
+    "preset": "16_9",
+    "rate": "25",
+    "seconds": 3,
+    "color": "#04020c"
+  },
+  "scene3d": {
+    "name": "MG3D_Horizon_Set",
+    "options": {
+      "seed": 7,
+      "fps": 25,
+      "frames": [
+        0,
+        74
+      ],
+      "resolution": [
+        1920,
+        1080
+      ]
+    },
+    "ops": [
+      {
+        "op": "horizon_grid",
+        "params": {
+          "grid_size": 70,
+          "grid_divisions": 44,
+          "horizon_color": "#ff4d8d",
+          "sun_color": "#ffc247",
+          "sun_size": 3.2,
+          "sky_color": "#070620",
+          "camera_height": 2,
+          "speed": 1.2,
+          "seed": 1
+        }
+      }
+    ],
+    "place": true,
+    "colors": "COMP"
+  },
+  "layers": [
+    {
+      "kind": "TEXT",
+      "name": "Subtitle",
+      "text": "TRAPCODE HORIZON × SKY  ·  RETRO SUNSET",
+      "color": "#ffd9a8",
+      "x": 960,
+      "y": 214,
+      "size": 27,
+      "tracking": 1.18,
+      "keys": [
+        {
+          "frame": 10,
+          "opacity": 0
+        },
+        {
+          "frame": 28,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH",
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 14,
+            "force": 40,
+            "seuil": 25,
+            "couleur": "#ff4d8d"
+          }
+        },
+        {
+          "kind": "shadow",
+          "params": {
+            "distance": 4,
+            "opacite": 70,
+            "direction": 135,
+            "couleur": "#000000"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "TEXT",
+      "name": "Title",
+      "text": "HORIZON GRID",
+      "color": "#f8fafc",
+      "x": 960,
+      "y": 122,
+      "size": 104,
+      "tracking": 1.12,
+      "keys": [
+        {
+          "frame": 4,
+          "y": 142,
+          "opacity": 0
+        },
+        {
+          "frame": 24,
+          "y": 122,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH",
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 28,
+            "force": 55,
+            "seuil": 25,
+            "couleur": "#ff4d8d"
+          }
+        }
+      ]
+    }
+  ],
+  "render": {
+    "path": "examples/renders/nemo_mg3d_horizon_grid.png",
+    "frames": [
+      42
+    ]
+  },
+  "save": "examples/nemo/out/mg3d_horizon_grid.blend"
+}

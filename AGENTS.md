@@ -2,8 +2,9 @@
 
 This repo is an **agent-first, Nemo-first** motion-graphics toolkit for Blender.
 Nemo Kit is the composition engine (comps, layers, effects, text animation,
-expressions, JSX, export); mgkit adds a declarative plan runner, 18 deterministic
-3D "Set" generators, and adapters for the DSH Blender plugin channels.
+expressions, JSX, export); mgkit adds a declarative plan runner, 24 deterministic
+3D "Set" generators (18 legacy + 6 Trapcode-style plugin3d ops), and adapters for
+the DSH Blender plugin channels.
 
 ## Environment
 
@@ -22,7 +23,7 @@ mgkit/nemo.py      Nemo bridge + declarative plan runner (primary)
 mgkit/cli.py       nemo check/state/catalog/apply/render/jsx + legacy catalog/describe/run/recipe
 mgkit/core.py      3D op registry, param validation, Runtime
 mgkit/render.py    3D Set still rendering + compositor bloom
-mgkit/ops/*.py     18 deterministic 3D Set generators (do not change their contracts)
+mgkit/ops/*.py     24 deterministic 3D Set generators: 18 legacy + 6 in plugin3d.py (Trapcode 3D replicas)
 mgkit/adapters/    protocol.py, dsh_job.py (blender_run headless), dsh_live.py (blender_py GUI)
 ```
 
@@ -98,7 +99,7 @@ mgkit/render.py      3D Set still rendering (lead)
 mgkit/adapters/      DSH adapters (lead)
 mgkit/ops/           primitives / spatial / networks / lines / particles / camera (3D workstreams)
 docs/nemo.md, docs/dsh.md, README.md, AGENTS.md, skills/ (lead)
-examples/nemo/       Nemo plans + jsx + out/*.blend (lead)
+examples/nemo/       Nemo plans (20: base 4 + fx2d_* 10 + mg3d_* 6) + jsx + presets.json + out/*.blend
 examples/recipes/    legacy 3D recipes (3D workstreams)
 examples/renders/    verification PNGs (prefix nemo_* for Nemo examples)
 examples/cases/      blender-modeling + mgkit cases (shared helper _case_lib.py)
@@ -144,6 +145,7 @@ def op_plexus(rt, count=80):
 ## Docs & examples
 
 - `docs/nemo.md`: plan fields, Python API, effect/command catalog, rendering, pitfalls.
+- `docs/plugin-effects.md`: AE plugin → Nemo/mgkit replication matrix (2D presets + 3D ops).
 - `docs/dsh.md`: channel matrix, DSH protocol (DSH_ARGS/DSH_OUTDIR/HEADLESS), GUI live usage, Windows hidden console.
 - `README.md`: overview, installation, quick start, plan reference, CLI, examples, limits.
 - `skills/blender-mg-kit/SKILL.md`: DSH agent instructions (install via `python tools/install_skill.py`).

@@ -1,0 +1,121 @@
+{
+  "comp": {
+    "name": "MG3D_Form",
+    "preset": "16_9",
+    "rate": "25",
+    "seconds": 3,
+    "color": "#04050c"
+  },
+  "scene3d": {
+    "name": "MG3D_Form_Set",
+    "options": {
+      "seed": 7,
+      "fps": 25,
+      "frames": [
+        0,
+        74
+      ],
+      "resolution": [
+        1920,
+        1080
+      ]
+    },
+    "ops": [
+      {
+        "op": "form_field",
+        "params": {
+          "shape": "torus",
+          "count": 4200,
+          "size": 0.02,
+          "radius": 2.2,
+          "turbulence": 0.3,
+          "frequency": 0.6,
+          "speed": 1,
+          "morph": 0.4,
+          "tilt": 58,
+          "color_a": "#22d3ee",
+          "color_b": "#ff4fd8",
+          "emission": 1.15,
+          "seed": 3
+        }
+      }
+    ],
+    "place": true,
+    "colors": "COMP"
+  },
+  "layers": [
+    {
+      "kind": "TEXT",
+      "name": "Subtitle",
+      "text": "TRAPCODE FORM  ·  3D PARTICLE SCULPTURE",
+      "color": "#7dd3fc",
+      "x": 960,
+      "y": 62,
+      "size": 27,
+      "tracking": 1.18,
+      "keys": [
+        {
+          "frame": 10,
+          "opacity": 0
+        },
+        {
+          "frame": 28,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH",
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 16,
+            "force": 45,
+            "seuil": 25,
+            "couleur": "#38bdf8"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "TEXT",
+      "name": "Title",
+      "text": "FORM FIELD",
+      "color": "#f8fafc",
+      "x": 960,
+      "y": 986,
+      "size": 92,
+      "tracking": 1.12,
+      "keys": [
+        {
+          "frame": 4,
+          "y": 1006,
+          "opacity": 0
+        },
+        {
+          "frame": 24,
+          "y": 986,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH",
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 28,
+            "force": 55,
+            "seuil": 25,
+            "couleur": "#38bdf8"
+          }
+        }
+      ]
+    }
+  ],
+  "render": {
+    "path": "examples/renders/nemo_mg3d_form_field.png",
+    "frames": [
+      44
+    ]
+  },
+  "save": "examples/nemo/out/mg3d_form_field.blend"
+}

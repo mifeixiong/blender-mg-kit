@@ -1,0 +1,121 @@
+{
+  "comp": {
+    "name": "MG3D_Lux",
+    "preset": "16_9",
+    "rate": "25",
+    "seconds": 3,
+    "color": "#02030a"
+  },
+  "scene3d": {
+    "name": "MG3D_Lux_Set",
+    "options": {
+      "seed": 7,
+      "fps": 25,
+      "frames": [
+        0,
+        74
+      ],
+      "resolution": [
+        1920,
+        1080
+      ]
+    },
+    "ops": [
+      {
+        "op": "lux_beams",
+        "params": {
+          "beams": 9,
+          "spread": 46,
+          "length": 8.5,
+          "radius": 0.5,
+          "color": "#ffc46b",
+          "color_b": "#3f9bff",
+          "color_mix": 0.65,
+          "intensity": 1,
+          "blend": "additive",
+          "origin": "center",
+          "speed": 0.6,
+          "spin": 0.3,
+          "seed": 4
+        }
+      }
+    ],
+    "place": true,
+    "colors": "COMP"
+  },
+  "layers": [
+    {
+      "kind": "TEXT",
+      "name": "Subtitle",
+      "text": "TRAPCODE LUX  ·  VOLUMETRIC LIGHT RIG",
+      "color": "#fde68a",
+      "x": 960,
+      "y": 62,
+      "size": 27,
+      "tracking": 1.18,
+      "keys": [
+        {
+          "frame": 10,
+          "opacity": 0
+        },
+        {
+          "frame": 28,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH",
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 16,
+            "force": 45,
+            "seuil": 25,
+            "couleur": "#fbbf24"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "TEXT",
+      "name": "Title",
+      "text": "LUX BEAMS",
+      "color": "#f8fafc",
+      "x": 960,
+      "y": 986,
+      "size": 92,
+      "tracking": 1.12,
+      "keys": [
+        {
+          "frame": 4,
+          "y": 1006,
+          "opacity": 0
+        },
+        {
+          "frame": 24,
+          "y": 986,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH",
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 28,
+            "force": 55,
+            "seuil": 25,
+            "couleur": "#fbbf24"
+          }
+        }
+      ]
+    }
+  ],
+  "render": {
+    "path": "examples/renders/nemo_mg3d_lux_beams.png",
+    "frames": [
+      40
+    ]
+  },
+  "save": "examples/nemo/out/mg3d_lux_beams.blend"
+}

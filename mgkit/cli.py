@@ -169,6 +169,11 @@ def build_parser():
     p_cat.add_argument("--report", default=None)
     p_cat.add_argument("--json", action="store_true", default=False)
 
+    p_presets = nsub.add_parser("presets", help="List example plans / plugin-effect presets")
+    p_presets.add_argument("word", nargs="?", default="")
+    p_presets.add_argument("--report", default=None)
+    p_presets.add_argument("--json", action="store_true", default=False)
+
     p_apply = nsub.add_parser("apply", help="Build a Nemo comp from a declarative plan")
     p_apply.add_argument("plan")
     p_apply.add_argument("--save", default=None)
@@ -386,6 +391,15 @@ def cmd_nemo_catalog(ns):
     return 0
 
 
+def cmd_nemo_presets(ns):
+    data = nemo.presets(ns.word)
+    print(json.dumps(data, ensure_ascii=False, indent=2, default=str))
+    if getattr(ns, "report", None):
+        with open(os.path.abspath(ns.report), "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False, indent=2, default=str)
+    return 0
+
+
 def cmd_nemo_apply(ns):
     overrides = {"save": ns.save, "render": ns.render, "frame": ns.frame,
                  "percent": ns.percent, "state": ns.state,
@@ -464,6 +478,7 @@ def main(argv=None):
                 "check": cmd_nemo_check,
                 "state": cmd_nemo_state,
                 "catalog": cmd_nemo_catalog,
+                "presets": cmd_nemo_presets,
                 "apply": cmd_nemo_apply,
                 "jsx": cmd_nemo_jsx,
                 "render": cmd_nemo_render,

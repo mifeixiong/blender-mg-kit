@@ -1,0 +1,435 @@
+{
+ "comp": {
+  "name": "Fx2d_color_looks",
+  "preset": "16_9",
+  "rate": "25",
+  "seconds": 2,
+  "color": "#06080f"
+ },
+ "layers": [
+  {
+   "kind": "RECT",
+   "name": "BG_Canvas",
+   "color": "#06080f",
+   "x": 960,
+   "y": 540,
+   "sx": 480.0,
+   "sy": 270.0
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Kicker",
+   "text": "STUDY 06 / 10  ·  COLOR LOOKS",
+   "color": "#f59e0b",
+   "x": 80,
+   "y": 46,
+   "size": 21,
+   "align": "LEFT",
+   "tracking": 1.12
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Title",
+   "text": "MAGIC BULLET COLOR LOOKS",
+   "color": "#f8fafc",
+   "x": 80,
+   "y": 108,
+   "size": 60,
+   "align": "LEFT",
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Sub",
+   "text": "balance · vib · photo · tri · bw · levels · expo · grain   —   four grades on the same 6-stop gradient base",
+   "color": "#8b9cc0",
+   "x": 80,
+   "y": 166,
+   "size": 23,
+   "align": "LEFT"
+  },
+  {
+   "kind": "RECT",
+   "name": "HD_Rule",
+   "color": "#f59e0b",
+   "x": 140,
+   "y": 200,
+   "sx": 30.0,
+   "sy": 0.75
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Left",
+   "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  2D EFFECT PRESETS  /  AE PLUGIN STUDIES",
+   "color": "#4a5a7a",
+   "x": 80,
+   "y": 1044,
+   "size": 17,
+   "align": "LEFT"
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Right",
+   "text": "fx2d_color_looks  ·  06 / 10",
+   "color": "#4a5a7a",
+   "x": 1840,
+   "y": 1044,
+   "size": 17,
+   "align": "RIGHT"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_teal",
+   "color": "#182338",
+   "x": 270,
+   "y": 480,
+   "sx": 110.0,
+   "sy": 112.5
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_teal",
+   "color": "#223344",
+   "x": 270,
+   "y": 480,
+   "sx": 105.0,
+   "sy": 107.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 6,
+      "c1": "#0b1a2e",
+      "c2": "#0e7490",
+      "c3": "#f59e0b",
+      "c4": "#fde68a",
+      "c5": "#e11d48",
+      "c6": "#3b0764",
+      "fx": 200,
+      "fy": 190
+     }
+    },
+    {
+     "kind": "balance",
+     "params": {
+      "sr": -8,
+      "sb": 18,
+      "mr": 14,
+      "mb": -12,
+      "cr": 22,
+      "cb": -18
+     }
+    },
+    {
+     "kind": "vib",
+     "params": {
+      "vib": 35,
+      "sat": 8
+     }
+    },
+    {
+     "kind": "photo",
+     "params": {
+      "couleur": "#0ea5e9",
+      "densite": 20,
+      "garde": 100
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_teal",
+   "text": "01 · Teal / Orange",
+   "color": "#f8fafc",
+   "x": 270,
+   "y": 736,
+   "size": 26,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_teal",
+   "text": "balance · vib · photo",
+   "color": "#8b9cc0",
+   "x": 270,
+   "y": 767,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_bleach",
+   "color": "#182338",
+   "x": 730,
+   "y": 480,
+   "sx": 110.0,
+   "sy": 112.5
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_bleach",
+   "color": "#223344",
+   "x": 730,
+   "y": 480,
+   "sx": 105.0,
+   "sy": 107.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 6,
+      "c1": "#0b1a2e",
+      "c2": "#0e7490",
+      "c3": "#f59e0b",
+      "c4": "#fde68a",
+      "c5": "#e11d48",
+      "c6": "#3b0764",
+      "fx": 200,
+      "fy": 190
+     }
+    },
+    {
+     "kind": "bw",
+     "params": {
+      "r": 40,
+      "j": 60,
+      "v": 40,
+      "c": 60,
+      "b": 20,
+      "m": 80,
+      "teinter": 0
+     }
+    },
+    {
+     "kind": "levels",
+     "params": {
+      "ib": 8,
+      "iw": 205,
+      "ob": 14,
+      "ow": 247,
+      "gamma": 1.06
+     }
+    },
+    {
+     "kind": "balance",
+     "params": {
+      "cr": 10,
+      "cb": -8
+     }
+    },
+    {
+     "kind": "grain",
+     "params": {
+      "quantite": 8
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_bleach",
+   "text": "02 · Bleach Bypass",
+   "color": "#f8fafc",
+   "x": 730,
+   "y": 736,
+   "size": 26,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_bleach",
+   "text": "bw · levels · balance · grain",
+   "color": "#8b9cc0",
+   "x": 730,
+   "y": 767,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_warm",
+   "color": "#182338",
+   "x": 1190,
+   "y": 480,
+   "sx": 110.0,
+   "sy": 112.5
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_warm",
+   "color": "#223344",
+   "x": 1190,
+   "y": 480,
+   "sx": 105.0,
+   "sy": 107.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 6,
+      "c1": "#0b1a2e",
+      "c2": "#0e7490",
+      "c3": "#f59e0b",
+      "c4": "#fde68a",
+      "c5": "#e11d48",
+      "c6": "#3b0764",
+      "fx": 200,
+      "fy": 190
+     }
+    },
+    {
+     "kind": "photo",
+     "params": {
+      "couleur": "#ff8a3d",
+      "densite": 24,
+      "garde": 100
+     }
+    },
+    {
+     "kind": "expo",
+     "params": {
+      "expo": 0.2,
+      "gamma": 1.06
+     }
+    },
+    {
+     "kind": "tri",
+     "params": {
+      "clair": "#fff1d6",
+      "moyen": "#c2703d",
+      "fonce": "#1a0f1e",
+      "melange": 12
+     }
+    },
+    {
+     "kind": "grain",
+     "params": {
+      "quantite": 8
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_warm",
+   "text": "03 · Warm Film",
+   "color": "#f8fafc",
+   "x": 1190,
+   "y": 736,
+   "size": 26,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_warm",
+   "text": "photo · expo · tri · grain",
+   "color": "#8b9cc0",
+   "x": 1190,
+   "y": 767,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_noir",
+   "color": "#182338",
+   "x": 1650,
+   "y": 480,
+   "sx": 110.0,
+   "sy": 112.5
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_noir",
+   "color": "#223344",
+   "x": 1650,
+   "y": 480,
+   "sx": 105.0,
+   "sy": 107.5,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 6,
+      "c1": "#0b1a2e",
+      "c2": "#0e7490",
+      "c3": "#f59e0b",
+      "c4": "#fde68a",
+      "c5": "#e11d48",
+      "c6": "#3b0764",
+      "fx": 200,
+      "fy": 190
+     }
+    },
+    {
+     "kind": "bw",
+     "params": {
+      "r": 40,
+      "j": 60,
+      "v": 40,
+      "c": 60,
+      "b": 20,
+      "m": 80,
+      "teinter": 0
+     }
+    },
+    {
+     "kind": "levels",
+     "params": {
+      "ib": 30,
+      "iw": 180,
+      "gamma": 0.9
+     }
+    },
+    {
+     "kind": "grain",
+     "params": {
+      "quantite": 10
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_noir",
+   "text": "04 · Noir Contrast",
+   "color": "#f8fafc",
+   "x": 1650,
+   "y": 736,
+   "size": 26,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_noir",
+   "text": "bw · levels · grain",
+   "color": "#8b9cc0",
+   "x": 1650,
+   "y": 767,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "NOTE_Bottom",
+   "text": "Magic Bullet Looks  →  NEMO balance · vib · photo · tri · bw · levels · expo · grain   (same 6-stop degrade base, frame 0)",
+   "color": "#5b6b8c",
+   "x": 960,
+   "y": 880,
+   "size": 22,
+   "align": "CENTER"
+  }
+ ],
+ "render": {
+  "path": "examples/renders/nemo_fx2d_color_looks.png",
+  "frames": [
+   0
+  ]
+ },
+ "save": "examples/nemo/out/fx2d_color_looks.blend"
+}

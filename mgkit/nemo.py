@@ -945,6 +945,28 @@ def run_plan(source, plan_path=None, overrides=None):
     return result
 
 
+def presets(word=""):
+    """List example plans from examples/nemo/presets.json (optionally filtered)."""
+    path = os.path.join(REPO_ROOT, "examples", "nemo", "presets.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as fh:
+        data = json.load(fh)
+    items = data.get("presets", data) if isinstance(data, dict) else data
+    word = str(word or "").lower()
+    out = []
+    for item in items:
+        if word and word not in json.dumps(item, ensure_ascii=False).lower():
+            continue
+        entry = dict(item)
+        if entry.get("plan"):
+            entry["plan"] = _abs(entry["plan"])
+        if entry.get("render"):
+            entry["render"] = _abs(entry["render"])
+        out.append(entry)
+    return out
+
+
 def check():
     """Status probe: is Nemo Kit available and which version?"""
     info = {"blender": bpy.app.version_string, "nemo_available": False,

@@ -1,0 +1,330 @@
+{
+  "presets": [
+    {
+      "name": "title_card",
+      "category": "nemo",
+      "title": "Title card（标题卡）",
+      "plugins": [
+        "Nemo Kit"
+      ],
+      "effects": [
+        "glow",
+        "texte"
+      ],
+      "description": "SOLID/RECT/ELLIPSE + 逐字 UP 动画 + 关键帧缓动 + glow",
+      "plan": "examples/nemo/title_card.json",
+      "render": "examples/renders/nemo_title_card.png"
+    },
+    {
+      "name": "kinetic_type",
+      "category": "nemo",
+      "title": "Kinetic type（动态文字）",
+      "plugins": [
+        "Nemo Kit"
+      ],
+      "effects": [
+        "glow",
+        "texte"
+      ],
+      "description": "POP/FADE 文字动画 + wiggle 表达式 + 淡入",
+      "plan": "examples/nemo/kinetic_type.json",
+      "render": "examples/renders/nemo_kinetic_type.png"
+    },
+    {
+      "name": "three_d_launch",
+      "category": "mg3d",
+      "title": "3D Set → Nemo comp",
+      "plugins": [
+        "Trapcode Particular",
+        "Plexus",
+        "Twitch",
+        "Fast Bokeh"
+      ],
+      "effects": [
+        "particle_field",
+        "plexus",
+        "camera_move",
+        "camera_shake",
+        "dof"
+      ],
+      "description": "3D Set 经 decor PLACE 嵌入 Nemo comp，再叠加文字层",
+      "plan": "examples/nemo/three_d_launch.json",
+      "render": "examples/renders/nemo_three_d_launch.png"
+    },
+    {
+      "name": "jsx_annonce",
+      "category": "nemo",
+      "title": "JSX comp（AE 脚本）",
+      "plugins": [
+        "Nemo Kit JSX"
+      ],
+      "effects": [],
+      "description": "用 AE 风格 JSX 创建 comp/文字/关键帧/表达式",
+      "plan": "examples/nemo/jsx_annonce.json",
+      "render": "examples/renders/nemo_jsx_annonce.png"
+    },
+    {
+      "name": "fx2d_halftone",
+      "category": "fx2d",
+      "title": "Print Dots & Halftone（网点/抖动/漫画线）",
+      "plugins": [
+        "Halftone (AE Sweets)",
+        "m'sHalftone"
+      ],
+      "effects": [
+        "trame",
+        "tramage",
+        "croise"
+      ],
+      "description": "Print Dots 主视觉 + Dithered Pixels + 漫画交叉线三面板",
+      "plan": "examples/nemo/fx2d_halftone.json",
+      "render": "examples/renders/nemo_fx2d_halftone.png"
+    },
+    {
+      "name": "fx2d_longshadow",
+      "category": "fx2d",
+      "title": "Long Shadow & Extrude（长阴影/立体挤出）",
+      "plugins": [
+        "LongShadow"
+      ],
+      "effects": [
+        "shadow",
+        "extrude"
+      ],
+      "description": "大距离 shadow 长阴影 + extrude 立体字两种方向/配色",
+      "plan": "examples/nemo/fx2d_longshadow.json",
+      "render": "examples/renders/nemo_fx2d_longshadow.png"
+    },
+    {
+      "name": "fx2d_neon_light",
+      "category": "fx2d",
+      "title": "Neon / Rays / Flare / Bolt（霓虹与光效）",
+      "plugins": [
+        "Sapphire (Glow/Rays/LensFlare/Lightning)",
+        "Trapcode Shine/Starglow"
+      ],
+      "effects": [
+        "stroke",
+        "glow",
+        "flare",
+        "bolt",
+        "rays"
+      ],
+      "description": "霓虹招牌 + 闪电 + 光线/镜头光晕",
+      "plan": "examples/nemo/fx2d_neon_light.json",
+      "render": "examples/renders/nemo_fx2d_neon_light.png"
+    },
+    {
+      "name": "fx2d_glitch_vhs",
+      "category": "fx2d",
+      "title": "Glitch / VHS / CRT（故障与老电视）",
+      "plugins": [
+        "Sapphire (Glitch/FilmDamage/VHS)",
+        "AE 故障风"
+      ],
+      "effects": [
+        "crt",
+        "glitch",
+        "vhs",
+        "aberration",
+        "grain"
+      ],
+      "description": "CRT 扫描线 + 信号撕裂 + VHS 色散",
+      "plan": "examples/nemo/fx2d_glitch_vhs.json",
+      "render": "examples/renders/nemo_fx2d_glitch_vhs.png"
+    },
+    {
+      "name": "fx2d_kaleido_distort",
+      "category": "fx2d",
+      "title": "Kaleidoscope & Distort（万花筒/扭曲）",
+      "plugins": [
+        "Sapphire (Distort/Kaleidoscope)"
+      ],
+      "effects": [
+        "kaleido",
+        "turb",
+        "wave",
+        "ripple"
+      ],
+      "description": "万花筒 + 湍流 + 波纹扭曲三面板",
+      "plan": "examples/nemo/fx2d_kaleido_distort.json",
+      "render": "examples/renders/nemo_fx2d_kaleido_distort.png"
+    },
+    {
+      "name": "fx2d_color_looks",
+      "category": "fx2d",
+      "title": "Magic Bullet Color Looks（调色 look）",
+      "plugins": [
+        "Magic Bullet Suite"
+      ],
+      "effects": [
+        "balance",
+        "vib",
+        "photo",
+        "tri",
+        "bw",
+        "levels",
+        "expo",
+        "grain"
+      ],
+      "description": "同一底图四种调色：Teal/Orange、Bleach Bypass、Warm Film、Noir Contrast",
+      "plan": "examples/nemo/fx2d_color_looks.json",
+      "render": "examples/renders/nemo_fx2d_color_looks.png"
+    },
+    {
+      "name": "fx2d_transitions",
+      "category": "fx2d",
+      "title": "Transition Midpoints（转场中段）",
+      "plugins": [
+        "Sapphire/Nemo 转场"
+      ],
+      "effects": [
+        "wipe",
+        "iris",
+        "blocks",
+        "stores",
+        "brule",
+        "radial"
+      ],
+      "description": "六种转场冻结在中段（fin 44-55）对比",
+      "plan": "examples/nemo/fx2d_transitions.json",
+      "render": "examples/renders/nemo_fx2d_transitions.png"
+    },
+    {
+      "name": "fx2d_ascii_crt",
+      "category": "fx2d",
+      "title": "ASCII / CRT / Pixelate（字符画/像素）",
+      "plugins": [
+        "Sapphire (ASCII/CRT)",
+        "m'sHalftone (pixel)"
+      ],
+      "effects": [
+        "ascii",
+        "crt",
+        "mosaic"
+      ],
+      "description": "字符画 + 老电视 + 马赛克三面板",
+      "plan": "examples/nemo/fx2d_ascii_crt.json",
+      "render": "examples/renders/nemo_fx2d_ascii_crt.png"
+    },
+    {
+      "name": "fx2d_keying",
+      "category": "fx2d",
+      "title": "Keying / Matte / Composite（抠像合成）",
+      "plugins": [
+        "CompositeBrush"
+      ],
+      "effects": [
+        "key",
+        "sansnoir",
+        "luma"
+      ],
+      "description": "绿幕 key 抠像 + 去黑合成 + 亮度遮罩",
+      "plan": "examples/nemo/fx2d_keying.json",
+      "render": "examples/renders/nemo_fx2d_keying.png"
+    },
+    {
+      "name": "fx2d_bg_motion",
+      "category": "fx2d",
+      "title": "Particles / Waves / Network（2D 生成式背景）",
+      "plugins": [
+        "Trapcode/Plexus 2D 背景"
+      ],
+      "effects": [
+        "reseau",
+        "ondes",
+        "particles",
+        "stars"
+      ],
+      "description": "点线网络 + 环波 + 粒子 + 星空背景",
+      "plan": "examples/nemo/fx2d_bg_motion.json",
+      "render": "examples/renders/nemo_fx2d_bg_motion.png"
+    },
+    {
+      "name": "mg3d_form_field",
+      "category": "mg3d",
+      "title": "Trapcode Form → form_field",
+      "plugins": [
+        "Trapcode Form"
+      ],
+      "effects": [
+        "form_field"
+      ],
+      "description": "3D 粒子雕塑（torus/sphere/grid/helix/text），带湍流、morph、青→品红渐变",
+      "plan": "examples/nemo/mg3d_form_field.json",
+      "render": "examples/renders/nemo_mg3d_form_field.png"
+    },
+    {
+      "name": "mg3d_mir_surface",
+      "category": "mg3d",
+      "title": "Trapcode Mir → mir_surface",
+      "plugins": [
+        "Trapcode Mir"
+      ],
+      "effects": [
+        "mir_surface"
+      ],
+      "description": "噪波位移的霓虹网格地形（GN + Wireframe）",
+      "plan": "examples/nemo/mg3d_mir_surface.json",
+      "render": "examples/renders/nemo_mg3d_mir_surface.png"
+    },
+    {
+      "name": "mg3d_tao_ribbon",
+      "category": "mg3d",
+      "title": "Trapcode Tao / 3DStroke → tao_ribbon",
+      "plugins": [
+        "Trapcode Tao",
+        "Trapcode 3D Stroke"
+      ],
+      "effects": [
+        "tao_ribbon"
+      ],
+      "description": "沿 3D 路径逐段 reveal 的霓虹丝带/管，带 taper 与自转",
+      "plan": "examples/nemo/mg3d_tao_ribbon.json",
+      "render": "examples/renders/nemo_mg3d_tao_ribbon.png"
+    },
+    {
+      "name": "mg3d_echospace",
+      "category": "mg3d",
+      "title": "Trapcode Echospace → echospace",
+      "plugins": [
+        "Trapcode Echospace"
+      ],
+      "effects": [
+        "echospace"
+      ],
+      "description": "沿弧线/螺线排列的重复副本，带旋转、缩放、颜色渐隐",
+      "plan": "examples/nemo/mg3d_echospace.json",
+      "render": "examples/renders/nemo_mg3d_echospace.png"
+    },
+    {
+      "name": "mg3d_lux_beams",
+      "category": "mg3d",
+      "title": "Trapcode Lux → lux_beams",
+      "plugins": [
+        "Trapcode Lux"
+      ],
+      "effects": [
+        "lux_beams"
+      ],
+      "description": "多束体积光锥扇形散开、暖冷混色、摆动旋转",
+      "plan": "examples/nemo/mg3d_lux_beams.json",
+      "render": "examples/renders/nemo_mg3d_lux_beams.png"
+    },
+    {
+      "name": "mg3d_horizon_grid",
+      "category": "mg3d",
+      "title": "Trapcode Horizon / Sky → horizon_grid",
+      "plugins": [
+        "Trapcode Horizon",
+        "Trapcode Sky"
+      ],
+      "effects": [
+        "horizon_grid"
+      ],
+      "description": "复古透视网格地面 + 渐变天空 + 条纹落日 + 相机浮动",
+      "plan": "examples/nemo/mg3d_horizon_grid.json",
+      "render": "examples/renders/nemo_mg3d_horizon_grid.png"
+    }
+  ]
+}

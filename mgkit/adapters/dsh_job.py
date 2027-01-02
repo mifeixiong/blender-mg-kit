@@ -113,6 +113,8 @@ def _run_nemo(ns):
         return nemo.state(ns.comp, include_keys=not ns.no_keys)
     if cmd == "catalog":
         return nemo.catalog(ns.what, ns.word)
+    if cmd == "presets":
+        return nemo.presets(ns.word)
     if cmd == "apply":
         overrides = {"save": ns.save, "render": ns.render, "frame": ns.frame,
                      "percent": ns.percent, "state": ns.state,

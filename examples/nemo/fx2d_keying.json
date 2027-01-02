@@ -1,0 +1,367 @@
+{
+ "comp": {
+  "name": "Fx2d_keying",
+  "preset": "16_9",
+  "rate": "25",
+  "seconds": 2,
+  "color": "#06080f"
+ },
+ "layers": [
+  {
+   "kind": "RECT",
+   "name": "BG_NewBackground",
+   "color": "#223344",
+   "x": 960,
+   "y": 540,
+   "sx": 480.0,
+   "sy": 270.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 4,
+      "c1": "#0b1a3a",
+      "c2": "#1d4ed8",
+      "c3": "#0ea5e9",
+      "c4": "#f472b6",
+      "fx": 440,
+      "fy": 70
+     }
+    }
+   ]
+  },
+  {
+   "kind": "SOLID",
+   "name": "PLATE_GreenScreen",
+   "color": "#00b140",
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 2,
+      "c1": "#00b140",
+      "c2": "#fbbf24",
+      "fx": 2100,
+      "fy": 0
+     }
+    },
+    {
+     "kind": "grille",
+     "params": {
+      "couleur": "#f8fafc",
+      "largeur": 96,
+      "hauteur": 96,
+      "bord": 2,
+      "opacite": 85
+     }
+    },
+    {
+     "kind": "key",
+     "params": {
+      "couleur": "#00b140",
+      "tol": 22,
+      "doux": 12,
+      "bord": 100
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "CALL_Keyed",
+   "text": "KEYED OUT",
+   "color": "#f8fafc",
+   "x": 430,
+   "y": 360,
+   "size": 66,
+   "align": "CENTER",
+   "tracking": 1.04
+  },
+  {
+   "kind": "TEXT",
+   "name": "CALL_KeyedSub",
+   "text": "green #00B140 → transparent  ·  grid lines stay",
+   "color": "#cbd5e1",
+   "x": 430,
+   "y": 414,
+   "size": 25,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "CALL_Kept",
+   "text": "KEPT",
+   "color": "#1a1305",
+   "x": 1640,
+   "y": 360,
+   "size": 66,
+   "align": "CENTER",
+   "tracking": 1.04
+  },
+  {
+   "kind": "TEXT",
+   "name": "CALL_KeptSub",
+   "text": "amber area untouched by key",
+   "color": "#3b2a08",
+   "x": 1640,
+   "y": 414,
+   "size": 25,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_before",
+   "color": "#182338",
+   "x": 330,
+   "y": 852,
+   "sx": 115.0,
+   "sy": 59.0
+  },
+  {
+   "kind": "RECT",
+   "name": "S1_Green",
+   "color": "#00b140",
+   "x": 330,
+   "y": 852,
+   "sx": 110.0,
+   "sy": 54.0,
+   "fx": [
+    {
+     "kind": "grille",
+     "params": {
+      "couleur": "#f8fafc",
+      "largeur": 44,
+      "hauteur": 44,
+      "bord": 2,
+      "opacite": 70
+     }
+    }
+   ]
+  },
+  {
+   "kind": "ELLIPSE",
+   "name": "S1_Subject",
+   "color": "#fde68a",
+   "x": 240,
+   "y": 842,
+   "sx": 27.5,
+   "sy": 27.5
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_sansnoir",
+   "color": "#182338",
+   "x": 960,
+   "y": 852,
+   "sx": 115.0,
+   "sy": 59.0
+  },
+  {
+   "kind": "RECT",
+   "name": "S2_BG",
+   "color": "#223344",
+   "x": 960,
+   "y": 852,
+   "sx": 110.0,
+   "sy": 54.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 2,
+      "c1": "#7c3aed",
+      "c2": "#22d3ee",
+      "fx": 220,
+      "fy": 0
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "S2_BlackPlate",
+   "color": "#000000",
+   "x": 960,
+   "y": 852,
+   "sx": 110.0,
+   "sy": 54.0,
+   "fx": [
+    {
+     "kind": "stars",
+     "params": {
+      "couleur": "#ffffff",
+      "ecart": 34,
+      "taille": 7,
+      "force": 100
+     }
+    },
+    {
+     "kind": "sansnoir",
+     "params": {
+      "total": 100,
+      "noir": 10
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_luma",
+   "color": "#182338",
+   "x": 1590,
+   "y": 852,
+   "sx": 115.0,
+   "sy": 59.0
+  },
+  {
+   "kind": "RECT",
+   "name": "S3_Orange",
+   "color": "#f59e0b",
+   "x": 1590,
+   "y": 852,
+   "sx": 110.0,
+   "sy": 54.0
+  },
+  {
+   "kind": "RECT",
+   "name": "S3_White",
+   "color": "#ffffff",
+   "x": 1485,
+   "y": 852,
+   "sx": 53.0,
+   "sy": 54.0,
+   "fx": [
+    {
+     "kind": "luma",
+     "params": {
+      "noir": 60,
+      "blanc": 220,
+      "dn": 40,
+      "db": 10
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "S3_Dark",
+   "color": "#334155",
+   "x": 1695,
+   "y": 852,
+   "sx": 53.0,
+   "sy": 54.0,
+   "fx": [
+    {
+     "kind": "luma",
+     "params": {
+      "noir": 60,
+      "blanc": 220,
+      "dn": 40,
+      "db": 10
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "CAP_before",
+   "text": "BEFORE · green plate #00B140 (source)",
+   "color": "#cbd5e1",
+   "x": 330,
+   "y": 984,
+   "size": 20,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "CAP_sansnoir",
+   "text": "sansnoir · Remove Black → stars over new BG",
+   "color": "#cbd5e1",
+   "x": 960,
+   "y": 984,
+   "size": 20,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "CAP_luma",
+   "text": "luma · white → transparent, dark → opaque",
+   "color": "#cbd5e1",
+   "x": 1590,
+   "y": 984,
+   "size": 20,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Kicker",
+   "text": "STUDY 09 / 10  ·  KEYING & MATTES",
+   "color": "#34d399",
+   "x": 80,
+   "y": 46,
+   "size": 21,
+   "align": "LEFT",
+   "tracking": 1.12
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Title",
+   "text": "KEYING / MATTE / COMPOSITE",
+   "color": "#f8fafc",
+   "x": 80,
+   "y": 108,
+   "size": 60,
+   "align": "LEFT",
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Sub",
+   "text": "key (Remove a Color) · sansnoir (Remove Black) · luma (Transparency from Light)   —   CompositeBrush keying study",
+   "color": "#8b9cc0",
+   "x": 80,
+   "y": 166,
+   "size": 23,
+   "align": "LEFT"
+  },
+  {
+   "kind": "RECT",
+   "name": "HD_Rule",
+   "color": "#34d399",
+   "x": 140,
+   "y": 200,
+   "sx": 30.0,
+   "sy": 0.75
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Left",
+   "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  2D EFFECT PRESETS  /  AE PLUGIN STUDIES",
+   "color": "#4a5a7a",
+   "x": 80,
+   "y": 1044,
+   "size": 17,
+   "align": "LEFT"
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Right",
+   "text": "fx2d_keying  ·  09 / 10",
+   "color": "#4a5a7a",
+   "x": 1840,
+   "y": 1044,
+   "size": 17,
+   "align": "RIGHT"
+  }
+ ],
+ "render": {
+  "path": "examples/renders/nemo_fx2d_keying.png",
+  "frames": [
+   0
+  ]
+ },
+ "save": "examples/nemo/out/fx2d_keying.blend"
+}

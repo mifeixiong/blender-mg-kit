@@ -1,0 +1,120 @@
+{
+  "comp": {
+    "name": "MG3D_Echo",
+    "preset": "16_9",
+    "rate": "25",
+    "seconds": 3,
+    "color": "#04050d"
+  },
+  "scene3d": {
+    "name": "MG3D_Echo_Set",
+    "options": {
+      "seed": 7,
+      "fps": 25,
+      "frames": [
+        0,
+        74
+      ],
+      "resolution": [
+        1920,
+        1080
+      ]
+    },
+    "ops": [
+      {
+        "op": "echospace",
+        "params": {
+          "source": "torus",
+          "count": 9,
+          "spacing": 1,
+          "shape": "arc",
+          "arc": 150,
+          "size": 0.56,
+          "twist": 24,
+          "color_a": "#ffb347",
+          "color_b": "#7b2ff7",
+          "emission": 1.7,
+          "spin": 0.6,
+          "seed": 2
+        }
+      }
+    ],
+    "place": true,
+    "colors": "COMP"
+  },
+  "layers": [
+    {
+      "kind": "TEXT",
+      "name": "Subtitle",
+      "text": "TRAPCODE ECHOSPACE  ·  9 TRAILING COPIES",
+      "color": "#fcd34d",
+      "x": 960,
+      "y": 62,
+      "size": 27,
+      "tracking": 1.18,
+      "keys": [
+        {
+          "frame": 10,
+          "opacity": 0
+        },
+        {
+          "frame": 28,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH",
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 16,
+            "force": 45,
+            "seuil": 25,
+            "couleur": "#fbbf24"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "TEXT",
+      "name": "Title",
+      "text": "ECHO SPACE",
+      "color": "#f8fafc",
+      "x": 960,
+      "y": 986,
+      "size": 92,
+      "tracking": 1.12,
+      "keys": [
+        {
+          "frame": 4,
+          "y": 1006,
+          "opacity": 0
+        },
+        {
+          "frame": 24,
+          "y": 986,
+          "opacity": 100
+        }
+      ],
+      "ease": "BOTH",
+      "fx": [
+        {
+          "kind": "glow",
+          "params": {
+            "rayon": 28,
+            "force": 55,
+            "seuil": 25,
+            "couleur": "#ffb347"
+          }
+        }
+      ]
+    }
+  ],
+  "render": {
+    "path": "examples/renders/nemo_mg3d_echospace.png",
+    "frames": [
+      44
+    ]
+  },
+  "save": "examples/nemo/out/mg3d_echospace.blend"
+}

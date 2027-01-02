@@ -1,0 +1,444 @@
+{
+ "comp": {
+  "name": "Fx2d_glitch_vhs",
+  "preset": "16_9",
+  "rate": "25",
+  "seconds": 2,
+  "color": "#06080f"
+ },
+ "layers": [
+  {
+   "kind": "RECT",
+   "name": "BG_Canvas",
+   "color": "#06080f",
+   "x": 960,
+   "y": 540,
+   "sx": 480.0,
+   "sy": 270.0
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_crt",
+   "color": "#182338",
+   "x": 360,
+   "y": 690,
+   "sx": 145.0,
+   "sy": 80.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_crt",
+   "color": "#223344",
+   "x": 360,
+   "y": 690,
+   "sx": 140.0,
+   "sy": 75.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#22d3ee",
+      "c2": "#ff3d81",
+      "fx": 220,
+      "fy": 0,
+      "c3": "#fbbf24"
+     }
+    },
+    {
+     "kind": "crt",
+     "params": {
+      "ligne": 6,
+      "force": 80,
+      "masque": 55,
+      "bande": 45,
+      "scintille": 15,
+      "gain": 190
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "PNLT_crt",
+   "text": "CRT",
+   "color": "#67e8f9",
+   "x": 360,
+   "y": 690,
+   "size": 92,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "crt",
+     "params": {
+      "ligne": 6,
+      "force": 80,
+      "masque": 55,
+      "bande": 45,
+      "scintille": 15,
+      "gain": 190
+     }
+    }
+   ],
+   "tracking": 1.08
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_glitch",
+   "color": "#182338",
+   "x": 960,
+   "y": 690,
+   "sx": 145.0,
+   "sy": 80.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_glitch",
+   "color": "#223344",
+   "x": 960,
+   "y": 690,
+   "sx": 140.0,
+   "sy": 75.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#22d3ee",
+      "c2": "#ff3d81",
+      "fx": 220,
+      "fy": 0,
+      "c3": "#fbbf24"
+     }
+    },
+    {
+     "kind": "glitch",
+     "params": {
+      "quantite": 100,
+      "taille": 44,
+      "chance": 70,
+      "cadence": 7,
+      "graine": 3
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "PNLT_glitch",
+   "text": "GLITCH",
+   "color": "#fef08a",
+   "x": 960,
+   "y": 690,
+   "size": 72,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "glitch",
+     "params": {
+      "quantite": 80,
+      "taille": 34,
+      "chance": 50,
+      "cadence": 7,
+      "graine": 5
+     }
+    }
+   ],
+   "tracking": 1.08
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_vhs",
+   "color": "#182338",
+   "x": 1560,
+   "y": 690,
+   "sx": 145.0,
+   "sy": 80.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_vhs",
+   "color": "#223344",
+   "x": 1560,
+   "y": 690,
+   "sx": 140.0,
+   "sy": 75.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#22d3ee",
+      "c2": "#ff3d81",
+      "fx": 220,
+      "fy": 0,
+      "c3": "#fbbf24"
+     }
+    },
+    {
+     "kind": "glitch",
+     "params": {
+      "quantite": 60,
+      "taille": 34,
+      "chance": 45,
+      "cadence": 6,
+      "graine": 9
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "PNLT_vhs",
+   "text": "NO SIGNAL",
+   "color": "#ffffff",
+   "x": 1560,
+   "y": 690,
+   "size": 68,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "glitch",
+     "params": {
+      "quantite": 50,
+      "taille": 28,
+      "chance": 40,
+      "cadence": 6,
+      "graine": 2
+     }
+    }
+   ],
+   "tracking": 1.08
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_hero",
+   "color": "#101a30",
+   "x": 960,
+   "y": 390,
+   "sx": 455.0,
+   "sy": 75.0
+  },
+  {
+   "kind": "RECT",
+   "name": "HERO_BG",
+   "color": "#223344",
+   "x": 960,
+   "y": 390,
+   "sx": 450.0,
+   "sy": 70.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#22d3ee",
+      "c2": "#ff3d81",
+      "fx": 330,
+      "fy": 0,
+      "c3": "#fbbf24"
+     }
+    },
+    {
+     "kind": "glitch",
+     "params": {
+      "quantite": 95,
+      "taille": 48,
+      "chance": 65,
+      "cadence": 8,
+      "graine": 7
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "HERO_Word",
+   "text": "SIGNAL LOST",
+   "color": "#ffffff",
+   "x": 960,
+   "y": 385,
+   "size": 150,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "glitch",
+     "params": {
+      "quantite": 70,
+      "taille": 40,
+      "chance": 45,
+      "cadence": 8,
+      "graine": 11
+     }
+    },
+    {
+     "kind": "glow",
+     "params": {
+      "rayon": 32,
+      "force": 60,
+      "seuil": 62,
+      "couleur": "#f0abfc"
+     }
+    }
+   ],
+   "tracking": 1.05
+  },
+  {
+   "kind": "ADJUST",
+   "name": "ADJ_VHS",
+   "fx": [
+    {
+     "kind": "vhs",
+     "params": {
+      "bave": 12,
+      "ondule": 3,
+      "bandes": 45,
+      "bas": 35,
+      "neige": 14,
+      "delave": 16,
+      "vitesse": 100,
+      "evolution": 0
+     }
+    },
+    {
+     "kind": "aberration",
+     "params": {
+      "quantite": 32
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_crt",
+   "text": "01 · CRT Scanlines — crt",
+   "color": "#f8fafc",
+   "x": 360,
+   "y": 868,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_crt",
+   "text": "ligne 6 · masque 55 · gain 190",
+   "color": "#8b9cc0",
+   "x": 360,
+   "y": 899,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_glitch",
+   "text": "02 · Broken Signal — glitch",
+   "color": "#f8fafc",
+   "x": 960,
+   "y": 868,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_glitch",
+   "text": "quantite 100 · taille 44 · graine 3",
+   "color": "#8b9cc0",
+   "x": 960,
+   "y": 899,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_vhs",
+   "text": "03 · VHS + Aberration (global)",
+   "color": "#f8fafc",
+   "x": 1560,
+   "y": 868,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_vhs",
+   "text": "vhs bave 12 · neige 14 · aberration 32",
+   "color": "#8b9cc0",
+   "x": 1560,
+   "y": 899,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Kicker",
+   "text": "STUDY 04 / 10  ·  GLITCH / VHS / CRT",
+   "color": "#f0abfc",
+   "x": 80,
+   "y": 46,
+   "size": 21,
+   "align": "LEFT",
+   "tracking": 1.12
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Title",
+   "text": "SIGNAL LOST",
+   "color": "#f8fafc",
+   "x": 80,
+   "y": 108,
+   "size": 60,
+   "align": "LEFT",
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Sub",
+   "text": "glitch (Broken Signal) · crt (Old TV Screen) · vhs (Video Tape) · aberration (Chromatic)   —   broken-broadcast study",
+   "color": "#8b9cc0",
+   "x": 80,
+   "y": 166,
+   "size": 23,
+   "align": "LEFT"
+  },
+  {
+   "kind": "RECT",
+   "name": "HD_Rule",
+   "color": "#f0abfc",
+   "x": 140,
+   "y": 200,
+   "sx": 30.0,
+   "sy": 0.75
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Left",
+   "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  2D EFFECT PRESETS  /  AE PLUGIN STUDIES",
+   "color": "#4a5a7a",
+   "x": 80,
+   "y": 1044,
+   "size": 17,
+   "align": "LEFT"
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Right",
+   "text": "fx2d_glitch_vhs  ·  04 / 10",
+   "color": "#4a5a7a",
+   "x": 1840,
+   "y": 1044,
+   "size": 17,
+   "align": "RIGHT"
+  }
+ ],
+ "render": {
+  "path": "examples/renders/nemo_fx2d_glitch_vhs.png",
+  "frames": [
+   0
+  ]
+ },
+ "save": "examples/nemo/out/fx2d_glitch_vhs.blend"
+}

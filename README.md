@@ -197,6 +197,38 @@ python tools\run_mgkit.py recipe examples\recipes\showcase_plexus_nebula.json --
 
 每个 plan 都带 `save`（`examples/nemo/out/*.blend`）与 `render`；`python tests/run_nemo_plans.py` 会逐个重跑并校验产物。
 
+## AE 插件效果复刻库（2D + 3D MG）
+
+参考本机 AE 插件（Trapcode Suite / Plexus / Fast Bokeh / Twitch / Halftone / m'sHalftone / LongShadow / Sapphire / Magic Bullet / CompositeBrush），
+在 Nemo-first 框架里复刻了 16 组效果：**10 组 2D 平面效果**（纯 Nemo 效果栈）+ **6 个 3D 新算子**（补 Nemo 没有的 Trapcode 3D 能力）。
+完整对照表、参数与限制见 [docs/plugin-effects.md](docs/plugin-effects.md)；`nemo presets [word]` 可列出全部预设。
+
+| 2D 预设（`examples/nemo/fx2d_*.json`） | 复刻的插件效果 | 成图 |
+|---|---|---|
+| `fx2d_halftone` | Halftone / m'sHalftone：Print Dots（`trame`）、Dithered Pixels（`tramage`）、Comic Ink（`croise`） | [png](examples/renders/nemo_fx2d_halftone.png) |
+| `fx2d_longshadow` | LongShadow：`shadow` 长阴影、`extrude` 立体挤出 | [png](examples/renders/nemo_fx2d_longshadow.png) |
+| `fx2d_neon_light` | Sapphire Glow/Rays/LensFlare/Lightning + Trapcode Shine/Starglow：`stroke/glow/flare/bolt/rays` | [png](examples/renders/nemo_fx2d_neon_light.png) |
+| `fx2d_glitch_vhs` | Glitch / VHS / CRT / 色散：`crt/glitch/vhs/aberration/grain` | [png](examples/renders/nemo_fx2d_glitch_vhs.png) |
+| `fx2d_kaleido_distort` | Sapphire 扭曲族：`kaleido/turb/wave/ripple` | [png](examples/renders/nemo_fx2d_kaleido_distort.png) |
+| `fx2d_color_looks` | Magic Bullet 调色 look：Teal/Orange、Bleach Bypass、Warm Film、Noir Contrast | [png](examples/renders/nemo_fx2d_color_looks.png) |
+| `fx2d_transitions` | 转场中段：`wipe/iris/blocks/stores/brule/radial` | [png](examples/renders/nemo_fx2d_transitions.png) |
+| `fx2d_ascii_crt` | ASCII 字符画 / CRT 老电视 / Pixelate（`ascii/crt/mosaic`） | [png](examples/renders/nemo_fx2d_ascii_crt.png) |
+| `fx2d_keying` | CompositeBrush 抠像合成：`key/sansnoir/luma` | [png](examples/renders/nemo_fx2d_keying.png) |
+| `fx2d_bg_motion` | 2D 生成式背景：`reseau/ondes/particles/stars` | [png](examples/renders/nemo_fx2d_bg_motion.png) |
+
+| 3D 预设（`examples/nemo/mg3d_*.json`） | 复刻的 Trapcode 插件 | 成图 |
+|---|---|---|
+| `mg3d_form_field` | **Form** → `form_field`：3D 粒子雕塑（torus/sphere/grid/helix/text）+ 湍流/morph/渐变 | [png](examples/renders/nemo_mg3d_form_field.png) |
+| `mg3d_mir_surface` | **Mir** → `mir_surface`：噪波位移霓虹网格地形（wire / solid） | [png](examples/renders/nemo_mg3d_mir_surface.png) |
+| `mg3d_tao_ribbon` | **Tao + 3DStroke** → `tao_ribbon`：3D 路径逐段 reveal 的发光丝带/管 | [png](examples/renders/nemo_mg3d_tao_ribbon.png) |
+| `mg3d_echospace` | **Echospace** → `echospace`：沿弧线/螺线排列的渐隐回声副本 | [png](examples/renders/nemo_mg3d_echospace.png) |
+| `mg3d_lux_beams` | **Lux** → `lux_beams`：多束体积光锥（暖冷混色、摆动旋转） | [png](examples/renders/nemo_mg3d_lux_beams.png) |
+| `mg3d_horizon_grid` | **Horizon / Sky** → `horizon_grid`：复古透视网格 + 条纹落日 + 渐变天空 | [png](examples/renders/nemo_mg3d_horizon_grid.png) |
+
+| Halftone | Neon / Light | Mir Surface | Horizon Grid |
+|---|---|---|---|
+| ![halftone](examples/renders/nemo_fx2d_halftone.png) | ![neon](examples/renders/nemo_fx2d_neon_light.png) | ![mir](examples/renders/nemo_mg3d_mir_surface.png) | ![horizon](examples/renders/nemo_mg3d_horizon_grid.png) |
+
 ## Nemo 能力速查（通过 `mgkit.nemo`）
 
 | 能力 | 用法 |
@@ -218,9 +250,10 @@ python tools\run_mgkit.py recipe examples\recipes\showcase_plexus_nebula.json --
 
 API 与 plan 全字段：[docs/nemo.md](docs/nemo.md)。
 
-## 3D Set 算子（18 ops / 6 组，保留）
+## 3D Set 算子（24 ops / 7 组）
 
-这些算子只负责在独立 3D 场景里生成可复现的 3D 元素、灯光、相机与 GN 动画；
+前 6 组（18 ops）是原有算子；`plugin3d` 组（6 ops）是新增的 Trapcode 3D 复刻算子。
+它们只负责在独立 3D 场景里生成可复现的 3D 元素、灯光、相机与 GN 动画；
 既可以通过 `scene3d.ops` 嵌进 Nemo comp，也可以单独 `run`/`recipe` 出 3D 画面或 `.blend`。
 
 | 组 | op | 对应 AE 脚本 / 插件 | 做什么 |
@@ -243,6 +276,12 @@ API 与 plan 全字段：[docs/nemo.md](docs/nemo.md)。
 | camera | `camera_shake` | Twitch / Wiggle | 在相机 location/rotation F-Curve 上叠加 Noise 修改器；handheld / twitch / impact |
 | camera | `camera_move` | EasyCam 运镜助手 | 9 种预设运镜 + 8 种缓动，逐关键帧 look-at |
 | camera | `dof` | Fast Bokeh / Camera Lens Blur | 对焦物体/距离、f-stop、光圈叶片 |
+| plugin3d | `form_field` | Trapcode Form | 3D 粒子雕塑：torus/sphere/grid/helix/text，湍流 + morph + 渐变 |
+| plugin3d | `mir_surface` | Trapcode Mir | 噪波/波/涟漪位移的霓虹网格地形（wire 或 solid） |
+| plugin3d | `tao_ribbon` | Trapcode Tao / 3D Stroke | 沿 3D 路径（helix/spiral/wave/circle）reveal 的发光丝带/管 |
+| plugin3d | `echospace` | Trapcode Echospace | 沿 line/arc/spiral 排列的重复副本（旋转/缩放/渐隐） |
+| plugin3d | `lux_beams` | Trapcode Lux | 多束体积光锥（additive/blended），摆动 + 整架旋转 |
+| plugin3d | `horizon_grid` | Trapcode Horizon / Sky | 复古透视网格地面 + 渐变天空 + 条纹落日 + 相机浮动 |
 
 每个 op 的完整参数表、CLI 示例与限制见 [docs/](docs/)：
 [primitives](docs/primitives.md) · [spatial](docs/spatial.md) · [networks](docs/networks.md) ·
@@ -262,6 +301,7 @@ Nemo Kit 命令：
   nemo check                         探测 Blender / Nemo Kit 版本与可用性
   nemo state [--project x.blend] [--comp NAME] [--no-keys]   读取 comp/图层/效果/关键帧
   nemo catalog [effects|commands] [word]                     效果/命令目录（含参数键与范围）
+  nemo presets [word]                                        列出示例/插件效果预设（examples/nemo/presets.json）
   nemo apply <plan.json> [--save x.blend] [--render out.png] [--frame N] [--percent 50] [--state]
   nemo render <out> [--project x.blend] [--comp NAME] [--frame N] [--percent N]
               [--kind PNG|MP4|H265|PRORES|WEBM|SOUND] [--size 50] [--image PNG8] [--span COMP]
@@ -299,7 +339,8 @@ mgkit/
   cli.py            nemo check/state/catalog/apply/render/jsx + 旧 catalog/describe/run/recipe
   core.py           3D 算子注册表、参数校验、Runtime
   render.py         3D Set 的 EEVEE/Cycles 静帧渲染 + 合成器 Bloom
-  ops/              18 个 3D 算子（primitives/spatial/networks/lines/particles/camera）
+  ops/              24 个 3D 算子（primitives/spatial/networks/lines/particles/camera + plugin3d）
+    plugin3d.py     新增 6 个 Trapcode 3D 复刻：form_field/mir_surface/tao_ribbon/echospace/lux_beams/horizon_grid
   adapters/
     protocol.py     MGKIT_RESULT / HEADLESS 输出协议
     dsh_job.py      blender_run(kind="headless") 入口（DSH_ARGS / DSH_OUTDIR / HEADLESS）
@@ -312,10 +353,11 @@ skills/blender-mg-kit/SKILL.md   DSH 技能（Nemo-first）
 docs/
   nemo.md           Nemo plan 字段 / API / 效果 / 坑（新增）
   dsh.md            DSH 通道、协议与协作（新增）
+  plugin-effects.md AE 插件效果复刻对照表（2D + 3D，新增）
   primitives.md … camera.md   3D 算子参数手册
-examples/nemo/     4 个 Nemo plan + annonce.jsx + out/*.blend
+examples/nemo/     20 个 Nemo plan（4 基础 + 10 个 fx2d_* + 6 个 mg3d_*）+ annonce.jsx + presets.json + out/*.blend
 examples/recipes/  15 个 3D recipe（保留）
-examples/renders/  3D 预览 + nemo_*.png 成图
+examples/renders/  3D 预览 + nemo_*.png / nemo_fx2d_*.png / nemo_mg3d_*.png 成图
 examples/cases/    5 个 blender-modeling + mgkit 案例（保留）
 tests/
   run_nemo_plans.py Nemo plan + DSH 适配器回归（新增）
@@ -326,19 +368,25 @@ tests/
 ## 测试
 
 ```powershell
-python tests\run_nemo_plans.py              # nemo check + 4 个 plan + DSH headless 适配器
+python tests\run_nemo_plans.py              # nemo check + 全部 20 个 plan + DSH headless 适配器
 python tests\run_nemo_plans.py --only title # 只跑文件名含 title 的 plan
 python tests\run_recipes.py                 # 3D catalog + 15 个 recipe
 python tests\run_recipes.py --only plexus
 python tests\check_cases.py                 # 5 个建模案例（audit=pass + md5 + 1280×720）
 ```
 
-当前状态：`run_nemo_plans.py` **PASS**（约 20s）；`run_recipes.py` **15/15 PASS**（约 27s）；`check_cases.py` 通过。
+当前状态：`run_nemo_plans.py` **20/20 PASS**（约 5 分钟：2D 效果预设渲染较重，单张 5–55s）；`run_recipes.py` **15/15 PASS**（约 27s）；`check_cases.py` 5/5 通过。
 
 ## 边界与已知限制
 
+- **Nemo 效果适用性**：`mosaic/vhs/aberration/cartoon/rays/vignette` 只能放 ADJUST 层（整幅）；`key` 只能放 SOLID/GRADIENT；
+  `trame` 对 TEXT 不生效；`particles` 会溢出源图层。详见 `docs/plugin-effects.md` §7。
 - **Nemo Kit 版本**：以 **0.8.9** 为准。0.9.0 新增的 `fx_dosage`、`feu`、`modele3d`、`neon/verre/pellicule…`、
   `montage/film` 等在本仓库未验证；用前先升级并用 `nemo catalog` 确认。
+- **新增 3D 算子的近似边界**：`lux_beams` 用多层加色锥壳近似体积光（非真实体积散射）；`form_field` 的 morph 是两种形体插值；
+  `mir_surface` 用 Noise+Wave+Ripple（非分形）；`echospace` 的副本是独立对象（count>24 变慢）；`horizon_grid` 天空为屏幕空间渐变。
+  详见 `docs/plugin-effects.md` 与 `nemo catalog`/`describe <op>`。
+- **音频驱动**：Trapcode Sound Keys 类音频分析未复刻；可用 Nemo 声音层与 `spectrum`（2D 声谱）替代。
 - **3D 遮挡**：`decor` 嵌入的 3D 物体在 Blender 静帧渲染里可能遮住 2D 图层（`ak_profondeur` 对遮挡的影响不稳定）；
   标题类画面让文字避开 3D 密集区，或把 3D Set 单独渲成 plate 再作为 footage 合成。
 - **Nemo 2D 引擎**：0.8.9 的成片导出默认走 2D 引擎（快）；实测对带 3D 粒子场景的 50% 尺寸 PNG 序列导出出现花屏，

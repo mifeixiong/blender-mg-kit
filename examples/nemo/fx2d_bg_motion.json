@@ -1,0 +1,267 @@
+{
+ "comp": {
+  "name": "Fx2d_bg_motion",
+  "preset": "16_9",
+  "rate": "25",
+  "seconds": 2,
+  "color": "#06080f"
+ },
+ "layers": [
+  {
+   "kind": "RECT",
+   "name": "BG_Starfield",
+   "color": "#06080f",
+   "x": 960,
+   "y": 540,
+   "sx": 480.0,
+   "sy": 270.0,
+   "fx": [
+    {
+     "kind": "stars",
+     "params": {
+      "couleur": "#93c5fd",
+      "x": 0,
+      "y": 0,
+      "ecart": 120,
+      "taille": 6,
+      "force": 70
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Kicker",
+   "text": "STUDY 10 / 10  ·  GENERATIVE BACKGROUNDS",
+   "color": "#38bdf8",
+   "x": 80,
+   "y": 46,
+   "size": 21,
+   "align": "LEFT",
+   "tracking": 1.12
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Title",
+   "text": "PARTICLES / WAVES / NETWORK",
+   "color": "#f8fafc",
+   "x": 80,
+   "y": 108,
+   "size": 60,
+   "align": "LEFT",
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Sub",
+   "text": "stars · reseau (Point Network) · ondes (Ring Waves) · particles (Simple Particles)   —   Trapcode / Plexus 2D background study",
+   "color": "#8b9cc0",
+   "x": 80,
+   "y": 166,
+   "size": 23,
+   "align": "LEFT"
+  },
+  {
+   "kind": "RECT",
+   "name": "HD_Rule",
+   "color": "#38bdf8",
+   "x": 140,
+   "y": 200,
+   "sx": 30.0,
+   "sy": 0.75
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Left",
+   "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  2D EFFECT PRESETS  /  AE PLUGIN STUDIES",
+   "color": "#4a5a7a",
+   "x": 80,
+   "y": 1044,
+   "size": 17,
+   "align": "LEFT"
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Right",
+   "text": "fx2d_bg_motion  ·  10 / 10",
+   "color": "#4a5a7a",
+   "x": 1840,
+   "y": 1044,
+   "size": 17,
+   "align": "RIGHT"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_reseau",
+   "color": "#182338",
+   "x": 360,
+   "y": 480,
+   "sx": 145.0,
+   "sy": 110.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_reseau",
+   "color": "#0c1124",
+   "x": 360,
+   "y": 480,
+   "sx": 140.0,
+   "sy": 105.0,
+   "fx": [
+    {
+     "kind": "reseau",
+     "params": {
+      "couleur": "#ffffff",
+      "couleur2": "#38bdf8",
+      "zone": 0,
+      "n": 90,
+      "lien": 130,
+      "taille": 7,
+      "epais": 1.8,
+      "agit": 30,
+      "fond": 0,
+      "graine": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_reseau",
+   "text": "01 · Point Network — reseau",
+   "color": "#f8fafc",
+   "x": 360,
+   "y": 726,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_reseau",
+   "text": "n 90 · lien 130 · couleur2 #38bdf8",
+   "color": "#8b9cc0",
+   "x": 360,
+   "y": 757,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_ondes",
+   "color": "#182338",
+   "x": 960,
+   "y": 480,
+   "sx": 145.0,
+   "sy": 110.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_ondes",
+   "color": "#0c1124",
+   "x": 960,
+   "y": 480,
+   "sx": 140.0,
+   "sy": 105.0,
+   "fx": [
+    {
+     "kind": "ondes",
+     "params": {
+      "couleur": "#22d3ee",
+      "x": 0,
+      "y": 0,
+      "forme": 0,
+      "ecart": 70,
+      "largeur": 9,
+      "portee": 460,
+      "opacite": 100
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_ondes",
+   "text": "02 · Ring Waves — ondes",
+   "color": "#f8fafc",
+   "x": 960,
+   "y": 726,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_ondes",
+   "text": "ecart 70 · largeur 9 · portee 460",
+   "color": "#8b9cc0",
+   "x": 960,
+   "y": 757,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_particles",
+   "color": "#182338",
+   "x": 1560,
+   "y": 480,
+   "sx": 145.0,
+   "sy": 110.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_particles",
+   "color": "#0c1124",
+   "x": 1560,
+   "y": 500,
+   "sx": 130.0,
+   "sy": 82.5,
+   "fx": [
+    {
+     "kind": "particles",
+     "params": {
+      "debit": 150,
+      "vie": 1.4,
+      "elan": 35,
+      "angle": -90,
+      "cone": 25,
+      "taille": 11,
+      "couleur": "#fbbf24",
+      "couleur2": "#ff3d81",
+      "depart": -12,
+      "gravite": 0,
+      "fondu": 30,
+      "chance": 50,
+      "graine": 7
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_particles",
+   "text": "03 · Simple Particles — particles",
+   "color": "#f8fafc",
+   "x": 1560,
+   "y": 726,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_particles",
+   "text": "debit 150 · elan 35 · cone 25° · vie 1.4 · source inset",
+   "color": "#8b9cc0",
+   "x": 1560,
+   "y": 757,
+   "size": 18,
+   "align": "CENTER"
+  }
+ ],
+ "render": {
+  "path": "examples/renders/nemo_fx2d_bg_motion.png",
+  "frames": [
+   0
+  ]
+ },
+ "save": "examples/nemo/out/fx2d_bg_motion.blend"
+}

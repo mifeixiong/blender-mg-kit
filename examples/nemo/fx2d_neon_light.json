@@ -1,0 +1,394 @@
+{
+ "comp": {
+  "name": "Fx2d_neon_light",
+  "preset": "16_9",
+  "rate": "25",
+  "seconds": 2,
+  "color": "#06080f"
+ },
+ "layers": [
+  {
+   "kind": "RECT",
+   "name": "BG_Canvas",
+   "color": "#05060d",
+   "x": 960,
+   "y": 540,
+   "sx": 480.0,
+   "sy": 270.0
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_rays",
+   "color": "#182338",
+   "x": 1450,
+   "y": 640,
+   "sx": 175.0,
+   "sy": 60.0
+  },
+  {
+   "kind": "RECT",
+   "name": "RAYS_BG",
+   "color": "#0a0c1c",
+   "x": 1450,
+   "y": 640,
+   "sx": 170.0,
+   "sy": 55.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 2,
+      "c1": "#101a3a",
+      "c2": "#0a0c1c",
+      "fx": 0,
+      "fy": 140
+     }
+    }
+   ]
+  },
+  {
+   "kind": "ELLIPSE",
+   "name": "RAYS_Sun",
+   "color": "#fff7ed",
+   "x": 1450,
+   "y": 625,
+   "sx": 14.0,
+   "sy": 14.0,
+   "fx": [
+    {
+     "kind": "glow",
+     "params": {
+      "rayon": 95,
+      "force": 150,
+      "seuil": 30,
+      "couleur": "#fbbf24"
+     }
+    },
+    {
+     "kind": "flare",
+     "params": {
+      "couleur": "#ffb347",
+      "x": 0,
+      "y": 0,
+      "taille": 260,
+      "force": 130
+     }
+    }
+   ]
+  },
+  {
+   "kind": "ADJUST",
+   "name": "ADJ_Rays",
+   "fx": [
+    {
+     "kind": "rays",
+     "params": {
+      "x": 1450,
+      "y": 625,
+      "longueur": 75,
+      "force": 95,
+      "seuil": 45
+     }
+    }
+   ]
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_hero",
+   "color": "#101a30",
+   "x": 560,
+   "y": 490,
+   "sx": 265.0,
+   "sy": 140.0
+  },
+  {
+   "kind": "RECT",
+   "name": "HERO_BG",
+   "color": "#0a0c1c",
+   "x": 560,
+   "y": 490,
+   "sx": 260.0,
+   "sy": 135.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#161038",
+      "c2": "#0a0c1c",
+      "fx": 0,
+      "fy": 270,
+      "c3": "#070912"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "ELLIPSE",
+   "name": "HERO_Halo",
+   "color": "#ff3d81",
+   "x": 560,
+   "y": 500,
+   "sx": 80.0,
+   "sy": 80.0,
+   "fx": [
+    {
+     "kind": "glow",
+     "params": {
+      "rayon": 160,
+      "force": 90,
+      "seuil": 15,
+      "couleur": "#ff3d81"
+     }
+    }
+   ],
+   "opacity": 22
+  },
+  {
+   "kind": "TEXT",
+   "name": "HERO_Sign",
+   "text": "NIGHT",
+   "color": "#ffe4f1",
+   "x": 560,
+   "y": 475,
+   "size": 196,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "stroke",
+     "params": {
+      "couleur": "#ff3d81",
+      "largeur": 6,
+      "place": 2
+     }
+    },
+    {
+     "kind": "glow",
+     "params": {
+      "rayon": 70,
+      "force": 82,
+      "seuil": 50,
+      "couleur": "#ff3d81"
+     }
+    },
+    {
+     "kind": "flare",
+     "params": {
+      "couleur": "#ff3d81",
+      "x": 0,
+      "y": 0,
+      "taille": 300,
+      "force": 55
+     }
+    }
+   ],
+   "tracking": 1.08
+  },
+  {
+   "kind": "TEXT",
+   "name": "HERO_Sub",
+   "text": "MOTION",
+   "color": "#cffafe",
+   "x": 560,
+   "y": 628,
+   "size": 66,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "stroke",
+     "params": {
+      "couleur": "#22d3ee",
+      "largeur": 3,
+      "place": 2
+     }
+    },
+    {
+     "kind": "glow",
+     "params": {
+      "rayon": 48,
+      "force": 72,
+      "seuil": 50,
+      "couleur": "#22d3ee"
+     }
+    }
+   ],
+   "tracking": 1.5
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_bolt",
+   "color": "#182338",
+   "x": 1450,
+   "y": 340,
+   "sx": 175.0,
+   "sy": 60.0
+  },
+  {
+   "kind": "RECT",
+   "name": "BOLT_BG",
+   "color": "#0a0c1c",
+   "x": 1450,
+   "y": 340,
+   "sx": 170.0,
+   "sy": 55.0,
+   "fx": [
+    {
+     "kind": "bolt",
+     "params": {
+      "couleur": "#38bdf8",
+      "coeur": "#ffffff",
+      "dx": -250,
+      "dy": 62,
+      "fx": 250,
+      "fy": -62,
+      "largeur": 5,
+      "agit": 70,
+      "branches": 2,
+      "force": 170
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "BOLT_Txt",
+   "text": "HIGH VOLTAGE",
+   "color": "#7dd3fc",
+   "x": 1450,
+   "y": 430,
+   "size": 36,
+   "align": "CENTER",
+   "tracking": 1.35
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_hero",
+   "text": "01 · Neon Sign — stroke + glow + flare",
+   "color": "#f8fafc",
+   "x": 560,
+   "y": 792,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_hero",
+   "text": "stroke place 2 · glow rayon 70 / force 82 / seuil 50",
+   "color": "#8b9cc0",
+   "x": 560,
+   "y": 823,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_bolt",
+   "text": "02 · Lightning Bolt — bolt",
+   "color": "#f8fafc",
+   "x": 1450,
+   "y": 494,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_bolt",
+   "text": "dx/dy → fx/fy · branches 2 · largeur 5",
+   "color": "#8b9cc0",
+   "x": 1450,
+   "y": 525,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_rays",
+   "text": "03 · Rays of Light — rays (adjust) + flare",
+   "color": "#f8fafc",
+   "x": 1450,
+   "y": 794,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_rays",
+   "text": "rayon 95 · flare taille 260 · rays longueur 75",
+   "color": "#8b9cc0",
+   "x": 1450,
+   "y": 825,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Kicker",
+   "text": "STUDY 03 / 10  ·  NEON & LIGHT",
+   "color": "#22d3ee",
+   "x": 80,
+   "y": 46,
+   "size": 21,
+   "align": "LEFT",
+   "tracking": 1.12
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Title",
+   "text": "NEON / RAYS / FLARE / BOLT",
+   "color": "#f8fafc",
+   "x": 80,
+   "y": 108,
+   "size": 60,
+   "align": "LEFT",
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Sub",
+   "text": "glow · stroke · flare · bolt · rays   —   Sapphire Glow/Rays/LensFlare/Lightning + Trapcode Shine/Starglow 2D look",
+   "color": "#8b9cc0",
+   "x": 80,
+   "y": 166,
+   "size": 23,
+   "align": "LEFT"
+  },
+  {
+   "kind": "RECT",
+   "name": "HD_Rule",
+   "color": "#22d3ee",
+   "x": 140,
+   "y": 200,
+   "sx": 30.0,
+   "sy": 0.75
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Left",
+   "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  2D EFFECT PRESETS  /  AE PLUGIN STUDIES",
+   "color": "#4a5a7a",
+   "x": 80,
+   "y": 1044,
+   "size": 17,
+   "align": "LEFT"
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Right",
+   "text": "fx2d_neon_light  ·  03 / 10",
+   "color": "#4a5a7a",
+   "x": 1840,
+   "y": 1044,
+   "size": 17,
+   "align": "RIGHT"
+  }
+ ],
+ "render": {
+  "path": "examples/renders/nemo_fx2d_neon_light.png",
+  "frames": [
+   0
+  ]
+ },
+ "save": "examples/nemo/out/fx2d_neon_light.blend"
+}

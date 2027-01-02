@@ -49,6 +49,7 @@ blender_run(action="submit", kind="headless",
 | `plan <plan.json> [--save x.blend] [--render out.png] [--frame N] [--percent 50] [--state]` | 执行 Nemo plan（最常用） |
 | `nemo state [--project x.blend] [--comp NAME] [--no-keys]` | 读 comp/图层/效果/关键帧 JSON |
 | `nemo catalog effects [word]` / `nemo catalog commands [word]` | 查 151 个效果 / 530 个命令及参数键 |
+| `nemo presets [word]` | 列出 20 个示例/插件效果预设（`examples/nemo/presets.json`，含 plugins/effects/plan/render） |
 | `nemo check` | 确认 Blender/Nemo 版本与可用性 |
 | `nemo render <out.png|out.mp4> --project x.blend --comp NAME [--frame N] [--kind MP4 --size 50]` | 渲染静帧或成片 |
 | `nemo jsx <file.jsx> [--save out.blend]` | 无头跑 AE 风格 JSX |
@@ -132,6 +133,13 @@ dsh_live.run("camera_move", {"move": "orbit_right", "duration": 3.0})   # 在当
 6. **保存 + 渲染**：`save` 留 `.blend`；静帧 PNG 验证；成片用 `kind:"MP4"`（0.8.9 走 Nemo 2D 引擎，快）。
 7. **交付**：把渲染路径、comp 名、`.blend` 路径和结果 JSON 汇报给用户。
 
+## 4.1 插件效果预设（优先复用，不要重复造）
+
+- **2D 平面效果**（`examples/nemo/fx2d_*.json`）：halftone（trame/tramage/croise）、longshadow（shadow/extrude）、neon_light（stroke/glow/flare/bolt/rays）、glitch_vhs（crt/glitch/vhs/aberration）、kaleido_distort（kaleido/turb/wave/ripple）、color_looks（Magic Bullet 调色栈）、transitions（wipe/iris/blocks/stores/brule/radial）、ascii_crt（ascii/crt/mosaic）、keying（key/sansnoir/luma）、bg_motion（reseau/ondes/particles/stars）。
+- **3D 效果**（`examples/nemo/mg3d_*.json`）：form_field / mir_surface / tao_ribbon / echospace / lux_beams / horizon_grid。
+- 先 `nemo presets [word]` 找最接近的 plan，复制修改 `comp/layers/fx/keys`；对照表见 `docs/plugin-effects.md`。
+- 新增 3D 算子参数：`describe form_field` 等（`python tools\run_mgkit.py describe <op>`）。
+
 ## 5. 旧 3D Set 算子速查（`run <op>` / `scene3d.ops`）
 
 | 组 | op | 用途 |
@@ -142,6 +150,7 @@ dsh_live.run("camera_move", {"move": "orbit_right", "duration": 3.0})   # 在当
 | lines | `super_lines` `line_growth` `light_trails` | 流动霓虹线 / 路径生长 / 彗星光轨 |
 | particles | `particle_field` `wind_sway` `liquid_flow` | 粒子星云 / 风摆卡片 / 液体流带 |
 | camera | `camera_move` `camera_shake` `dof` | 9 种运镜 / 抖动 / 景深 |
+| plugin3d | `form_field` `mir_surface` `tao_ribbon` `echospace` `lux_beams` `horizon_grid` | Trapcode Form / Mir / Tao+3DStroke / Echospace / Lux / Horizon 的 3D 复刻（新增） |
 
 组合规则：先 `camera_move` 后 `camera_shake`，`dof` 最后；造景 op 不覆盖已有相机；
 `multiplane`/`projection` 自己动相机，不要再叠 `camera_move`。完整参数表见 `docs/<module>.md`。
@@ -167,5 +176,5 @@ dsh_live.run("camera_move", {"move": "orbit_right", "duration": 3.0})   # 在当
 - `mgkit/nemo.py`：Nemo 桥 + plan 执行器（`run_plan/add_layer/state/catalog/render_still/render_movie/run_jsx`）。
 - `mgkit/adapters/dsh_job.py` / `dsh_live.py`：DSH headless / GUI 入口。
 - `examples/nemo/*.json`：title_card / kinetic_type / three_d_launch / jsx_annonce。
-- `docs/nemo.md`：plan 字段与 API 全表；`docs/dsh.md`：DSH 集成细节；`README.md`：总览。
+- `docs/nemo.md`：plan 字段与 API 全表；`docs/dsh.md`：DSH 集成细节；`docs/plugin-effects.md`：AE 插件效果复刻对照；`README.md`：总览。
 - 测试：`python tests/run_nemo_plans.py`、`python tests/run_recipes.py`。

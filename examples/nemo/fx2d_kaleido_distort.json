@@ -1,0 +1,311 @@
+{
+ "comp": {
+  "name": "Fx2d_kaleido_distort",
+  "preset": "16_9",
+  "rate": "25",
+  "seconds": 2,
+  "color": "#06080f"
+ },
+ "layers": [
+  {
+   "kind": "RECT",
+   "name": "BG_Canvas",
+   "color": "#06080f",
+   "x": 960,
+   "y": 540,
+   "sx": 480.0,
+   "sy": 270.0
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Kicker",
+   "text": "STUDY 05 / 10  ·  KALEIDOSCOPE & DISTORT",
+   "color": "#8b5cf6",
+   "x": 80,
+   "y": 46,
+   "size": 21,
+   "align": "LEFT",
+   "tracking": 1.12
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Title",
+   "text": "KALEIDO / TURBULENCE / WAVE",
+   "color": "#f8fafc",
+   "x": 80,
+   "y": 108,
+   "size": 60,
+   "align": "LEFT",
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Sub",
+   "text": "kaleido · turb (Turbulence) · wave (Wave) · ripple (Water Rings)   —   Sapphire distort-family study",
+   "color": "#8b9cc0",
+   "x": 80,
+   "y": 166,
+   "size": 23,
+   "align": "LEFT"
+  },
+  {
+   "kind": "RECT",
+   "name": "HD_Rule",
+   "color": "#8b5cf6",
+   "x": 140,
+   "y": 200,
+   "sx": 30.0,
+   "sy": 0.75
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Left",
+   "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  2D EFFECT PRESETS  /  AE PLUGIN STUDIES",
+   "color": "#4a5a7a",
+   "x": 80,
+   "y": 1044,
+   "size": 17,
+   "align": "LEFT"
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Right",
+   "text": "fx2d_kaleido_distort  ·  05 / 10",
+   "color": "#4a5a7a",
+   "x": 1840,
+   "y": 1044,
+   "size": 17,
+   "align": "RIGHT"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_kaleido",
+   "color": "#182338",
+   "x": 360,
+   "y": 470,
+   "sx": 145.0,
+   "sy": 105.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_kaleido",
+   "color": "#223344",
+   "x": 360,
+   "y": 470,
+   "sx": 140.0,
+   "sy": 100.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 220,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "kaleido",
+     "params": {
+      "x": 0,
+      "y": 0,
+      "branches": 8,
+      "rot": 0,
+      "ech": 100
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "PNLT_kaleido",
+   "text": "NEMO",
+   "color": "#ffffff",
+   "x": 360,
+   "y": 470,
+   "size": 150,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "kaleido",
+     "params": {
+      "x": 0,
+      "y": 0,
+      "branches": 12,
+      "rot": 0,
+      "ech": 100
+     }
+    }
+   ],
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_kaleido",
+   "text": "01 · Kaleidoscope — kaleido",
+   "color": "#f8fafc",
+   "x": 360,
+   "y": 722,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_kaleido",
+   "text": "branches 8 (rect) + 12 (text) · ech 100 · rot 0°",
+   "color": "#8b9cc0",
+   "x": 360,
+   "y": 753,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_turb",
+   "color": "#182338",
+   "x": 960,
+   "y": 470,
+   "sx": 145.0,
+   "sy": 105.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_turb",
+   "color": "#223344",
+   "x": 960,
+   "y": 470,
+   "sx": 140.0,
+   "sy": 100.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 220,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "turb",
+     "params": {
+      "quantite": 70,
+      "taille": 85
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_turb",
+   "text": "02 · Turbulence — turb",
+   "color": "#f8fafc",
+   "x": 960,
+   "y": 722,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_turb",
+   "text": "quantite 70 · taille 85",
+   "color": "#8b9cc0",
+   "x": 960,
+   "y": 753,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_wave",
+   "color": "#182338",
+   "x": 1560,
+   "y": 470,
+   "sx": 145.0,
+   "sy": 105.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_wave",
+   "color": "#223344",
+   "x": 1560,
+   "y": 470,
+   "sx": 140.0,
+   "sy": 100.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#ff3d81",
+      "c2": "#fbbf24",
+      "fx": 220,
+      "fy": 0,
+      "c3": "#22d3ee"
+     }
+    },
+    {
+     "kind": "wave",
+     "params": {
+      "hauteur": 26,
+      "largeur": 130
+     }
+    },
+    {
+     "kind": "ripple",
+     "params": {
+      "x": 0,
+      "y": 0,
+      "hauteur": 14,
+      "ecart": 60,
+      "portee": 420
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_wave",
+   "text": "03 · Wave + Ripple — wave / ripple",
+   "color": "#f8fafc",
+   "x": 1560,
+   "y": 722,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_wave",
+   "text": "wave hauteur 26 · ripple hauteur 14 / ecart 60",
+   "color": "#8b9cc0",
+   "x": 1560,
+   "y": 753,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "NOTE_Bottom",
+   "text": "Sapphire distort  →  NEMO kaleido · turb · wave · ripple   (all F-applicable effects on gradient RECT layers, frame 0)",
+   "color": "#5b6b8c",
+   "x": 960,
+   "y": 880,
+   "size": 22,
+   "align": "CENTER"
+  }
+ ],
+ "render": {
+  "path": "examples/renders/nemo_fx2d_kaleido_distort.png",
+  "frames": [
+   0
+  ]
+ },
+ "save": "examples/nemo/out/fx2d_kaleido_distort.blend"
+}

@@ -1,0 +1,260 @@
+{
+ "comp": {
+  "name": "Fx2d_longshadow",
+  "preset": "16_9",
+  "rate": "25",
+  "seconds": 2,
+  "color": "#06080f"
+ },
+ "layers": [
+  {
+   "kind": "RECT",
+   "name": "BG_Canvas",
+   "color": "#06080f",
+   "x": 960,
+   "y": 540,
+   "sx": 480.0,
+   "sy": 270.0
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Kicker",
+   "text": "STUDY 02 / 10  ·  LONG SHADOW",
+   "color": "#ff3d81",
+   "x": 80,
+   "y": 46,
+   "size": 21,
+   "align": "LEFT",
+   "tracking": 1.12
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Title",
+   "text": "LONG SHADOW & EXTRUDE",
+   "color": "#f8fafc",
+   "x": 80,
+   "y": 108,
+   "size": 60,
+   "align": "LEFT",
+   "tracking": 1.02
+  },
+  {
+   "kind": "TEXT",
+   "name": "HD_Sub",
+   "text": "shadow (large distance)  ·  extrude (Extrude and Bevel)   —   LongShadow study, two directions / two palettes",
+   "color": "#8b9cc0",
+   "x": 80,
+   "y": 166,
+   "size": 23,
+   "align": "LEFT"
+  },
+  {
+   "kind": "RECT",
+   "name": "HD_Rule",
+   "color": "#ff3d81",
+   "x": 140,
+   "y": 200,
+   "sx": 30.0,
+   "sy": 0.75
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Left",
+   "text": "NEMO KIT 0.8.9  ·  BLENDER 5.3  ·  2D EFFECT PRESETS  /  AE PLUGIN STUDIES",
+   "color": "#4a5a7a",
+   "x": 80,
+   "y": 1044,
+   "size": 17,
+   "align": "LEFT"
+  },
+  {
+   "kind": "TEXT",
+   "name": "FT_Right",
+   "text": "fx2d_longshadow  ·  02 / 10",
+   "color": "#4a5a7a",
+   "x": 1840,
+   "y": 1044,
+   "size": 17,
+   "align": "RIGHT"
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_A",
+   "color": "#182338",
+   "x": 480,
+   "y": 500,
+   "sx": 215.0,
+   "sy": 130.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_A",
+   "color": "#223344",
+   "x": 480,
+   "y": 500,
+   "sx": 210.0,
+   "sy": 125.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#4c1d95",
+      "c2": "#1e1b4b",
+      "fx": 0,
+      "fy": 240,
+      "c3": "#0b1026"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LOGO_A",
+   "text": "NEMO",
+   "color": "#fde68a",
+   "x": 480,
+   "y": 490,
+   "size": 210,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "shadow",
+     "params": {
+      "couleur": "#ff3d81",
+      "opacite": 100,
+      "direction": 135,
+      "distance": 85,
+      "lissage": 3,
+      "qualite": 1
+     }
+    }
+   ],
+   "tracking": 1.04
+  },
+  {
+   "kind": "RECT",
+   "name": "CARD_B",
+   "color": "#182338",
+   "x": 1440,
+   "y": 500,
+   "sx": 215.0,
+   "sy": 130.0
+  },
+  {
+   "kind": "RECT",
+   "name": "PNL_B",
+   "color": "#223344",
+   "x": 1440,
+   "y": 500,
+   "sx": 210.0,
+   "sy": 125.0,
+   "fx": [
+    {
+     "kind": "degrade",
+     "params": {
+      "genre": 0,
+      "n": 3,
+      "c1": "#0e7490",
+      "c2": "#1e3a8a",
+      "fx": 0,
+      "fy": 240,
+      "c3": "#0b1026"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "TEXT",
+   "name": "LOGO_B",
+   "text": "NEMO",
+   "color": "#e0f2fe",
+   "x": 1440,
+   "y": 490,
+   "size": 210,
+   "align": "CENTER",
+   "fx": [
+    {
+     "kind": "extrude",
+     "params": {
+      "profondeur": 85,
+      "direction": 135,
+      "biseau": 10,
+      "couleur": "#0891b2",
+      "ombre": "#155e75",
+      "lumiere": -45
+     }
+    },
+    {
+     "kind": "shadow",
+     "params": {
+      "couleur": "#7c3aed",
+      "opacite": 70,
+      "direction": 45,
+      "distance": 20,
+      "lissage": 6
+     }
+    }
+   ],
+   "tracking": 1.04
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_A",
+   "text": "01 · Long Shadow — shadow",
+   "color": "#f8fafc",
+   "x": 480,
+   "y": 782,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_A",
+   "text": "distance 85 · direction 135° · lissage 3 · #ff3d81",
+   "color": "#8b9cc0",
+   "x": 480,
+   "y": 813,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "LBL_B",
+   "text": "02 · Extrude & Bevel — extrude",
+   "color": "#f8fafc",
+   "x": 1440,
+   "y": 782,
+   "size": 27,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "DSC_B",
+   "text": "profondeur 85 · biseau 10 · couleur #0891b2 · + shadow",
+   "color": "#8b9cc0",
+   "x": 1440,
+   "y": 813,
+   "size": 18,
+   "align": "CENTER"
+  },
+  {
+   "kind": "TEXT",
+   "name": "NOTE_Bottom",
+   "text": "AE LongShadow  →  NEMO  shadow (distance 85)   |   extrude (profondeur 85 · biseau 10)   |   TEXT layers, frame 0",
+   "color": "#5b6b8c",
+   "x": 960,
+   "y": 900,
+   "size": 22,
+   "align": "CENTER"
+  }
+ ],
+ "render": {
+  "path": "examples/renders/nemo_fx2d_longshadow.png",
+  "frames": [
+   0
+  ]
+ },
+ "save": "examples/nemo/out/fx2d_longshadow.blend"
+}
